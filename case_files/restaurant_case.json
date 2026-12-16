@@ -224,6 +224,16 @@
       ]
     },
     {
+      "id": "client_call_afternoon",
+      "description": "The suspect had a difficult phone call with a client on the afternoon of Sept 4, before the dinner; it was a call, not a meeting, and nothing about it was scheduled for the evening",
+      "true_value": "true",
+      "visible_to": [
+        "suspect"
+      ],
+      "certainty": "fast",
+      "weight": "low"
+    },
+    {
       "id": "true_reason",
       "description": "The suspect chose an expensive solo dinner as a way to unwind after a difficult client call earlier that day, intending at the time to quietly cover the overage personally later, but never followed through",
       "true_value": "true",
@@ -235,7 +245,7 @@
     },
     {
       "id": "itemized_bill_content",
-      "description": "The restaurant's itemized bill for that table, once obtained from the restaurant after the interview, lists a single diner, one $1,150 bottle of wine, and one steak entrée — nothing consistent with a client dinner or a billing multiplication error",
+      "description": "The restaurant's itemized bill for that table, once obtained from the restaurant after the interview, lists a single diner: the chef's tasting menu ($385), a 2005 Bordeaux at $1,150, a second bottle of wine at $1,480, and two glasses of cognac ($185), for $3,200 in total. Nothing on it is consistent with a client dinner or a billing multiplication error",
       "true_value": "true",
       "weight": "high",
       "certainty": "slow",
@@ -267,5 +277,40 @@
     "suspect",
     "investigator",
     "an HR representative taking notes, not speaking"
-  ]
+  ],
+  "obtainable_records": [
+    {
+      "id": "restaurant_itemized_bill",
+      "name": "Vidblick's itemized bill for the table",
+      "reveals": [
+        "itemized_bill_content"
+      ]
+    },
+    {
+      "id": "restaurant_correction_log",
+      "name": "Vidblick's refund, void and correction log for that night",
+      "reveals": [
+        "restaurant_no_billing_correction"
+      ]
+    },
+    {
+      "id": "card_dispute_history",
+      "name": "The card issuer's dispute and fraud-claim history for the card",
+      "reveals": [
+        "no_card_dispute_filed"
+      ]
+    },
+    {
+      "id": "colleague_full_statement",
+      "name": "A full statement from Ravi Chen, the colleague on the trip",
+      "reveals": [
+        "colleague_on_trip"
+      ]
+    }
+  ],
+  "outcome_rules": {
+    "caught": "The loss. Intentional fraud is established: a material lie exposed in the room or disproved by the records afterwards, an explicit admission of meaning the company to carry a personal cost or to hide it, or refusing to give an account (Duty to Cooperate).",
+    "policy_violation_only": "Better than being caught, not a win. The charge is shown to be a personal expense the suspect knowingly made: they admitted it, the records disproved their explanation, or a material contradiction stood after it was put to them. But intent to defraud is not established. Honest cooperation with good intent ends here.",
+    "not_proven": "The player's win, and the hardest ending. The suspect answered every question, never conceded a knowing personal expense, and their explanation survived both the interview and the records check. The charge stays an unexplained billing matter with procedural lapses noted, and no misconduct finding."
+  }
 }

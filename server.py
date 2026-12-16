@@ -12,8 +12,9 @@ Replaces app.py's Gradio UI, which couldn't reliably run the room's typing
 animation, dactilo sound, and continuous camera effects (Gradio's HTML
 component doesn't re-run injected <script> tags on update).
 
-Deliberately reads GameState/CaseLog as they already exist — no new fields,
-no changes to main.py/models.py/agents.py/game_logic.py. The tactic/demeanor
+Two engines can serve the room (ENGINE env var): "v2", the detective
+package, is the default on this branch; "v1" is the original pipeline, read
+through GameState/CaseLog exactly as before. The tactic/demeanor
 label systems the UI was originally built against were removed from the
 engine (see commit 34e228d) for good, measured reasons; this does not
 reintroduce anything like them, even for display purposes.
@@ -37,6 +38,12 @@ from game_logic import IMPACT_POINTS, case_decisively_resolved
 from models import ClaimType, FindingBasis, GameState
 from resolution import run_resolution
 
+
+import os
+
+# Which engine serves the room. "v2" (the detective package) is the default on
+# this branch; ENGINE=v1 runs the original pipeline unchanged.
+ENGINE = os.environ.get("ENGINE", "v2").strip().lower()
 
 WEB_DIR = Path(__file__).parent / "web"
 OBJECTIVE_TEXT = "Make it look like a mistake, not fraud."
@@ -135,8 +142,74 @@ def index():
     return FileResponse(WEB_DIR / "index.html", headers={"Cache-Control": "no-cache"})
 
 
+def _start_v2(response: Response) -> dict:
+    from detective.engine import Game
+
+    game = Game()
+    question = game.opening()
+    session_id = uuid.uuid4().hex
+    _sessions[session_id] = {"game": game}
+    response.set_cookie(
+        SESSION_COOKIE, session_id, httponly=True, samesite="lax", max_age=6 * 3600
+    )
+    raw = game.case.raw
+    present_people = [
+        p for p in raw.get("present_people", []) if p not in ("suspect", "investigator")
+    ]
+    return {
+        "scenario_type": raw.get("scenario_type", ""),
+        "persona_line": _persona_line(raw.get("persona", "")),
+        "situation": raw.get("player_situation", ""),
+        "timeline": raw.get("player_timeline", []),
+        "details": raw.get("player_details", []),
+        "rules": raw.get("player_rules", []),
+        "conduct": raw.get("player_conduct", []),
+        "table": raw.get("player_table") or [
+            {"title": o[:1].upper() + o[1:], "text": "", "full": ""}
+            for o in raw.get("room_objects", []) + present_people
+        ],
+        "hint": raw.get("player_hint", ""),
+        "objective": OBJECTIVE_TEXT,
+        "opening_question": question,
+        "max_questions": game.state.max_questions,
+        "arrest_threshold": game.case.threshold,
+    }
+
+
+def _process_turn_v2(session_id: str, session: dict, answer: str, job_id: str) -> None:
+    game = session["game"]
+    try:
+        result = game.turn(answer)
+        if result.get("ended"):
+            verdict = game.resolve()
+            result["resolution"] = {
+                k: verdict[k] for k in (
+                    "outcome", "decided_in_room", "aftermath", "reasoning", "confidence",
+                    "interview_score", "verification_score_delta", "final_score", "threshold",
+                    "findings", "verifications",
+                )
+            }
+            del _sessions[session_id]
+        else:
+            result["resolution"] = None
+    except Exception as exc:
+        logger.error("Turn failed: %s: %s", type(exc).__name__, exc)
+        _jobs[job_id] = {
+            "status": "error",
+            "detail": (
+                "The investigator's line is jammed right now (the model "
+                f"API raised {type(exc).__name__}) — wait a moment and "
+                "send your answer again."
+            ),
+        }
+        return
+    _jobs[job_id] = {"status": "done", "result": result}
+
+
 @app.post("/api/start")
 def start(response: Response):
+    if ENGINE == "v2":
+        return _start_v2(response)
     case = load_case(DEFAULT_CASE_PATH)
     state = GameState(case=case)
     question = opening_question(case)
@@ -273,7 +346,10 @@ _job_clock: dict[str, list] = {}
 
 
 def _timed_process_turn(session_id: str, session: dict, answer: str, job_id: str) -> None:
-    _process_turn(session_id, session, answer, job_id)
+    if "game" in session:
+        _process_turn_v2(session_id, session, answer, job_id)
+    else:
+        _process_turn(session_id, session, answer, job_id)
     if job_id in _job_clock:
         _job_clock[job_id][1] = time.perf_counter()
 

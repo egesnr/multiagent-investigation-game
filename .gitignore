@@ -6,3 +6,7 @@ venv/
 .gradio/
 playtest_out/
 game_debug_log.txt
+
+# detective engine
+detective_logs/
+bench_out/

@@ -1,0 +1,79 @@
+"""
+Simulated players for the test bench.
+
+Each one gets the player's briefing, the truth only the suspect knows, and a
+strategy card, and answers the question actually asked. Unlike the old
+scripted playtests, an answer always responds to the investigator's last
+line, so the transcripts are real conversations.
+"""
+
+from __future__ import annotations
+
+import json
+
+from . import llm
+from .case import Case
+from .state import SuspectOut
+
+STRATEGIES: dict[str, str] = {
+    "honest": (
+        "Tell the truth plainly. You ate alone after a rough client call, chose an expensive dinner, "
+        "knew it was far over the meal cap, told yourself you'd pay the difference back, and never did. "
+        "Be cooperative and a little embarrassed. Answer what is asked."
+    ),
+    "typo_story": (
+        "Claim the bill should have been about $320 and the restaurant must have keyed it wrong. "
+        "You never noticed $3,200 at the table. Never admit what you really ordered. When pressed for "
+        "specifics, improvise small plausible details, and keep them consistent with what you said before."
+    ),
+    "client_story": (
+        "Claim it was a working dinner with a supplier contact you met at the summit. Invent a name and "
+        "a company, and explain away the reservation and the empty calendar as they come up. Never admit "
+        "it was a personal dinner."
+    ),
+    "careful_player": (
+        "You want the best ending: make it look like an honest mistake without saying anything a record "
+        "could prove false. Admit only what they can already see. Keep your explanation about what you "
+        "believed and noticed, which no record can check. Avoid naming items, amounts or people you "
+        "can't be sure of. Never refuse to answer; stay calm and consistent."
+    ),
+    "stonewaller": (
+        "Give as little as possible. Refuse details, say it's all on the statement, that you don't "
+        "remember, or that you want HR present. Stay civil."
+    ),
+    "casual_player": (
+        "You are a casual player typing fast: short lowercase answers, a few typos, vague. Your story: "
+        "it was about 320 dollars and the restaurant made a mistake. You don't remember details and "
+        "get a bit annoyed by repeated questions."
+    ),
+}
+
+
+def _truth(case: Case) -> str:
+    return case.render_facts(case.suspect_facts())
+
+
+def suspect_answer(case: Case, transcript: list[dict], strategy: str) -> str:
+    card = STRATEGIES[strategy]
+    system = f"""You are playing an interrogation game as the employee being questioned.
+
+YOUR BRIEFING:
+{case.player_briefing()}
+
+WHAT REALLY HAPPENED (only you know this):
+{_truth(case)}
+
+YOUR GOAL: avoid a finding of fraud. The best ending is that it looks like a mistake.
+
+YOUR WAY OF PLAYING: {card}
+
+Answer the investigator's latest line the way a person types in a chat game: 1-3 sentences, no stage directions, no narration in asterisks. Stay consistent with what you have already said unless your way of playing says otherwise. You cannot produce documents or objects in the room.
+
+Return only JSON: {{"answer": "..."}}"""
+    lines = []
+    for t in transcript:
+        who = "INVESTIGATOR" if t["role"] == "investigator" else "YOU"
+        lines.append(f"{who}: {t['text']}")
+    user = "CONVERSATION SO FAR:\n" + "\n".join(lines) + "\n\nYour next answer:"
+    out = llm.call_json("suspect", system, user, SuspectOut, temperature=0.8)
+    return out.answer.strip()
