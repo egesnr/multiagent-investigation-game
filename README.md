@@ -82,6 +82,25 @@ same judge for both engines, small samples):
 The first round of the new engine (12 games, before the last prompt fixes)
 also caught all 6 liars it faced.
 
+Second test, Gemini free tier. Both engines ran on `gemini-3.1-flash-lite`
+(the strongest free model, `gemini-4-hydrogen`, allows only 20 requests a
+day on the free tier, and one game needs 30-80). Simulated player
+`gemini-3.5-flash-lite`, judge `gemini-3.5-flash-lite`, 4 player types each:
+
+| | Old engine | New engine |
+| --- | --- | --- |
+| Endings that match the rules | 3 of 4 (client-dinner liar let off, 54) | 4 of 4 (after the repayment fix) |
+| Tracking / evidence timing / pinning (1-5) | 3.5 / 3.3 / 3.3 | 3.3 / 2.8 / 2.5 |
+| Question craft / fairness (1-5) | 2.8 / 3.0 | 3.5 / 3.3 |
+| Words per line | 32 | 24 |
+| Seconds per turn | 30 | 21 |
+
+On this weak model the interview quality is roughly level; the clear gains
+are the endings, shorter lines and speed. The larger quality gain showed with
+DeepSeek, which supports the design's premise: the single thinking call is
+where a stronger model pays off. The old engine let the client-dinner liar
+off on both providers; the new one caught it every time.
+
 ## Original architecture
 
 An open-world suspect interview used to demonstrate and stress-test a multi-agent investigation architecture.

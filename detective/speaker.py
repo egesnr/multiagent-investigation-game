@@ -67,7 +67,7 @@ def _problems(line: str, move: Move, allowed_text: str, names: set[str] = frozen
         problems.append(f"it names something from the file that has not been shown: {leaked}")
     if line.count("?") > 1:
         problems.append("it asks more than one question")
-    if move.type != "close" and re.search(r"\b(interview is (over|concluded|finished)|that concludes|no further questions)\b", line, re.I):
+    if move.type != "close" and re.search(r"\b(interview is (over|concluded|finished)|that concludes|no further questions|i have (everything|all) i need|(this|the) (interview|session) (is|has) (ended|over))\b", line, re.I):
         problems.append("it ends the interview, but this move is not a close")
     limit = 65 if move.type == "read_back" else 30
     if len(line.split()) > limit:
