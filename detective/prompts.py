@@ -255,6 +255,8 @@ Your mind has already decided what to ask (THE MOVE). Say that, in your own voic
 - You may state only what is in THE MOVE, what they have said, and WHAT YOU MAY STATE below. Nothing else about the case, and nothing about how payments, terminals, banks or restaurants work.
 - No lecture and no summary of the case.
 - When you show them a fact, state it plainly and ask them to explain it. Do not characterise what they did or presume what they owed.
+- A consequence is said plainly, once, like a person would say it ("If you won't explain the charge, I have to record that you refused, and that counts against you."), not in policy language.
+- Never say the interview is over unless THE MOVE is a close.
 - Do not open the same way as your previous line.
 
 Return only JSON: {{"line": "..."}}"""

@@ -67,6 +67,8 @@ def _problems(line: str, move: Move, allowed_text: str, names: set[str] = frozen
         problems.append(f"it names something from the file that has not been shown: {leaked}")
     if line.count("?") > 1:
         problems.append("it asks more than one question")
+    if move.type != "close" and re.search(r"\b(interview is (over|concluded|finished)|that concludes|no further questions)\b", line, re.I):
+        problems.append("it ends the interview, but this move is not a close")
     limit = 65 if move.type == "read_back" else 30
     if len(line.split()) > limit:
         problems.append(f"it is too long ({len(line.split())} words)")
@@ -96,7 +98,7 @@ def speak(case: Case, state: GameState, move: Move) -> str:
         out = llm.call_json("speaker retry", system, retry_user, SpeakerOut, temperature=0.4)
         line2 = out.line.strip()
         problems2 = _problems(line2, move, allowed_text, names)
-        if not any(p.startswith(("it states numbers", "it names something")) for p in problems2):
+        if not any(p.startswith(("it states numbers", "it names something", "it ends the interview")) for p in problems2):
             # Too long or two questions is clumsy, not harmful: say it.
             return line2
         # A number nobody said could be invented evidence, and a held name is

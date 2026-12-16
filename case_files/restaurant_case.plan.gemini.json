@@ -1,0 +1,153 @@
+{
+  "case_hash": "4f71ed30af9ded23",
+  "model": "gemini-4-hydrogen",
+  "plan": {
+    "hypotheses": [
+      {
+        "id": "H1",
+        "explanation": "Intentional fraud: the suspect knowingly ran up a $3,200 personal or extravagant dinner at Vidblick, paid with the corporate card, omitted documentation, and stayed silent hoping it would pass unnoticed.",
+        "status": "open",
+        "why": "Told apart by an itemized bill matching $3,200 in consumption, absence of any restaurant correction or card dispute, and contradictions in the suspect's claims about who attended, what was ordered, or when they noticed the charge."
+      },
+      {
+        "id": "H2",
+        "explanation": "Genuine billing or currency/decimal error: the suspect had a modest solo meal and the restaurant overcharged the card (e.g., extra zero or SEK/USD confusion), and the suspect either failed to notice before the audit or neglected to report it properly.",
+        "status": "open",
+        "why": "Told apart by the suspect giving specific, accurate details of a modest meal that match the restaurant itemized bill and correction log, or by showing when they first saw the $3,200 charge versus what they did about it."
+      },
+      {
+        "id": "H3",
+        "explanation": "Undocumented business or client dinner: the suspect hosted suppliers, clients, or colleagues from the Nordic Supplier Summit without pre-approval or a receipt.",
+        "status": "open",
+        "why": "Told apart by the reservation for one (solo_dinner), no calendar or itinerary entry (no_calendar_entry, dinner_within_trip_window), Ravi Chen's statement (colleague_on_trip), and the itemized bill cover count."
+      },
+      {
+        "id": "H4",
+        "explanation": "Unauthorized or third-party charge: the suspect did not incur the $3,200 charge and it resulted from skimming or a misapplied tab.",
+        "status": "open",
+        "why": "Told apart by solo_dinner tying their reservation and card to Vidblick that night, the lack of any card dispute (no_prior_issue_report, card_dispute_history), and the restaurant's itemized bill and correction log."
+      }
+    ],
+    "elements": [
+      {
+        "id": "E1",
+        "description": "A $3,200 corporate card charge occurred at Vidblick in Stockholm on Sept 4 during the suspect's approved trip.",
+        "status": "proven_by_file",
+        "basis": "actual_amount, merchant_name, trip_approved, dinner_within_trip_window"
+      },
+      {
+        "id": "E2",
+        "description": "Procedural breaches occurred: no itemized receipt over $100, no pre-approved exception over the $75 meal cap, and no report to Finance or the card issuer before the routine audit three weeks later.",
+        "status": "proven_by_file",
+        "basis": "no_supporting_documentation, no_prior_issue_report, flagged_by_routine_audit, actual_amount"
+      },
+      {
+        "id": "E3",
+        "description": "Whether the $3,200 charge reflects a knowing personal expense or an innocent billing error / legitimate business cost.",
+        "status": "contested",
+        "basis": "Depends on the suspect's specific account of attendees, items ordered, and expected bill, tested against restaurant_itemized_bill and restaurant_correction_log."
+      },
+      {
+        "id": "E4",
+        "description": "Whether the suspect had intent to defraud or conceal (knowingly hiding the charge, lying about material facts, or refusing to cooperate).",
+        "status": "contested",
+        "basis": "Depends on when the suspect first became aware of the charge, what steps they claim they took, and whether their story holds against solo_dinner, colleague_on_trip, and card_dispute_history."
+      }
+    ],
+    "topics": [
+      {
+        "name": "opening_account",
+        "goal": "Get the suspect's uninterrupted narrative of the Sept 4 evening and the $3,200 Vidblick charge before testing any details.",
+        "stage": "not_opened"
+      },
+      {
+        "name": "dinner_details",
+        "goal": "Pin down who was at the table, who made the reservation, every item ordered, quantities, approximate prices, and what they believe the bill should have been and how they know.",
+        "stage": "not_opened"
+      },
+      {
+        "name": "business_purpose",
+        "goal": "Establish whether they claim any business purpose, client meeting, or colleague involvement for that evening, and test it against their calendar and itinerary.",
+        "stage": "not_opened"
+      },
+      {
+        "name": "awareness_and_reporting",
+        "goal": "Pin down exactly when they first saw the $3,200 charge, how they noticed it, and every step they took (or did not take) with Finance, the card issuer, or Vidblick.",
+        "stage": "not_opened"
+      },
+      {
+        "name": "receipt_and_documentation",
+        "goal": "Establish why no itemized receipt, note, or exception approval was submitted in the expense system during the three weeks before the audit.",
+        "stage": "not_opened"
+      },
+      {
+        "name": "account_recap_and_confirmation",
+        "goal": "Read back the suspect's committed specifics on the meal, attendees, expected cost, and reporting timeline so they confirm or correct them before the records are checked.",
+        "stage": "not_opened"
+      }
+    ],
+    "evidence": [
+      {
+        "fact_id": "trip_approved",
+        "plan": "Use only as neutral context if needed; no need to confront unless they dispute being in Stockholm.",
+        "shown": false,
+        "shown_turn": null
+      },
+      {
+        "fact_id": "dinner_within_trip_window",
+        "plan": "Hold until they claim a scheduled business dinner; then note that Sept 4 had no business activity on the approved itinerary and ask them to explain.",
+        "shown": false,
+        "shown_turn": null
+      },
+      {
+        "fact_id": "merchant_name",
+        "plan": "Already implicit in the opening; reference Vidblick, Stockholm only to keep the location anchored if they are vague about where they ate.",
+        "shown": false,
+        "shown_turn": null
+      },
+      {
+        "fact_id": "actual_amount",
+        "plan": "Present in the opening question to anchor the $3,200 figure, without explaining how the card settled or suggesting a billing error.",
+        "shown": false,
+        "shown_turn": null
+      },
+      {
+        "fact_id": "solo_dinner",
+        "plan": "Hold until they commit to who was at the table and how payment was handled; if they claim guests or a group, put the reservation for one and single card charge to them.",
+        "shown": false,
+        "shown_turn": null
+      },
+      {
+        "fact_id": "no_calendar_entry",
+        "plan": "Hold until they commit to a business meeting or client dinner; then show the empty calendar for Sept 4 evening and ask how it was arranged.",
+        "shown": false,
+        "shown_turn": null
+      },
+      {
+        "fact_id": "colleague_on_trip",
+        "plan": "Hold until they commit to whether Ravi Chen or colleagues joined them; if they name Ravi, put his statement to them and ask them to explain.",
+        "shown": false,
+        "shown_turn": null
+      },
+      {
+        "fact_id": "no_supporting_documentation",
+        "plan": "Hold until they explain how they handled the expense in the system; use it to test claims that they submitted a receipt or left an explanatory note.",
+        "shown": false,
+        "shown_turn": null
+      },
+      {
+        "fact_id": "no_prior_issue_report",
+        "plan": "Hold until they commit to when they noticed the charge and what they did about it; if they claim they flagged or disputed it, put the absence of any report to them.",
+        "shown": false,
+        "shown_turn": null
+      },
+      {
+        "fact_id": "flagged_by_routine_audit",
+        "plan": "Hold until they explain why the issue is only being discussed three weeks later; use it to test any claim that they self-reported the charge.",
+        "shown": false,
+        "shown_turn": null
+      }
+    ],
+    "strategy": "Start by letting the suspect give their full account of the $3,200 charge uninterrupted, then pin down testable specifics of the meal—who was there, what was ordered, what it cost, and how they know—before introducing any contradicting facts. Next, lock down their timeline of when they first saw the $3,200 charge and what actions they took with Finance, the card issuer, or the restaurant. Hold solo_dinner, no_calendar_entry, colleague_on_trip, and no_prior_issue_report until their story is committed, then put any conflicts fairly one at a time. Finish by reading back their full account for confirmation so the records check (itemized bill, correction log, and dispute history) can cleanly test it."
+  }
+}

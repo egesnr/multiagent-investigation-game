@@ -205,3 +205,19 @@ def test_conflict_explained_comes_back_off():
     r2 = Reading(conflict_updates=[ConflictUpdate(id="i1", outcome="explained")])
     scoring.apply_reading(st, case, r2, st.transcript[-1]["text"], "probe", None)
     assert scoring.score(st) == 0 and st.notebook.inconsistencies[0].status == "explained"
+
+
+def test_repaying_is_never_intent():
+    from detective.state import GameState, Reading
+    case = Case.load()
+    st = GameState(case_path=case.path)
+    answer = "I told myself at the time that I would figure out how to pay the difference back to the company later."
+    st.transcript = [{"role": "investigator", "text": "q"}, {"role": "suspect", "text": answer}]
+    st.question_count = 1
+    r = Reading(intent_admission="I would figure out how to pay the difference back to the company later")
+    new, dropped = scoring.apply_reading(st, case, r, answer, None, None)
+    assert new == [] and dropped and scoring.score(st) == 0
+    for ok in ["I hoped nobody would ever notice it", "I figured the company would just eat the cost"]:
+        assert not scoring._talks_about_repaying(ok)
+    for repay in ["I'd cover the overage myself", "planned to repay it", "pay it back next month", "out of my own pocket"]:
+        assert scoring._talks_about_repaying(repay), repay

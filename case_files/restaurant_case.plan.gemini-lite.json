@@ -1,0 +1,142 @@
+{
+  "case_hash": "4f71ed30af9ded23",
+  "model": "gemini-3.1-flash-lite",
+  "plan": {
+    "hypotheses": [
+      {
+        "id": "H1",
+        "explanation": "The employee intentionally charged a personal high-end dinner to the company card, knowing it violated policy.",
+        "status": "open",
+        "why": "The amount is significantly high, no business activity was scheduled, and the employee failed to report the discrepancy."
+      },
+      {
+        "id": "H2",
+        "explanation": "The employee experienced a billing error at the restaurant and failed to report it, leading to a policy violation.",
+        "status": "open",
+        "why": "It is possible the restaurant mischarged the card, though the lack of reporting remains a conduct issue."
+      },
+      {
+        "id": "H3",
+        "explanation": "The employee attempted to host a business dinner that was not pre-approved, and is now attempting to justify the cost as a legitimate business expense.",
+        "status": "open",
+        "why": "The employee was on a business trip and may have felt entitled to expense a high-end meal regardless of the lack of a formal meeting."
+      }
+    ],
+    "elements": [
+      {
+        "id": "E1",
+        "description": "The charge of $3,200 at Vidblick on Sept 4 is a confirmed transaction.",
+        "status": "proven_by_file",
+        "basis": "actual_amount"
+      },
+      {
+        "id": "E2",
+        "description": "The reservation was for a single person.",
+        "status": "proven_by_file",
+        "basis": "solo_dinner"
+      },
+      {
+        "id": "E3",
+        "description": "There was no business activity or meeting scheduled on the calendar for that evening.",
+        "status": "proven_by_file",
+        "basis": "no_calendar_entry"
+      },
+      {
+        "id": "E4",
+        "description": "The employee did not report the charge to Finance or the card issuer at any point.",
+        "status": "proven_by_file",
+        "basis": "no_prior_issue_report"
+      }
+    ],
+    "topics": [
+      {
+        "name": "Initial Account",
+        "goal": "Get the employee's version of the dinner event without prompting.",
+        "stage": "not_opened"
+      },
+      {
+        "name": "Dinner Specifics",
+        "goal": "Pin down who was present, what was ordered, and the purpose of the meal.",
+        "stage": "not_opened"
+      },
+      {
+        "name": "Documentation and Reporting",
+        "goal": "Establish why no receipt was provided and why the charge was never disputed.",
+        "stage": "not_opened"
+      },
+      {
+        "name": "Knowledge of Policy",
+        "goal": "Confirm understanding of the $75 meal cap and reporting requirements.",
+        "stage": "not_opened"
+      },
+      {
+        "name": "Review and Correction",
+        "goal": "Read back the account to ensure the employee is committed to their story before records are introduced.",
+        "stage": "not_opened"
+      }
+    ],
+    "evidence": [
+      {
+        "fact_id": "solo_dinner",
+        "plan": "Show after the employee claims the dinner was a business meeting with others.",
+        "shown": false,
+        "shown_turn": null
+      },
+      {
+        "fact_id": "no_calendar_entry",
+        "plan": "Show after the employee claims the dinner was a pre-planned business event.",
+        "shown": false,
+        "shown_turn": null
+      },
+      {
+        "fact_id": "actual_amount",
+        "plan": "Show to confirm the specific transaction amount once the employee agrees they were at the restaurant.",
+        "shown": false,
+        "shown_turn": null
+      },
+      {
+        "fact_id": "merchant_name",
+        "plan": "Show to confirm the location once the employee describes the restaurant experience.",
+        "shown": false,
+        "shown_turn": null
+      },
+      {
+        "fact_id": "no_supporting_documentation",
+        "plan": "Show after the employee claims they followed standard expense submission procedures.",
+        "shown": false,
+        "shown_turn": null
+      },
+      {
+        "fact_id": "no_prior_issue_report",
+        "plan": "Show after the employee claims they were confused by the charge and intended to fix it.",
+        "shown": false,
+        "shown_turn": null
+      },
+      {
+        "fact_id": "flagged_by_routine_audit",
+        "plan": "Show to contrast their lack of action with the company's discovery timeline.",
+        "shown": false,
+        "shown_turn": null
+      },
+      {
+        "fact_id": "colleague_on_trip",
+        "plan": "Show if the employee attempts to name a colleague as a witness to the dinner.",
+        "shown": false,
+        "shown_turn": null
+      },
+      {
+        "fact_id": "dinner_within_trip_window",
+        "plan": "Hold until their account of this topic is on record.",
+        "shown": false,
+        "shown_turn": null
+      },
+      {
+        "fact_id": "trip_approved",
+        "plan": "Hold until their account of this topic is on record.",
+        "shown": false,
+        "shown_turn": null
+      }
+    ],
+    "strategy": "I will begin by allowing the employee to provide an unprompted account of the evening. I will then pin down the specifics of the dinner, including who was present and the nature of the expense. I will hold all evidence until the employee has fully committed to their narrative, then introduce facts one by one to test their consistency. I will remain quiet and precise, letting silence work to encourage further detail."
+  }
+}

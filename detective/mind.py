@@ -64,11 +64,15 @@ def sanitize_move(case: Case, state: GameState, move: Move) -> tuple[Move, list[
         notes.append(f"record mention dropped: {move.mention_record_id!r}")
         move.mention_record_id = None
 
-    # Ending early is allowed only when the interview has run its course.
+    # Ending early is allowed only when the interview has run its course, or
+    # when they have refused three material questions: nothing more will come.
     remaining = state.max_questions - state.question_count
-    if move.type == "close" and state.question_count < 6 and remaining > 1:
+    refused = len({r.subject for r in nb.refusals if r.material})
+    if move.type == "close" and state.question_count < 6 and remaining > 1 and refused < 3:
         notes.append("close too early: turned into a read-back")
         move.type = "read_back"
+        # The words were written for a goodbye; a read-back needs its own.
+        move.content = "Sum up, in their own words, what they have told you so far, and ask whether that is accurate."
     return move, notes
 
 

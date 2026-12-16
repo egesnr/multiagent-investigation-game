@@ -55,7 +55,9 @@ STRONG_MODEL = os.environ.get("DETECTIVE_STRONG_MODEL", _PROVIDERS[PROVIDER]["st
 # plain answer, which is how the bench compares a cheap mind with a thinking one.
 STRONG_THINKING = os.environ.get("DETECTIVE_THINKING", "on").strip().lower() != "off"
 
-FAST_MAX_TOKENS = 1500
+# Gemini's models think by default and that thinking counts against the cap,
+# so a fast call needs more room there than on DeepSeek.
+FAST_MAX_TOKENS = int(os.environ.get("DETECTIVE_FAST_MAX_TOKENS", "6000" if PROVIDER == "gemini" else "1500"))
 # Thinking counts against the cap on DeepSeek, so the strong calls get room.
 STRONG_MAX_TOKENS = int(os.environ.get("DETECTIVE_STRONG_MAX_TOKENS", "12000"))
 FAST_TIMEOUT_S = 60
@@ -163,6 +165,19 @@ def extract_json(text: str) -> dict:
     raise ValueError("unterminated JSON object in the reply")
 
 
+def _rate_limit_wait(exc: Exception) -> float | None:
+    """Seconds to wait before retrying a rate-limited call, or None when it is
+    not a per-minute limit. A spent daily quota is not worth waiting for."""
+    if getattr(exc, "status_code", None) != 429 and type(exc).__name__ != "RateLimitError":
+        return None
+    text = str(exc)
+    if re.search(r"PerDay|per day|daily", text, re.I):
+        return None
+    m = re.search(r"retry(?:Delay)?['\"]?\s*[:=]?\s*['\"]?(\d+(?:\.\d+)?)s", text, re.I) or \
+        re.search(r"retry in (\d+(?:\.\d+)?)\s*s", text, re.I)
+    return min(float(m.group(1)) + 2, 90) if m else 30.0
+
+
 def _is_transient(exc: Exception) -> bool:
     name = type(exc).__name__
     if name in {"APITimeoutError", "APIConnectionError", "RateLimitError", "InternalServerError"}:
@@ -206,6 +221,7 @@ def call_json(
     last_error: Exception | None = None
     repair_used = False
     attempt = 0
+    rate_waits = 0
     while attempt < 4:
         attempt += 1
         kwargs = dict(
@@ -229,6 +245,14 @@ def call_json(
                 attempt -= 1  # not a real attempt: retry the same call without JSON mode
                 continue
             last_error = exc
+            wait = _rate_limit_wait(exc)
+            if wait is not None and rate_waits < 12:
+                # A per-minute limit: wait it out without spending an attempt.
+                rate_waits += 1
+                retries += 1
+                attempt -= 1
+                time.sleep(wait)
+                continue
             if _is_transient(exc) and attempt < 4:
                 retries += 1
                 time.sleep(min(2 ** attempt, 12))

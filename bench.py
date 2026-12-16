@@ -85,6 +85,13 @@ def play_v1(strategy: str, case_path: str) -> dict:
     import models
     import resolution
 
+    # A thinking model spends part of the output cap on thinking; the old
+    # engine's 2048 cuts its JSON off (see agents.FALLBACK_MAX_OUTPUT_TOKENS).
+    # BENCH_V1_MAX_TOKENS gives it room without touching its prompts or logic.
+    import agents
+    cap = int(os.environ.get("BENCH_V1_MAX_TOKENS", "0") or 0)
+    if cap:
+        agents.get_llm.__defaults__ = (0.3, cap)
     dcase = Case.load(case_path)
     case = v1.load_case(case_path)
     state = models.GameState(case=case)

@@ -21,7 +21,11 @@ from .state import EvidenceItem, Notebook, PlanOut
 
 
 def _plan_path(case: Case) -> Path:
-    return Path(case.path).with_suffix(".plan.json")
+    # DETECTIVE_PLAN_TAG keeps plans written by different models apart
+    # (restaurant_case.plan.<tag>.json), so a test on one provider does not
+    # overwrite the plan another one uses.
+    tag = os.environ.get("DETECTIVE_PLAN_TAG", "").strip()
+    return Path(case.path).with_suffix(f".plan.{tag}.json" if tag else ".plan.json")
 
 
 def _case_hash(case: Case) -> str:

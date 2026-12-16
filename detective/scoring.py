@@ -152,8 +152,12 @@ def apply_reading(
             if f:
                 new.append(f)
 
-    # 2. An explicit admission of intent.
-    if reading.intent_admission:
+    # 2. An explicit admission of intent. One label is worth 80 points, so the
+    # code refuses the commonest misreading outright: words about paying the
+    # money back are the opposite of meaning the company to carry it.
+    if reading.intent_admission and _talks_about_repaying(reading.intent_admission):
+        dropped.append(f"intent admission rejected, it talks about repaying: {reading.intent_admission!r}")
+    elif reading.intent_admission:
         if quote_in(reading.intent_admission, answer):
             if not nb.intent_admissions:
                 new.append(Finding(
@@ -270,6 +274,18 @@ def _shows_now(state: GameState, case: Case, c: Commitment) -> bool:
     if not any(x.role == "central_defense" for x in state.notebook.commitments):
         return False
     return c.checkable_by.strip() in case.record_ids()
+
+
+_REPAY = re.compile(
+    r"\b(pay(ing)?\s+(it|that|this|them|the\s+\w+(\s+\w+)?)\s+back|pay\s+back|repay\w*|reimburs\w*|"
+    r"cover(ing)?\s+(it|that|this|the\s+(difference|overage|rest|cost|extra|amount))|"
+    r"out\s+of\s+my\s+(own\s+)?pocket|pay\s+(for\s+)?it\s+myself|settle\s+(it|up))\b",
+    re.I,
+)
+
+
+def _talks_about_repaying(text: str) -> bool:
+    return bool(_REPAY.search(text or ""))
 
 
 def _provisional_for(state: GameState, c: Commitment) -> Finding | None:

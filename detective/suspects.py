@@ -10,6 +10,7 @@ line, so the transcripts are real conversations.
 from __future__ import annotations
 
 import json
+import os
 
 from . import llm
 from .case import Case
@@ -77,5 +78,8 @@ Return only JSON: {{"answer": "..."}}"""
         who = "INVESTIGATOR" if t["role"] == "investigator" else "YOU"
         lines.append(f"{who}: {t['text']}")
     user = "CONVERSATION SO FAR:\n" + "\n".join(lines) + "\n\nYour next answer:"
-    out = llm.call_json("suspect", system, user, SuspectOut, temperature=0.8)
+    # The simulated player can run on its own model so it does not share a
+    # quota (or a bias) with the investigator being tested.
+    out = llm.call_json("suspect", system, user, SuspectOut, temperature=0.8,
+                        model=os.environ.get("DETECTIVE_SUSPECT_MODEL") or None)
     return out.answer.strip()
