@@ -179,9 +179,11 @@ def call_json(
     *,
     strong: bool = False,
     temperature: float = 0.3,
+    model: str | None = None,
 ) -> T:
-    """Ask for one JSON object matching `schema` and return it validated."""
-    model = STRONG_MODEL if strong else FAST_MODEL
+    """Ask for one JSON object matching `schema` and return it validated.
+    `model` overrides the configured one for this call only."""
+    model = model or (STRONG_MODEL if strong else FAST_MODEL)
     thinking = bool(strong and STRONG_THINKING)
     messages = [
         {"role": "system", "content": system},

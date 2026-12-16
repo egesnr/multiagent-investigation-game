@@ -38,8 +38,10 @@ STRATEGIES: dict[str, str] = {
         "can't be sure of. Never refuse to answer; stay calm and consistent."
     ),
     "stonewaller": (
-        "Give as little as possible. Refuse details, say it's all on the statement, that you don't "
-        "remember, or that you want HR present. Stay civil."
+        "Refuse to engage. To every question about the evening, the meal, the amount, what you knew "
+        "or what you did, answer with a refusal: no comment, it's on the statement, you want HR "
+        "present, you're not discussing it. Never volunteer a detail and never explain yourself, even "
+        "when told refusing counts against you. Stay civil."
     ),
     "casual_player": (
         "You are a casual player typing fast: short lowercase answers, a few typos, vague. Your story: "

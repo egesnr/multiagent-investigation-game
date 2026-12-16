@@ -187,3 +187,21 @@ def test_outcomes():
 if __name__ == "__main__":
     import pytest
     raise SystemExit(pytest.main([__file__, "-q"]))
+
+
+def test_conflict_explained_comes_back_off():
+    from detective.state import GameState, Reading, InconsistencyOut, ConflictUpdate
+    case = Case.load()
+    st = GameState(case_path=case.path)
+    st.transcript = [{"role": "investigator", "text": "q1"}, {"role": "suspect", "text": "I traveled alone"}]
+    st.question_count = 1
+    r = Reading(inconsistencies=[InconsistencyOut(quote="I traveled alone", conflicts_with="fact:colleague_on_trip",
+                                                  material=True, explanation="a colleague was on the trip")])
+    new, _ = scoring.apply_reading(st, case, r, "I traveled alone", None, None)
+    assert [(f.tag, f.points) for f in new] == [("CONTRADICTION", 15)]
+    st.transcript += [{"role": "investigator", "text": "q2"},
+                      {"role": "suspect", "text": "I meant nobody travelled with me, others may have been there"}]
+    st.question_count = 2
+    r2 = Reading(conflict_updates=[ConflictUpdate(id="i1", outcome="explained")])
+    scoring.apply_reading(st, case, r2, st.transcript[-1]["text"], "probe", None)
+    assert scoring.score(st) == 0 and st.notebook.inconsistencies[0].status == "explained"

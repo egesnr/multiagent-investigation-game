@@ -196,23 +196,28 @@ def apply_reading(
             subject=f"inconsistency:{iid}", source_id=iid,
         ))
 
-    # 4. The answer to a challenge settles the conflict that was put to them.
-    if last_move_type == "challenge" and last_challenge_id and reading.challenge_outcome:
-        inc = next((i for i in nb.inconsistencies if i.id == last_challenge_id), None)
-        if inc and inc.status in ("open", "challenged"):
-            if reading.challenge_outcome == "explained":
-                inc.status = "explained"
-                # Vice versa: a conflict they could explain comes back off.
-                state.findings = [f for f in state.findings if f.source_id != inc.id]
-                new = [f for f in new if f.source_id != inc.id]
-            else:
-                inc.status = "stands"
-                if inc.material:
-                    new.append(Finding(
-                        turn=turn, tag="CONTRADICTION", points=INCONSISTENCY_STANDS_EXTRA, locked=True,
-                        text=f"Put to them and not explained: \"{inc.quote}\"",
-                        subject=f"inconsistency-stands:{inc.id}", source_id=inc.id + "+",
-                    ))
+    # 4. An answer can settle an open conflict. Explained (asked or not): the
+    # points come back off. Kept without an explanation, or the story changed,
+    # after it was put to them: it stands and costs more.
+    for upd in reading.conflict_updates:
+        inc = next((i for i in nb.inconsistencies if i.id == upd.id), None)
+        if inc is None or inc.status not in ("open", "challenged") or inc.turn == turn:
+            continue
+        put_to_them = inc.status == "challenged" or (
+            last_move_type == "challenge" and last_challenge_id == inc.id
+        )
+        if upd.outcome == "explained":
+            inc.status = "explained"
+            state.findings = [f for f in state.findings if f.source_id != inc.id]
+            new = [f for f in new if f.source_id != inc.id]
+        elif put_to_them:
+            inc.status = "stands"
+            if inc.material:
+                new.append(Finding(
+                    turn=turn, tag="CONTRADICTION", points=INCONSISTENCY_STANDS_EXTRA, locked=True,
+                    text=f"Put to them and not explained: \"{inc.quote}\"",
+                    subject=f"inconsistency-stands:{inc.id}", source_id=inc.id + "+",
+                ))
 
     # 5. Refusing to give an account.
     if reading.refusal and reading.refusal.material:

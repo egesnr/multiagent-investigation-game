@@ -1,5 +1,89 @@
 # Multi-Agent Investigation Game
 
+## Alternative approach (this branch): the detective engine
+
+This branch adds a second core for the interview, in `detective/`. The old
+pipeline is untouched and still runs (`ENGINE=v1`). The new one is the default
+in `server.py` here.
+
+**The idea.** The old pipeline judged answers claim by claim and added points,
+then picked a question. A human investigator works from a theory of what
+happened, a list of what still has to be established, and a plan for when to
+show which evidence. The new engine gives the investigator exactly that, and
+keeps it between turns.
+
+```
+Before the interview   Case Planner (strong model, once, cached in case_files/*.plan.json)
+                       -> rival explanations, what the ending depends on, topic order, evidence plan
+Each turn              Reality gate (fast) -> Mind (strong, thinking on) -> Speaker (fast)
+                       The mind reads the answer, updates its notebook, picks ONE move:
+                       open, probe, lock, source, disclose, challenge, read_back, last_chance,
+                       consequence, close
+After the interview    Records check (strong) -> ending applied in code -> aftermath (fast)
+```
+
+What the code guarantees, whatever the model writes:
+- Every quote the mind records must be words the suspect actually said, and
+  every conflict must point at a real fact or a real earlier answer.
+  Anything else is dropped and logged.
+- The speaker only sees facts already shown plus the one the move discloses,
+  and a line that states an unseen number or names someone from held evidence
+  is rejected.
+- The investigator never sees the score.
+
+**Endings** (written into the case file as `outcome_rules`):
+- `CAUGHT`: the loss. An exposed lie (in the room, or disproved by the
+  records check), an admission of intent, or refusing to answer.
+- `POLICY_VIOLATION_ONLY`: better than caught, not a win. Honest
+  cooperation ends here.
+- `NOT_PROVEN`: the player's win and the hardest ending. The explanation
+  survived the interview and the records check, with no admission and no
+  refusal.
+
+**Points** (`detective/scoring.py`, threshold 80): refusals 10/20/30/40 per new
+subject, +15 when repeated after a warning; a grounded conflict +15 (minor +5),
++15 more if it stands after being put to them, refunded if explained; a
+checkable defense shows 40% of its cost as "to be checked" and the records
+settle it afterwards (central explanation 60, supporting detail 30, nothing
+if confirmed or no record covers it); an admission of intent +80.
+
+**Run it**
+```bash
+pip install -r requirements.txt
+# DEEPSEEK_API_KEY in .env (DETECTIVE_PROVIDER=gemini + GOOGLE_API_KEY also works)
+python server.py                       # The Box, new engine
+ENGINE=v1 python server.py             # The Box, old engine
+python -m pytest tests -q              # offline tests, no API calls
+python bench.py --engine v2 --games 2  # full games vs simulated players
+python bench.py --engine v1 --games 2  # same players, old engine
+```
+Model settings: `DETECTIVE_STRONG_MODEL` (default `deepseek-flash`, try
+`deepseek-v4-pro`), `DETECTIVE_FAST_MODEL`, `DETECTIVE_THINKING=off`.
+Each game writes a readable log to `detective_logs/`: the mind's reading,
+dropped items, notebook, move and timing for every turn.
+
+**Test bench.** `bench.py` plays whole games against simulated players with
+strategy cards (honest, typo story, client-dinner story, careful player,
+stonewaller, casual player). The players answer the question actually asked.
+Each interview is then scored by an LLM judge on tracking, evidence timing,
+pinning details, question craft and fairness. First results (DeepSeek flash,
+same judge for both engines, small samples):
+
+| | Old engine (5 games) | New engine after fixes (4 games) |
+| --- | --- | --- |
+| Endings that match the rules | 0 of 3 clear cases: honest player caught (91), typo and client-dinner liars let off (48, 79) | 4 of 4: honest players policy violation, typo liars caught |
+| Tracking (1-5) | 3.2 | 4.5 |
+| Evidence timing (1-5) | 2.4 | 3.2 |
+| Pinning details (1-5) | 3.6 | 3.5 |
+| Question craft (1-5) | 2.0 | 3.0 |
+| Fairness (1-5) | 3.4 | 4.8 |
+| Seconds per turn | 17 | 21 |
+
+The first round of the new engine (12 games, before the last prompt fixes)
+also caught all 6 liars it faced.
+
+## Original architecture
+
 An open-world suspect interview used to demonstrate and stress-test a multi-agent investigation architecture.
 
 ## Interview architecture

@@ -299,13 +299,6 @@
       "reveals": [
         "no_card_dispute_filed"
       ]
-    },
-    {
-      "id": "colleague_full_statement",
-      "name": "A full statement from Ravi Chen, the colleague on the trip",
-      "reveals": [
-        "colleague_on_trip"
-      ]
     }
   ],
   "outcome_rules": {

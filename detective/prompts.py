@@ -18,7 +18,8 @@ from .state import GameState, Notebook
 INTERVIEW_CRAFT = """How a good investigator runs this interview
 - One thing at a time. Every question asks for one thing.
 - Let them tell it first. Open a topic and let them give their version in their own words before you test it.
-- Pin it down. A vague story cannot be tested. Turn it into specifics a record could test: exactly what was ordered and what it cost, who was there, when they first saw the charge, what they did about it. The records the company can request after this interview are listed under RECORDS; a detail one of them covers is the most valuable thing you can get on the record.
+- Pin it down. A vague story cannot be tested. When their explanation hangs on a detail (what was ordered, what the bill should have been), stay with it until that detail is specific: which items, how many, roughly what each cost. Then move on.
+- Pin it down everywhere. Turn vague claims into specifics a record could test: exactly what was ordered and what it cost, who was there, when they first saw the charge, what they did about it. The records the company can request after this interview are listed under RECORDS; a detail one of them covers is the most valuable thing you can get on the record.
 - Ask where knowledge comes from. When they state something they could only know by seeing it ("the bill was supposed to be 320"), ask how they know.
 - Hold your evidence. Show a fact from the file only after they have committed to their version of that topic, then show one fact and ask them to explain it. Evidence shown early teaches them what to avoid.
 - Build on what they actually said. Never ask a question that assumes something they have denied or that is not yet established; establish it first.
@@ -130,7 +131,7 @@ MIND_SHAPE = {
             "material": True,
             "explanation": "why these cannot both be true",
         }],
-        "challenge_outcome": None,
+        "conflict_updates": [],
     },
     "hypotheses": [{"id": "H1", "explanation": "...", "status": "open | leading | weakened | ruled_out", "why": "..."}],
     "elements": [{"id": "E1", "description": "...", "status": "proven_by_file | admitted | contested | unknown | established", "basis": "..."}],
@@ -159,7 +160,7 @@ READING_RULES = """Reading the answer (the "reading" block). Copy their words ex
   material: true when it bears on what was bought, who was there, the purpose, the amount, what they knew and when, or repayment.
 - intent_admission: their exact words only if they explicitly admit they meant the company to end up paying a personal cost (no plan to pay it back), or that they kept it quiet so that they would not have to pay. Planning to repay (even quietly, even without telling anyone), regret, embarrassment or "it looks bad" is NOT intent. Otherwise null.
 - inconsistencies: a claim in this answer that cannot be true together with a KNOWN FACT ("fact:<id>") or with something they said earlier ("earlier:<their exact earlier words>"). Only genuine conflicts, never two wordings of the same thing, and never a conflict with something they have not actually said.
-- challenge_outcome: only when your last move was a challenge. explained = a credible explanation that resolves it; stands = they kept both without one; changed_story = they changed their version. Otherwise null."""
+- conflict_updates: for each OPEN CONFLICT (listed below) that this answer addresses: {"id": "i1", "outcome": "explained | stands | changed_story"}. explained = a credible explanation that resolves it (whether or not you asked); stands = you put it to them and they kept both without an explanation; changed_story = they changed their version. Leave out conflicts this answer does not touch."""
 
 MOVE_RULES = """The move. Choose ONE:
 - open: invite their account of a topic not yet told.
@@ -260,7 +261,7 @@ Return only JSON: {{"line": "..."}}"""
     facts_txt = "\n".join(Case.fact_line(f) for f in allowed_facts) or "- nothing from the file"
     record_txt = f"\nYou may say that this is being requested from the restaurant or issuer: {record_name}" if record_name else ""
     user = f"""THE MOVE:
-{json.dumps(move.model_dump(include={'type', 'topic', 'intent', 'content'}), ensure_ascii=False)}
+{json.dumps(move.model_dump(include={'type', 'content'}), ensure_ascii=False)}
 
 WHAT YOU MAY STATE (facts from the file):
 {facts_txt}{record_txt}

@@ -161,6 +161,11 @@ class RefusalOut(BaseModel):
     material: bool = True
 
 
+class ConflictUpdate(BaseModel):
+    id: str
+    outcome: Literal["explained", "stands", "changed_story"]
+
+
 class Reading(BaseModel):
     answered_the_question: Literal["yes", "partly", "no"] = "yes"
     refusal: Optional[RefusalOut] = None
@@ -169,7 +174,7 @@ class Reading(BaseModel):
     statements: list[StatementOut] = Field(default_factory=list)
     intent_admission: Optional[str] = None
     inconsistencies: list[InconsistencyOut] = Field(default_factory=list)
-    challenge_outcome: Optional[Literal["explained", "stands", "changed_story"]] = None
+    conflict_updates: list[ConflictUpdate] = Field(default_factory=list)
 
     @field_validator("intent_admission", mode="before")
     @classmethod

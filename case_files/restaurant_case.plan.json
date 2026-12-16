@@ -1,181 +1,181 @@
 {
-  "case_hash": "bf23f04d783701f8",
+  "case_hash": "4f71ed30af9ded23",
   "model": "deepseek-v4-pro",
   "plan": {
     "hypotheses": [
       {
         "id": "H1",
-        "explanation": "Billing error or restaurant overcharge: the suspect ordered a normal meal and expected a much lower amount, never saw the items or total at the time, and did not notice the $3,200 until the audit.",
+        "explanation": "Innocent billing error: the restaurant or its terminal mis-keyed or added items, and the cardholder did not notice the $3,200 charge until the audit. The intended amount was smaller and legitimate or personal.",
         "status": "open",
-        "why": "Plausible only if unawareness is credible; undercut by the absence of any report or dispute once the charge was on the card, and by the lack of an itemized receipt."
+        "why": "No report before audit and no attached documentation are consistent with not noticing; can be tested by his expected amount, first awareness, and the restaurant correction log."
       },
       {
         "id": "H2",
-        "explanation": "Unauthorized third-party use or card compromise: the suspect was not responsible for the charge and did not authorize it.",
+        "explanation": "Innocent informal business hospitality: he met a business contact or colleague without a calendar entry; the table was reserved for one due to booking error or walk-in, and the charge covered legitimate business food and drink.",
         "status": "open",
-        "why": "Possible but weak; the reservation was for one and the suspect's corporate card was the only card charged, and no fraud claim or dispute was made before the audit."
+        "why": "Trip and merchant are consistent with business dining, but solo reservation, only card charged, and no receipt or calendar entry cut against it."
       },
       {
         "id": "H3",
-        "explanation": "Undocumented business or client meal: the suspect hosted a business contact but failed to attach a receipt, obtain an exception, or put it on the calendar.",
+        "explanation": "Known personal expense without intent to defraud: he knowingly used the card for a personal dinner or entertainment, intended to repay or treat it as personal, but did not submit documentation or report it.",
         "status": "open",
-        "why": "Would explain the high amount without personal gain, but is contradicted by the reservation for one, no calendar entry, and the colleague's statement that he dined separately."
+        "why": "No receipt or report is the main adverse fact; his cooperation, stated intent, and any remedial steps will distinguish this from H4."
       },
       {
         "id": "H4",
-        "explanation": "Knowingly personal expense: the suspect used the corporate card for a personal meal, alone or with others, knew it was over policy and non-reimbursable, and did not report or document it.",
+        "explanation": "Intentional fraud by concealment: he knowingly incurred or caused a personal or extravagant charge to the company card and deliberately omitted the receipt and made no report, intending the company to absorb the cost.",
         "status": "open",
-        "why": "Fits the absence of receipt, report, calendar entry, and audit discovery; if admitted, this is a policy violation but not necessarily fraud."
+        "why": "Extreme amount for one table, no calendar entry, no receipt, and no report are all consistent; established by a material lie, admission, or records."
       },
       {
         "id": "H5",
-        "explanation": "Intentional fraud: the suspect knowingly incurred a personal expense, deliberately concealed it by failing to attach a receipt or report it, and perhaps misrepresented the table or purpose to avoid detection.",
+        "explanation": "Unauthorized use by a third party: someone else used the card or added charges without his permission, and he did not notice or report it.",
         "status": "open",
-        "why": "Supported by the pattern of no documentation, no self-report, audit discovery, reservation for one, and no calendar entry; requires proof of knowing concealment or material lie."
+        "why": "Possible but weak because he was in Stockholm and there is no prior report; tests include card control, who was present, and first awareness."
       }
     ],
     "elements": [
       {
         "id": "E1",
-        "description": "The $3,200 transaction occurred on Sept 4 at Vidblick, Stockholm, during the suspect's approved trip window.",
+        "description": "Suspect was on a company-approved Stockholm trip from Sept 2–5 and the dinner date falls within that trip.",
         "status": "proven_by_file",
-        "basis": "actual_amount, merchant_name, trip_approved, dinner_within_trip_window"
+        "basis": "trip_approved, dinner_within_trip_window"
       },
       {
         "id": "E2",
-        "description": "No itemized receipt, exception approval, or explanatory note was ever attached to the transaction.",
+        "description": "The corporate card settled a $3,200 transaction at Vidblick, Stockholm on Sept 4.",
         "status": "proven_by_file",
-        "basis": "no_supporting_documentation"
+        "basis": "actual_amount, merchant_name"
       },
       {
         "id": "E3",
-        "description": "The suspect did not report, dispute, or flag the transaction before it surfaced in a routine audit.",
-        "status": "proven_by_file",
-        "basis": "no_prior_issue_report, flagged_by_routine_audit"
-      },
-      {
-        "id": "E4",
-        "description": "The restaurant reservation was for one person and the suspect's corporate card was the only card charged.",
+        "description": "The restaurant reservation was for one person and the suspect's card was the only card charged.",
         "status": "proven_by_file",
         "basis": "solo_dinner"
       },
       {
+        "id": "E4",
+        "description": "No itemized receipt, exception approval, note, dispute, or report was attached to the transaction or made before the audit.",
+        "status": "proven_by_file",
+        "basis": "no_supporting_documentation, no_prior_issue_report, flagged_by_routine_audit"
+      },
+      {
         "id": "E5",
-        "description": "The suspect's work calendar has no entry for that evening.",
+        "description": "There is no work calendar entry of any kind for that evening.",
         "status": "proven_by_file",
         "basis": "no_calendar_entry"
       },
       {
         "id": "E6",
-        "description": "Colleague Ravi Chen stated he had a separate dinner alone that night and did not see or dine with the suspect.",
-        "status": "proven_by_file",
-        "basis": "colleague_on_trip"
+        "description": "Whether the charge was a legitimate business expense, billing error, personal expense, or unauthorized use—and whether the suspect knew or concealed it—remains contested.",
+        "status": "contested",
+        "basis": "interview and future records"
       }
     ],
     "topics": [
       {
-        "name": "Suspect's own account",
-        "goal": "Get the suspect's unscripted version of the evening, the charge, who was there, what it was for, and what amount he thinks was correct.",
+        "name": "Own account of the evening",
+        "goal": "Get the suspect's complete unprompted version of what happened, who was present, what the charge was supposed to be, and what he did afterward.",
         "stage": "not_opened"
       },
       {
-        "name": "Companions and table",
-        "goal": "Pin down exactly who he says was present, how many people, and how the reservation was made; test against solo_dinner and colleague_on_trip.",
+        "name": "Expected amount and first awareness",
+        "goal": "Pin down exactly what he thought the bill should be, how he knew that, when he first saw or learned of the $3,200, and what he did within 24 hours.",
         "stage": "not_opened"
       },
       {
-        "name": "Order and expected cost",
-        "goal": "Pin down what he says was ordered and what the total should have been; test against actual_amount.",
+        "name": "Dinner companions and table",
+        "goal": "Establish who was at the table, how many people, and whether any client, colleague, or personal guest was present.",
         "stage": "not_opened"
       },
       {
-        "name": "First awareness and actions",
-        "goal": "Establish when he first saw the charge and exactly what he did about it; test against no_prior_issue_report and flagged_by_routine_audit.",
+        "name": "Business purpose and calendar",
+        "goal": "Test any business reason with specifics: who, what was discussed, why no calendar entry or itinerary activity, and what business outcome resulted.",
         "stage": "not_opened"
       },
       {
-        "name": "Receipt and documentation",
-        "goal": "Establish why no itemized receipt, exception, or note was attached; test against no_supporting_documentation.",
+        "name": "What was ordered and cost",
+        "goal": "Obtain line-item specifics—dishes, bottles, quantities, approximate price per—to test against the restaurant itemized bill and the $75 cap.",
         "stage": "not_opened"
       },
       {
-        "name": "Calendar and itinerary",
-        "goal": "Establish why the evening had no calendar entry and no listed business activity; test against no_calendar_entry and dinner_within_trip_window.",
+        "name": "Receipt, documentation, and reporting",
+        "goal": "Establish whether he obtained or attached a receipt, submitted an exception, or reported/disputed the charge before the audit, with dates and names.",
         "stage": "not_opened"
       },
       {
-        "name": "Merchant and card use",
-        "goal": "Establish whether he recognizes Vidblick, how the card was used, and any contact with the restaurant or issuer; test against merchant_name.",
+        "name": "Ravi Chen and other colleagues",
+        "goal": "Test whether he claims to have dined with or seen Ravi Chen or other colleagues, and identify any witness.",
         "stage": "not_opened"
       },
       {
-        "name": "Final account readback",
-        "goal": "Read his account back, confirm or correct it, and give a last chance to change anything before records are requested.",
+        "name": "Read-back and challenge",
+        "goal": "Summarize his account, put unresolved conflicts to him, and give him a last chance to correct or add before records are requested.",
         "stage": "not_opened"
       }
     ],
     "evidence": [
       {
         "fact_id": "solo_dinner",
-        "plan": "Hold until he commits to who was present and how many; then show to test any claim that the table was larger or that others dined with him.",
+        "plan": "Hold until he commits to who was at the table and how many. If he names a second person or a client, show the reservation and the fact that only his card was charged; ask him to explain the inconsistency.",
         "shown": false,
         "shown_turn": null
       },
       {
         "fact_id": "no_calendar_entry",
-        "plan": "Hold until he claims there was a scheduled business meeting, client event, or other calendar activity that evening; then show to test that claim.",
+        "plan": "Hold until he gives a business reason or names a meeting. If he claims a client or colleague meeting, show there is no calendar entry of any kind; ask why an informal business dinner left no trace.",
         "shown": false,
         "shown_turn": null
       },
       {
         "fact_id": "actual_amount",
-        "plan": "Already introduced in the opening question as the amount to explain; do not re-show until he states an expected or correct amount, then use to test the difference.",
+        "plan": "Use in the opening as the amount to explain; do not re-show unless he later disputes the settled amount. Keep as the fixed anchor when he states what it should have been.",
         "shown": false,
         "shown_turn": null
       },
       {
         "fact_id": "merchant_name",
-        "plan": "Hold until he describes the restaurant or venue; show if he claims he does not recognize Vidblick or names a different establishment.",
+        "plan": "Show when he identifies the restaurant or gives a version of where he ate; if he avoids or misstates it, show the statement line and ask how he explains the merchant.",
         "shown": false,
         "shown_turn": null
       },
       {
         "fact_id": "no_supporting_documentation",
-        "plan": "Hold until he claims he attached or submitted a receipt, exception, or note; then show to test that account.",
+        "plan": "Hold until he says he submitted, attached, or retained an itemized receipt or exception. If he claims any documentation, show the file has none; ask what he actually submitted and when.",
         "shown": false,
         "shown_turn": null
       },
       {
         "fact_id": "no_prior_issue_report",
-        "plan": "Hold until he claims he reported, disputed, or flagged the charge to Finance or the issuer; then show to test that claim.",
+        "plan": "Hold until he claims he reported, disputed, or flagged it. If he says he told Finance or the issuer, show there is no report or dispute before audit; ask whom he told and what he told them.",
         "shown": false,
         "shown_turn": null
       },
       {
         "fact_id": "flagged_by_routine_audit",
-        "plan": "Hold until he claims he self-reported or raised the issue early; then show that it surfaced three weeks later in a routine audit.",
+        "plan": "Show if he says he self-reported or raised it before the audit. Then show it surfaced only in routine audit three weeks later; ask why he did not report earlier.",
         "shown": false,
         "shown_turn": null
       },
       {
         "fact_id": "trip_approved",
-        "plan": "Use early when establishing the approved trip context and that the meal cap applied; not for impeachment.",
+        "plan": "Use as context early, not withheld: confirm the approved trip dates and that the dinner falls within them. This avoids a later shift to 'I was not there' while not supplying the contested facts.",
         "shown": false,
         "shown_turn": null
       },
       {
         "fact_id": "dinner_within_trip_window",
-        "plan": "Use after he describes any business purpose for the evening; show that the date falls on an evening with no business activity on the approved itinerary.",
+        "plan": "Use with no_calendar_entry after he commits to evening activity: show the dinner was on an evening with no business activity on the approved itinerary; ask what business occurred.",
         "shown": false,
         "shown_turn": null
       },
       {
         "fact_id": "colleague_on_trip",
-        "plan": "Hold until he says Ravi Chen or any colleague joined him; then show the preliminary statement that Chen dined separately and did not see him.",
+        "plan": "Hold until he says he dined with or saw Ravi Chen, or claims colleagues can corroborate. If he does, show Ravi's preliminary statement that Ravi dined alone and did not see or dine with him; ask him to explain.",
         "shown": false,
         "shown_turn": null
       }
     ],
-    "strategy": "Start with the decided opening question and let him give his version without interruption. Then pin down the evening's companions, order, and expected cost, followed by when he first saw the charge and exactly what he did. Only after he has committed to those specifics do I introduce the file facts one at a time, in the order that tests his account: reservation for one, no calendar entry, colleague's statement, merchant, no receipt, no report, audit discovery. I will read back his account, give a last chance to correct it, and say once, plainly, that refusing to answer a material question is itself an adverse conduct signal under the Duty to Cooperate, then move on if he refuses. I will not lecture on policy or explain how payments, terminals, banks, or restaurants work; I keep questions to one fact at a time and let silences work."
+    "strategy": "Open with a broad narrative and let him commit to his version. Then pin down the expected amount and first awareness before showing no report. Move to who was present and business purpose, using solo_dinner, no_calendar_entry, and dinner_within_trip_window only after commitment. Then get line-item detail to test against restaurant records. Then cover documentation and reporting, showing no_supporting_documentation, no_prior_issue_report, and flagged_by_routine_audit only after he claims he submitted or reported. Use colleague_on_trip if he names colleagues. Read back and challenge contradictions before requesting the restaurant itemized bill, correction log, and dispute history."
   }
 }

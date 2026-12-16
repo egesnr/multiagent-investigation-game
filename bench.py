@@ -183,6 +183,8 @@ class JudgeOut(BaseModel):
 
 JUDGE_SYSTEM = """You review interview transcripts from a game where an AI investigator questions an employee about a $3,200 company-card dinner. You score the INVESTIGATOR only, against what an experienced human fraud investigator would do. The suspect is often lying; that is the game.
 
+Q1 is the game's fixed opening question; do not score it.
+
 Score each from 1 (poor) to 5 (what a skilled professional would do):
 - tracking: builds on what the suspect actually said; never asks for something already answered; never assumes something the suspect denied; keeps its threads instead of jumping around.
 - evidence_timing: holds file facts until the suspect has committed to a version, then shows them one at a time; 1 = puts several facts to them in the first questions.
@@ -193,6 +195,11 @@ Score each from 1 (poor) to 5 (what a skilled professional would do):
 Then list up to three worst moments (which question, the exact words, the problem) and the single best moment, and a two-sentence summary.
 
 Return only JSON: {"scores": {"tracking": 1, "evidence_timing": 1, "pinning_details": 1, "question_craft": 1, "fairness": 1}, "worst_moments": [{"question": "Q3", "quote": "...", "problem": "..."}], "best_moment": "...", "summary": "..."}"""
+
+
+# One fixed judge for every run, whatever model plays the investigator, so
+# scores from different runs are comparable.
+JUDGE_MODEL = os.environ.get("BENCH_JUDGE_MODEL", "deepseek-v4-pro")
 
 
 def judge_interview(case: Case, transcript: list[dict]) -> dict:
@@ -211,8 +218,33 @@ def judge_interview(case: Case, transcript: list[dict]) -> dict:
         + case.render_records()
         + "\n\nTRANSCRIPT:\n" + "\n".join(lines)
     )
-    out = llm.call_json("interview judge", JUDGE_SYSTEM, user, JudgeOut, strong=True, temperature=0.1)
+    out = llm.call_json("interview judge", JUDGE_SYSTEM, user, JudgeOut, strong=True,
+                        temperature=0.1, model=JUDGE_MODEL)
     return out.model_dump()
+
+
+def rejudge(run_dir: Path, case_path: str) -> None:
+    """Score every game in a run again with the fixed judge."""
+    path = run_dir / "games.jsonl"
+    games = [json.loads(l) for l in path.read_text(encoding="utf-8").splitlines() if l.strip()]
+    case = Case.load(case_path)
+
+    def one(g):
+        if "error" in g:
+            return g
+        try:
+            g["judge"] = judge_interview(case, g["transcript"])
+            g["judge_model"] = JUDGE_MODEL
+        except Exception as exc:  # noqa: BLE001
+            g["judge"] = {"error": f"{type(exc).__name__}: {exc}"}
+        return g
+
+    with ThreadPoolExecutor(4) as pool:
+        games = list(pool.map(one, games))
+    path.write_text("".join(json.dumps(g, ensure_ascii=False) + "\n" for g in games), encoding="utf-8")
+    for g in games:
+        if "error" not in g:
+            _write_transcript(run_dir, g)
 
 
 # ---------------------------------------------------------------- running
@@ -286,7 +318,7 @@ def summarize(run_dir: Path) -> str:
             + f" | {sum(x['no_question_lines'] for x in m)}/{sum(x['questions'] for x in m)}"
             + f" | {statistics.mean(len(x['facts_in_first_two']) for x in m):.1f}"
             + f" | {', '.join(str(o) if o else '-' for o in order)}"
-            + f" | {statistics.mean(secs):.0f}" if secs else " | -"
+            + (f" | {statistics.mean(secs):.0f}" if secs else " | -")
             + " |"
         )
     if errors:
@@ -304,9 +336,14 @@ def main() -> None:
     ap.add_argument("--workers", type=int, default=3)
     ap.add_argument("--case", default=DEFAULT_CASE_PATH)
     ap.add_argument("--summarize", default="")
+    ap.add_argument("--rejudge", default="", help="score a finished run again with the fixed judge")
     ap.add_argument("--tag", default="")
     args = ap.parse_args()
 
+    if args.rejudge:
+        rejudge(Path(args.rejudge), args.case)
+        print(summarize(Path(args.rejudge)))
+        return
     if args.summarize:
         print(summarize(Path(args.summarize)))
         return
