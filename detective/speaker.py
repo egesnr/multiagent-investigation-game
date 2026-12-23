@@ -18,8 +18,6 @@ from .state import GameState, LineReviewOut, Move, SpeakerOut
 ATTEMPTS = 3
 MAX_WORDS = 30
 MAX_WORDS_READ_BACK = 65
-# Said only when every attempt would give something away.
-NEUTRAL_LINE = "Go on. Tell me more about that."
 
 
 def allowed_facts(case: Case, state: GameState, move: Move) -> list[dict]:
@@ -59,7 +57,8 @@ def review(case: Case, state: GameState, move: Move, line: str, allowed: list[di
     return harmful, clumsy
 
 
-def speak(case: Case, state: GameState, move: Move) -> str:
+def speak(case: Case, state: GameState, move: Move) -> tuple[str | None, list[str]]:
+    """(line, problems). The line is None when no attempt could be said."""
     facts = allowed_facts(case, state, move)
     record_name = None
     if move.mention_record_id:
@@ -67,16 +66,18 @@ def speak(case: Case, state: GameState, move: Move) -> str:
     system, user = speaker_messages(case, state, move, facts, record_name)
     prompt = user
     usable: str | None = None
+    problems: list[str] = []
     for attempt in range(ATTEMPTS):
         label = "speaker" if attempt == 0 else "speaker retry"
         line = llm.call_json(label, system, prompt, SpeakerOut, temperature=0.5).line.strip()
         harmful, clumsy = review(case, state, move, line, facts, record_name)
         if not harmful and not clumsy:
-            return line
+            return line, problems
+        problems += harmful
         if not harmful:
             if usable is not None:
-                return line
+                return line, problems
             usable = line
         prompt = (f"{user}\n\nYou drafted: {line}\nIt cannot be said because "
                   + "; ".join(harmful + clumsy) + ". Say the move another way, without that.")
-    return usable or NEUTRAL_LINE
+    return usable, problems

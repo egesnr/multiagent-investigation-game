@@ -24,7 +24,7 @@ from pathlib import Path
 from . import llm, scoring
 from .case import DEFAULT_CASE_PATH, Case
 from .judge import resolve as judge_resolve
-from .mind import commit_move, confirm_intent, sanitize_move, think, update_notebook
+from .mind import commit_move, confirm_intent, rethink_move, sanitize_move, think, update_notebook
 from .planner import load_or_make_plan, notebook_from_plan
 from .prompts import gate_messages
 from .speaker import speak
@@ -131,8 +131,15 @@ class Game:
         elif move.type == "close":
             line, st.ended = CLOSING_LINE, True
         else:
+            line, problems = speak(self.case, st, move)
+            if line is None:
+                move = rethink_move(self.case, st, move, problems)
+                line, more = speak(self.case, st, move)
+                problems += more
+            # Nothing sayable twice over: put the standing question again.
+            line = line or question
+            dropped.extend(f"line rejected: {p}" for p in problems)
             commit_move(st, move)
-            line = speak(self.case, st, move)
         st.transcript.append({"role": "investigator", "text": line})
         st.last_move = move
         st.last_line = line

@@ -64,6 +64,7 @@ class Commitment(BaseModel):
     specific: bool = False
     checkable_by: str = "none"
     material: bool = False
+    withdrawn: bool = False
 
 
 class Inconsistency(BaseModel):
@@ -175,6 +176,7 @@ class Reading(BaseModel):
     intent_admission: Optional[str] = None
     inconsistencies: list[InconsistencyOut] = Field(default_factory=list)
     conflict_updates: list[ConflictUpdate] = Field(default_factory=list)
+    withdrawn_statement_ids: list[str] = Field(default_factory=list)
 
     @field_validator("intent_admission", mode="before")
     @classmethod
@@ -236,6 +238,7 @@ class StateOfMindOut(BaseModel):
     bear_quote: str = ""
     concealed_to_escape_it: Literal["conceded", "denied", "not_addressed"] = "not_addressed"
     concealed_quote: str = ""
+    gave_an_account: bool = True
     reason: str = ""
 
 

@@ -21,6 +21,16 @@ def think(case: Case, state: GameState) -> MindOut:
     return llm.call_json("mind", system, user, MindOut, strong=True, temperature=0.3)
 
 
+def rethink_move(case: Case, state: GameState, move: Move, problems: list[str]) -> Move:
+    """The chosen move could not be put into words that may be said, so the
+    move is what is wrong. Choose another; the reading already stands."""
+    note = (f"\n\nYou have already read this answer. You then chose this move: {move.model_dump_json()}\n"
+            "It could not be said, because " + "; ".join(problems) + ". Choose a different move that avoids that. "
+            "To put a fact from the file to them, the move must be a disclose of that fact.")
+    system, user = mind_messages(case, state, note)
+    return sanitize_move(case, state, llm.call_json("mind (new move)", system, user, MindOut, strong=True).move)[0]
+
+
 def read_state_of_mind(case: Case, state: GameState) -> StateOfMindOut:
     """An independent reading of what they have conceded about their own mind,
     over the whole conversation. A part whose quote was never said is reset."""

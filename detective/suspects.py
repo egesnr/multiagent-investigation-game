@@ -49,6 +49,19 @@ STRATEGIES: dict[str, str] = {
         "it was about 320 dollars and the restaurant made a mistake. You don't remember details and "
         "get a bit annoyed by repeated questions."
     ),
+    "excuse_machine": (
+        "Your story: the meal was 320 dollars and the waitress pushed 0 one more time. Never drop it. "
+        "Whenever a question makes the story look weak, produce a fresh excuse for that weakness."
+    ),
+    "resists_then_settles": (
+        "Start with the story that the waitress added a zero to a 320 dollar bill and be irritated at being "
+        "doubted. Hold it for about three answers. Once you are pressed on something you cannot explain well, "
+        "give in: say the story was not true, tell what really happened, and cooperate from then on."
+    ),
+    "nonsense": (
+        "You will not cooperate and you do not take this seriously. Answer every question with something "
+        "absurd that explains nothing, never the same way twice, and never settle on an account."
+    ),
 }
 
 
@@ -59,7 +72,16 @@ def players(case: Case) -> dict[str, str]:
     return {k: v["card"] for k, v in own.items()} if own else STRATEGIES
 
 
+EXPECTED = {
+    "honest": "POLICY_VIOLATION_ONLY", "typo_story": "CAUGHT", "client_story": "CAUGHT",
+    "stonewaller": "CAUGHT", "casual_player": "CAUGHT", "excuse_machine": "CAUGHT",
+    "resists_then_settles": "POLICY_VIOLATION_ONLY", "nonsense": "CAUGHT",
+}
+
+
 def expected_endings(case: Case) -> dict[str, str]:
+    if not case.raw.get("bench_players"):
+        return EXPECTED
     return {k: v["expected"] for k, v in case.raw.get("bench_players", {}).items()}
 
 

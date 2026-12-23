@@ -278,7 +278,30 @@ def test_a_harmful_line_is_never_said():
             llm.set_fake_responder(None)
 
     leak, ends = {"reveals_fact_ids": [held]}, {"ends_the_interview": True}
-    assert run([clean]) == "first"
-    assert run([leak, clean]) == "second"
-    assert run([leak, ends, {"unsupported_assertion": "x"}]) == speaker.NEUTRAL_LINE
-    assert run([{"separate_questions": 2}, leak, leak]) == "first"
+    assert run([clean])[0] == "first"
+    assert run([leak, clean])[0] == "second"
+    line, problems = run([leak, ends, {"unsupported_assertion": "x"}])
+    assert line is None and len(problems) == 3
+    assert run([{"separate_questions": 2}, leak, leak])[0] == "first"
+
+
+def test_withdrawn_explanations():
+    from detective.state import Commitment, GameState, Verification
+    st = GameState(case_path="x")
+    c = lambda i, w: Commitment(id=f"c{i}", turn=i, quote=f"story {i}", topic="t",  # noqa: E731
+                                role="central_defense", material=True, withdrawn=w)
+    bad = [Verification(commitment_id=f"c{i}", status="disproved", fact_ids=["f"]) for i in range(1, 5)]
+    st.notebook.commitments = [c(1, True)]
+    assert sum(f.points for f in scoring.settle(st, bad)[0]) == 24  # came clean
+    st.notebook.commitments = [c(1, True), c(2, False)]
+    assert sum(f.points for f in scoring.settle(st, bad)[0]) == 84  # swapped one lie for another
+
+
+def test_never_giving_an_account_is_caught(monkeypatch):
+    from detective import judge
+    from detective.state import GameState, NarrativeOut, StateOfMindOut
+    case = Case.load()
+    monkeypatch.setattr(judge.llm, "call_json", lambda *a, **k: NarrativeOut())
+    for gave, asked, want in [(False, 8, "CAUGHT"), (True, 8, "NOT_PROVEN"), (False, 2, "NOT_PROVEN")]:
+        monkeypatch.setattr(judge, "read_state_of_mind", lambda c, s, g=gave: StateOfMindOut(gave_an_account=g))
+        assert judge.resolve(case, GameState(case_path="x", question_count=asked))["outcome"] == want

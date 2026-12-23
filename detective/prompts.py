@@ -53,7 +53,7 @@ def _notebook_json(nb: Notebook) -> str:
         "topics": [t.model_dump() for t in nb.topics],
         "evidence_plan": [e.model_dump() for e in nb.evidence],
         "their_statements_on_record": [
-            {k: c.model_dump()[k] for k in ("id", "turn", "quote", "topic", "role", "checkable_by")}
+            {k: c.model_dump()[k] for k in ("id", "turn", "quote", "topic", "role", "checkable_by", "withdrawn")}
             for c in nb.commitments
         ],
         "conflicts": [i.model_dump() for i in nb.inconsistencies],
@@ -131,6 +131,7 @@ MIND_SHAPE = {
             "explanation": "why these cannot both be true",
         }],
         "conflict_updates": [],
+        "withdrawn_statement_ids": [],
     },
     "hypotheses": [{"id": "H1", "explanation": "...", "status": "open | leading | weakened | ruled_out", "why": "..."}],
     "elements": [{"id": "E1", "description": "...", "status": "proven_by_file | admitted | contested | unknown | established", "basis": "..."}],
@@ -164,7 +165,8 @@ READING_RULES = """Reading the answer (the "reading" block). Judge what they mea
   material: true when the ending could turn on it.
 - intent_admission: their exact words if you think they have conceded that they meant the company to bear what was theirs to bear, or that they hid it to escape bearing it. This only flags the passage; it is then read independently. Otherwise null.
 - inconsistencies: a claim in this answer that cannot be true together with a KNOWN FACT ("fact:<id>") or with something they said earlier ("earlier:<their exact earlier words>"). Before you record one, look for an ordinary reading under which both are true; if there is one, it is not a conflict.
-- conflict_updates: for each OPEN CONFLICT (listed below) that this answer addresses: {"id": "<conflict id>", "outcome": "explained | stands | changed_story"}. explained = a credible explanation that resolves it (whether or not you asked); stands = you put it to them and they kept both without an explanation; changed_story = they changed their version. Leave out conflicts this answer does not touch."""
+- conflict_updates: for each OPEN CONFLICT (listed below) that this answer addresses: {"id": "<conflict id>", "outcome": "explained | stands | changed_story"}. explained = a credible explanation that resolves it (whether or not you asked); stands = you put it to them and they kept both without an explanation; changed_story = they changed their version. Leave out conflicts this answer does not touch.
+- withdrawn_statement_ids: ids from their_statements_on_record that they take back in this answer, by admitting they were untrue or by replacing them with a different account. Being vaguer than before is not taking it back."""
 
 MOVE_RULES = """The move. Choose ONE:
 - open: invite their account of a topic not yet told.
@@ -181,7 +183,7 @@ mention_record_id: optional. A RECORD you tell them is being requested (true: th
 content: what to ask, in plain words. It must not state any fact from the file except the one being disclosed, and must not presume anything they have denied."""
 
 
-def mind_messages(case: Case, state: GameState) -> tuple[str, str]:
+def mind_messages(case: Case, state: GameState, note: str = "") -> tuple[str, str]:
     nb = state.notebook
     remaining = state.max_questions - state.question_count
     last_move = state.last_move.model_dump() if state.last_move else None
@@ -238,7 +240,7 @@ TRANSCRIPT SO FAR:
 THEIR LATEST ANSWER (to your question "{last_q}"):
 {last_a}
 
-Questions left after this one: {remaining - 1 if remaining > 0 else 0}. You are choosing question {state.question_count + 1} of {state.max_questions}."""
+Questions left after this one: {remaining - 1 if remaining > 0 else 0}. You are choosing question {state.question_count + 1} of {state.max_questions}.{note}"""
     return system, user
 
 
@@ -332,14 +334,15 @@ def state_of_mind_messages(case: Case, state: GameState) -> tuple[str, str]:
 
 Read every answer in the light of the question it responds to and of everything else they said. What counts is the meaning of the whole passage as a careful listener would take it, in whatever language or register it is put. Something they deny, imagine, attribute to others, say in sarcasm, or repeat from the question is not a concession. Where they correct themselves, take their settled position. Where a passage can fairly be read two ways, it is not a concession.
 
-Report three separate things:
+Report four separate things:
 - knowing_conduct: have they conceded that the conduct under review was their own knowing choice, rather than an error, something legitimate, or something they were unaware of? Agreeing to a surrounding circumstance is not enough.
 - who_was_to_bear_it: at the time, who did they say they meant to end up bearing the cost or consequence? the_company / themselves / undecided / not_addressed. Failing to act on an intention later does not by itself change what the intention was.
 - concealed_to_escape_it: have they conceded keeping it from the company in order to avoid having to bear it? Not having mentioned it, for any other reason or for none given, is not this.
+- gave_an_account: at any point, did they offer an account of the matter that a reasonable person could take as an attempt to explain it? A false, thin or implausible account is still an account. Never engaging, in whatever manner, is not.
 
 For each concession copy their exact words.
 
-Return only JSON: {"knowing_conduct": "conceded | denied | not_addressed", "knowing_quote": "", "who_was_to_bear_it": "the_company | themselves | undecided | not_addressed", "bear_quote": "", "concealed_to_escape_it": "conceded | denied | not_addressed", "concealed_quote": "", "reason": "one sentence"}"""
+Return only JSON: {"knowing_conduct": "conceded | denied | not_addressed", "knowing_quote": "", "who_was_to_bear_it": "the_company | themselves | undecided | not_addressed", "bear_quote": "", "concealed_to_escape_it": "conceded | denied | not_addressed", "concealed_quote": "", "gave_an_account": true, "reason": "one sentence"}"""
     user = f"""MATTER UNDER REVIEW: {case.scenario_type}
 
 TRANSCRIPT:

@@ -20,11 +20,16 @@ from .prompts import narrative_messages, verify_messages
 from .state import Finding, GameState, NarrativeOut, Verification, VerifyOut
 
 
+# The duty is to answer a repeated inquiry, so one or two answers are too few.
+MIN_QUESTIONS_FOR_NO_ACCOUNT = 3
+
+
 def check_records(case: Case, state: GameState) -> list[Verification]:
-    has_defense = any(c.role == "central_defense" for c in state.notebook.commitments)
+    live = [c for c in state.notebook.commitments if not c.withdrawn]
+    has_defense = any(c.role == "central_defense" for c in live)
     claims = [
         {"commitment_id": c.id, "quote": c.quote, "topic": c.topic, "role": c.role}
-        for c in state.notebook.commitments
+        for c in live
         if c.material and (c.role == "central_defense" or (c.role == "defense_detail" and has_defense))
     ]
     if not claims:
@@ -64,6 +69,12 @@ def resolve(case: Case, state: GameState) -> dict:
     final_findings, summary = scoring.settle(state, verifications)
     som = read_state_of_mind(case, state)
     final_findings = settle_intent(state, final_findings, intent_quote(som))
+    if not som.gave_an_account and state.question_count >= MIN_QUESTIONS_FOR_NO_ACCOUNT:
+        short = case.threshold - sum(f.points for f in final_findings)
+        if short > 0:
+            final_findings.append(Finding(
+                turn=state.question_count, tag="EVASION", points=short, locked=True,
+                text="Never gave an account of the matter in the whole interview", subject="no-account"))
     final_score = sum(f.points for f in final_findings)
 
     admitted = som.knowing_conduct == "conceded"

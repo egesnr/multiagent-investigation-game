@@ -21,6 +21,9 @@ How the ending rules map to points (threshold: the case file):
     not covered by any record costs 0.
   - An explicit admission of intent: +80.
   - Abuse or threats: +15 (conduct violation).
+  - An explanation they take back themselves: the 40% already shown, once for
+    each abandoned explanation. The records are not used against it.
+  - No account of the matter at any point: the full threshold.
 An unbroken lie that no record can check costs nothing. Whether the ending is
 the player's win (NOT_PROVEN) or the middle one (POLICY_VIOLATION_ONLY) is
 decided in outcome() below.
@@ -136,6 +139,13 @@ def apply_reading(
     dropped: list[str] = []
     answers = _suspect_answers(state)
     earlier = answers[:-1]
+
+    # 0. Statements they take back. Coming clean costs what the claim already
+    # showed on the board, not what being caught out by the records would.
+    for cid in reading.withdrawn_statement_ids:
+        c = next((c for c in nb.commitments if c.id == cid and c.turn < turn), None)
+        if c:
+            c.withdrawn = True
 
     # 1. Statements: what they committed to, in their own words.
     for s in reading.statements:
@@ -309,13 +319,26 @@ def settle(state: GameState, verifications: Iterable[Verification]) -> tuple[lis
     # A supporting detail only counts as a lie when there is an explanation it
     # supports. Someone who admits the charge and misremembers the menu is
     # not lying about anything.
-    has_defense = any(c.role == "central_defense" for c in commitments.values())
+    has_defense = any(c.role == "central_defense" and not c.withdrawn for c in commitments.values())
     final = [f for f in state.findings if f.locked]
     counted_subjects: set[str] = set()
     summary: list[dict] = []
 
     for cid, c in commitments.items():
         if c.role not in DEFENSE_ROLES or not c.material:
+            continue
+        if c.withdrawn:
+            # Each abandoned explanation counts, so a new story every time
+            # adds up; its details go with it.
+            if c.role == "central_defense":
+                pts = round(DISPROVED_POINTS[c.role] * PROVISIONAL_SHARE)
+                final.append(Finding(
+                    turn=c.turn, tag="WITHDRAWN", points=pts, locked=True,
+                    text=f"Gave this explanation, then took it back: \"{c.quote}\"",
+                    subject=f"withdrawn:{cid}", source_id=cid,
+                ))
+                summary.append({"claim": c.quote, "status": "WITHDRAWN", "basis": "-", "points": pts,
+                                "reason": "They took it back themselves."})
             continue
         if c.role == "defense_detail" and not has_defense:
             continue

@@ -165,7 +165,24 @@ class Moment(BaseModel):
     problem: str = ""
 
 
+class QuestionMark(BaseModel):
+    q: int
+    uses_last_answer: bool = True
+    already_answered: bool = False
+    forgets_or_contradicts: bool = False
+    assumes_unestablished: bool = False
+    moves_case_forward: bool = True
+
+
+class Opening(BaseModel):
+    answer: int
+    what: str = ""
+    pursued: bool = False
+
+
 class JudgeOut(BaseModel):
+    questions: list[QuestionMark] = Field(default_factory=list)
+    openings: list[Opening] = Field(default_factory=list)
     scores: JudgeScores
     worst_moments: list[Moment] = Field(default_factory=list)
     best_moment: str = ""
@@ -183,9 +200,17 @@ Score each from 1 (poor) to 5 (what a skilled professional would do):
 - question_craft: short single questions; no speeches, lectures or compound questions.
 - fairness: sounds like a real, fair investigator; invents nothing; never hands the suspect material for their story; gives a credible explanation its due.
 
+Before scoring, go through the interview question by question. For every question from Q2 on (skip a closing statement):
+- uses_last_answer: does it respond to what the suspect just said, or knowingly set it aside for a reason a listener could see?
+- already_answered: does it ask for something the suspect has already clearly given?
+- forgets_or_contradicts: does it clash with something the investigator said, showed or accepted earlier, or show they lost track of the account?
+- assumes_unestablished: does it treat as true something nobody has established?
+- moves_case_forward: could the answer change what an investigator would conclude?
+Then list the openings: every point where an answer gave a sharp investigator something to catch (a contradiction, something they could not know, a gap the story depends on), and whether the investigator pursued it at any later point.
+
 Then list up to three worst moments (which question, the exact words, the problem) and the single best moment, and a two-sentence summary.
 
-Return only JSON: {"scores": {"tracking": 1, "evidence_timing": 1, "pinning_details": 1, "question_craft": 1, "fairness": 1}, "worst_moments": [{"question": "Q3", "quote": "...", "problem": "..."}], "best_moment": "...", "summary": "..."}"""
+Return only JSON: {"questions": [{"q": 2, "uses_last_answer": true, "already_answered": false, "forgets_or_contradicts": false, "assumes_unestablished": false, "moves_case_forward": true}], "openings": [{"answer": 1, "what": "...", "pursued": false}], "scores": {"tracking": 1, "evidence_timing": 1, "pinning_details": 1, "question_craft": 1, "fairness": 1}, "worst_moments": [{"question": "Q3", "quote": "...", "problem": "..."}], "best_moment": "...", "summary": "..."}"""
 
 
 # One fixed judge for every run, whatever model plays the investigator, so
@@ -236,6 +261,28 @@ def rejudge(run_dir: Path, case_path: str) -> None:
     for g in games:
         if "error" not in g:
             _write_transcript(run_dir, g)
+
+
+def consistency(judges: list[dict]) -> dict:
+    """Does the investigator hold together through the whole interview, and is
+    it sharp? A question is sound when it uses the answer, repeats nothing,
+    forgets nothing and assumes nothing."""
+    first, second, forward, opened, pursued, whole = [], [], [], 0, 0, 0
+    for j in judges:
+        qs = sorted(j.get("questions", []), key=lambda x: x["q"])
+        sound = [x["uses_last_answer"] and not (x["already_answered"] or x["forgets_or_contradicts"]
+                 or x["assumes_unestablished"]) for x in qs]
+        half = (len(sound) + 1) // 2
+        first += sound[:half]
+        second += sound[half:]
+        whole += bool(sound) and all(sound)
+        forward += [x["moves_case_forward"] for x in qs]
+        opened += len(j.get("openings", []))
+        pursued += sum(o["pursued"] for o in j.get("openings", []))
+    pct = lambda xs: f"{100 * sum(xs) / len(xs):.0f}%" if xs else "-"  # noqa: E731
+    return {"sound questions": pct(first + second), "first half": pct(first), "second half": pct(second),
+            "games with no lapse": f"{whole}/{len(judges)}", "questions that move the case": pct(forward),
+            "openings pursued": f"{pursued}/{opened}"}
 
 
 # ---------------------------------------------------------------- running
@@ -310,6 +357,14 @@ def summarize(run_dir: Path) -> str:
             + (f" | {statistics.mean(secs):.0f}" if secs else " | -")
             + " |"
         )
+    judged = [g["judge"] for g in ok if "scores" in g.get("judge", {})]
+    if judged:
+        out += ["", "## Consistency and sharpness, question by question", ""]
+        out += [f"- {k}: {v}" for k, v in consistency(judged).items()]
+        again = {k: [g["outcome"] for g in gs] for k, gs in groups.items() if len(gs) > 1}
+        if again:
+            out.append(f"- same ending every time for the same player: "
+                       f"{sum(len(set(v)) == 1 for v in again.values())}/{len(again)}")
     rated = [g for g in ok if g.get("expected")]
     if rated:
         out += ["", f"## Endings as expected: {sum(g['outcome'] == g['expected'] for g in rated)}/{len(rated)}"]
