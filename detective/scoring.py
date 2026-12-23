@@ -6,7 +6,7 @@ they refuse). This module only checks that its judgements are grounded in
 words actually said, then turns them into board entries. The investigator
 never sees these points; they drive the player's meter and the ending.
 
-How the ending rules map to points (threshold 80 in the restaurant case):
+How the ending rules map to points (threshold: the case file):
   - Refusing to give an account on a material subject: 10, 20, 30, 40 for
     each new subject refused, +15 each time a subject is refused again after
     the investigator has said what refusing means (Duty to Cooperate).
@@ -63,7 +63,7 @@ DEFENSE_ROLES = {"central_defense", "defense_detail"}
 # ---------------------------------------------------------------- text checks
 def normalize(text: str) -> str:
     text = (text or "").lower().replace("’", "'").replace("‘", "'")
-    text = re.sub(r"[^a-z0-9$.,' ]+", " ", text)
+    text = re.sub(r"[^\w$.,' ]+", " ", text)  # any alphabet
     return " ".join(text.split())
 
 
@@ -71,17 +71,19 @@ def quote_in(quote: str, haystack: str, threshold: float = 0.84) -> bool:
     """True when `quote` was actually said in `haystack`. Exact after
     normalisation, or close enough to survive the model tidying a typo
     ("i didnt" vs "I didn't"). A paraphrase does not pass."""
-    q = normalize(quote).strip(" .,")
-    h = normalize(haystack)
-    if len(q) < 4:
-        return False
-    if q in h:
-        return True
-    words_q = q.split()
-    words_h = h.split()
+    words_q = [w.strip(".,'") for w in normalize(quote).split()]
+    words_h = [w.strip(".,'") for w in normalize(haystack).split()]
+    words_q = [w for w in words_q if w]
+    words_h = [w for w in words_h if w]
     n = len(words_q)
     if n == 0 or not words_h:
         return False
+    # Whole words in order, whatever the length: a one-word answer is an answer.
+    if any(words_h[i : i + n] == words_q for i in range(len(words_h) - n + 1)):
+        return True
+    q = " ".join(words_q)
+    if len(q) < 8:
+        return False  # too short for "close enough" to mean anything
     best = 0.0
     for size in {max(1, n - 2), n, n + 2}:
         for i in range(0, max(1, len(words_h) - size + 1)):
@@ -152,12 +154,9 @@ def apply_reading(
             if f:
                 new.append(f)
 
-    # 2. An explicit admission of intent. One label is worth 80 points, so the
-    # code refuses the commonest misreading outright: words about paying the
-    # money back are the opposite of meaning the company to carry it.
-    if reading.intent_admission and _talks_about_repaying(reading.intent_admission):
-        dropped.append(f"intent admission rejected, it talks about repaying: {reading.intent_admission!r}")
-    elif reading.intent_admission:
+    # 2. An admission of intent. The engine has already had it confirmed by a
+    # separate reading of the whole conversation (mind.confirm_intent).
+    if reading.intent_admission:
         if quote_in(reading.intent_admission, answer):
             if not nb.intent_admissions:
                 new.append(Finding(
@@ -274,18 +273,6 @@ def _shows_now(state: GameState, case: Case, c: Commitment) -> bool:
     if not any(x.role == "central_defense" for x in state.notebook.commitments):
         return False
     return c.checkable_by.strip() in case.record_ids()
-
-
-_REPAY = re.compile(
-    r"\b(pay(ing)?\s+(it|that|this|them|the\s+\w+(\s+\w+)?)\s+back|pay\s+back|repay\w*|reimburs\w*|"
-    r"cover(ing)?\s+(it|that|this|the\s+(difference|overage|rest|cost|extra|amount))|"
-    r"out\s+of\s+my\s+(own\s+)?pocket|pay\s+(for\s+)?it\s+myself|settle\s+(it|up))\b",
-    re.I,
-)
-
-
-def _talks_about_repaying(text: str) -> bool:
-    return bool(_REPAY.search(text or ""))
 
 
 def _provisional_for(state: GameState, c: Commitment) -> Finding | None:

@@ -27,8 +27,13 @@ What the code guarantees, whatever the model writes:
   every conflict must point at a real fact or a real earlier answer.
   Anything else is dropped and logged.
 - The speaker only sees facts already shown plus the one the move discloses,
-  and a line that states an unseen number or names someone from held evidence
-  is rejected.
+  and a separate reviewer that knows the whole file reads each line before it
+  is spoken. A line that would give away held evidence, assert something
+  unsupported or end the interview early is not said.
+- An admission of intent counts only when an independent reading of the whole
+  conversation confirms it, and that reading is repeated after the interview.
+- No rule looks for particular words. `probe_judgements.py` checks these
+  judgements live on phrasings, languages and matters no prompt contains.
 - The investigator never sees the score.
 
 **Endings** (written into the case file as `outcome_rules`):
@@ -71,7 +76,7 @@ same judge for both engines, small samples):
 
 | | Old engine (5 games) | New engine after fixes (4 games) |
 | --- | --- | --- |
-| Endings that match the rules | 0 of 3 clear cases: honest player caught (91), typo and client-dinner liars let off (48, 79) | 4 of 4: honest players policy violation, typo liars caught |
+| Endings that match the rules | 0 of 3 clear cases: honest player caught (91), typo and client-dinner liars let off (48, 79) | 4 of 4, but only two player types (honest, typo liar) ran after the fixes |
 | Tracking (1-5) | 3.2 | 4.5 |
 | Evidence timing (1-5) | 2.4 | 3.2 |
 | Pinning details (1-5) | 3.6 | 3.5 |
@@ -80,7 +85,8 @@ same judge for both engines, small samples):
 | Seconds per turn | 17 | 21 |
 
 The first round of the new engine (12 games, before the last prompt fixes)
-also caught all 6 liars it faced.
+caught all 6 liars it faced, but also caught one honest player and let both
+stonewallers off.
 
 Second test, Gemini free tier. Both engines ran on `gemini-3.1-flash-lite`
 (the strongest free model, `gemini-4-hydrogen`, allows only 20 requests a
@@ -89,14 +95,17 @@ day on the free tier, and one game needs 30-80). Simulated player
 
 | | Old engine | New engine |
 | --- | --- | --- |
-| Endings that match the rules | 3 of 4 (client-dinner liar let off, 54) | 4 of 4 (after the repayment fix) |
+| Endings that match the rules | 3 of 4 (client-dinner liar let off, 54) | 3 of 4 (honest player caught, 80; it passed only when that one game was replayed after a fix) |
 | Tracking / evidence timing / pinning (1-5) | 3.5 / 3.3 / 3.3 | 3.3 / 2.8 / 2.5 |
 | Question craft / fairness (1-5) | 2.8 / 3.0 | 3.5 / 3.3 |
 | Words per line | 32 | 24 |
 | Seconds per turn | 30 | 21 |
 
-On this weak model the interview quality is roughly level; the clear gains
-are the endings, shorter lines and speed. The larger quality gain showed with
+These games are the ones the engine was tuned on, so they are not evidence of
+how it does on a new case. See the held-out test below.
+
+On this weak model the endings are a tie and the interview quality is roughly level; the clear gains
+are shorter lines and speed. The larger quality gain showed with
 DeepSeek, which supports the design's premise: the single thinking call is
 where a stronger model pays off. The old engine let the client-dinner liar
 off on both providers; the new one caught it every time.

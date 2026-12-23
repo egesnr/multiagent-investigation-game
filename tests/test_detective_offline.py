@@ -88,8 +88,10 @@ def make_fake(script):
                     out.append({"commitment_id": c["commitment_id"], "status": "disproved",
                                 "fact_ids": [], "reason": "no record named"})
             return {"verifications": out}
-        if label == "admission check":
-            return {"admitted": False, "quote": "", "reason": "never conceded"}
+        if label == "state of mind":
+            return {"reason": "never conceded"}
+        if label == "line review":
+            return {"separate_questions": 1}
         if label == "aftermath":
             return {"confidence": "high", "reasoning": "r", "aftermath": "a"}
         raise AssertionError(f"unexpected call {label}")
@@ -172,6 +174,11 @@ def test_quote_grounding():
     assert scoring.quote_in("i didnt check my statements", "I didn't check my statements, I was busy")
     assert scoring.quote_in("the bill was supposed to be around 320", "and the bill was supposed to be around 320 dollars.")
     assert not scoring.quote_in("I ordered two bottles", "I had a steak and some wine")
+    # any length, any alphabet, whole words only
+    assert scoring.quote_in("Yes.", "yes") and scoring.quote_in("Evet", "Evet, öyle oldu.")
+    assert scoring.quote_in("şirket ödesin istedim", "Açıkçası şirket ödesin istedim")
+    assert scoring.quote_in("я знал", "Да, я знал об этом")
+    assert not scoring.quote_in("art", "the party was fun") and not scoring.quote_in("", "anything")
 
 
 def test_outcomes():
@@ -183,10 +190,6 @@ def test_outcomes():
     assert scoring.outcome(case, 30, knowing_spend_admitted=False, central_disproved=False,
                            contradiction_stood=False, refused=False) == "NOT_PROVEN"
 
-
-if __name__ == "__main__":
-    import pytest
-    raise SystemExit(pytest.main([__file__, "-q"]))
 
 
 def test_conflict_explained_comes_back_off():
@@ -207,17 +210,75 @@ def test_conflict_explained_comes_back_off():
     assert scoring.score(st) == 0 and st.notebook.inconsistencies[0].status == "explained"
 
 
-def test_repaying_is_never_intent():
-    from detective.state import GameState, Reading
+def _intent_game(som):
+    """One turn in which the mind flags intent and the independent reader
+    answers `som` (a dict, or an exception to raise)."""
+    from detective.mind import confirm_intent
+    from detective.state import GameState, MindOut, Reading
+    answer = "alpha beta gamma delta"
+    st = GameState(case_path="x", question_count=1, transcript=[
+        {"role": "investigator", "text": "q"}, {"role": "suspect", "text": answer}])
+    out = MindOut(reading=Reading(intent_admission=answer))
+
+    def fake(label, messages, schema):
+        assert label == "state of mind"
+        if isinstance(som, Exception):
+            raise som
+        return som
+
+    llm.set_fake_responder(fake)
+    try:
+        case = Case.load()
+        notes = confirm_intent(case, st, out)
+        scoring.apply_reading(st, case, out.reading, answer, None, None)
+    finally:
+        llm.set_fake_responder(None)
+    return scoring.score(st), notes
+
+
+def test_intent_needs_the_independent_reading():
+    quote = "alpha beta gamma"
+    booked = scoring.INTENT_ADMISSION
+    assert _intent_game({"who_was_to_bear_it": "the_company", "bear_quote": quote})[0] == booked
+    assert _intent_game({"concealed_to_escape_it": "conceded", "concealed_quote": quote})[0] == booked
+    for som in [
+        {"who_was_to_bear_it": "themselves", "bear_quote": quote},
+        {"who_was_to_bear_it": "undecided"},
+        {"concealed_to_escape_it": "denied"},
+        {"who_was_to_bear_it": "the_company", "bear_quote": "words they never said"},
+        RuntimeError("model down"),
+    ]:
+        points, notes = _intent_game(som)
+        assert points == 0 and notes, som
+
+
+def test_final_review_settles_intent_both_ways():
+    from detective.judge import settle_intent
+    from detective.state import Finding, GameState
+    st = GameState(case_path="x")
+    booked = Finding(turn=1, tag="ADMISSION", text="t", points=80, subject="intent")
+    assert settle_intent(st, [booked], "") == []
+    assert settle_intent(st, [booked], "q") == [booked]
+    assert [f.points for f in settle_intent(st, [], "q")] == [80]
+
+
+def test_a_harmful_line_is_never_said():
+    from detective import speaker
+    from detective.state import GameState, Move
     case = Case.load()
-    st = GameState(case_path=case.path)
-    answer = "I told myself at the time that I would figure out how to pay the difference back to the company later."
-    st.transcript = [{"role": "investigator", "text": "q"}, {"role": "suspect", "text": answer}]
-    st.question_count = 1
-    r = Reading(intent_admission="I would figure out how to pay the difference back to the company later")
-    new, dropped = scoring.apply_reading(st, case, r, answer, None, None)
-    assert new == [] and dropped and scoring.score(st) == 0
-    for ok in ["I hoped nobody would ever notice it", "I figured the company would just eat the cost"]:
-        assert not scoring._talks_about_repaying(ok)
-    for repay in ["I'd cover the overage myself", "planned to repay it", "pay it back next month", "out of my own pocket"]:
-        assert scoring._talks_about_repaying(repay), repay
+    held = next(iter(case.investigator_fact_ids()))
+    clean = {"separate_questions": 1}
+
+    def run(reviews):
+        lines, seq = iter(["first", "second", "third"]), iter(reviews)
+        llm.set_fake_responder(lambda label, m, s: next(seq) if label == "line review" else {"line": next(lines)})
+        try:
+            return speaker.speak(case, GameState(case_path="x"), Move(type="probe", content="c"))
+        finally:
+            llm.set_fake_responder(None)
+
+    leak, ends = {"reveals_fact_ids": [held]}, {"ends_the_interview": True}
+    assert run([clean]) == "first"
+    assert run([leak, clean]) == "second"
+    assert run([leak, ends, {"unsupported_assertion": "x"}]) == speaker.NEUTRAL_LINE
+    assert run([{"separate_questions": 2}, leak, leak]) == "first"

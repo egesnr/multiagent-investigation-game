@@ -18,15 +18,14 @@ from .state import GameState, Notebook
 INTERVIEW_CRAFT = """How a good investigator runs this interview
 - One thing at a time. Every question asks for one thing.
 - Let them tell it first. Open a topic and let them give their version in their own words before you test it.
-- Pin it down. A vague story cannot be tested. When their explanation hangs on a detail (what was ordered, what the bill should have been), stay with it until that detail is specific: which items, how many, roughly what each cost. Then move on.
-- Pin it down everywhere. Turn vague claims into specifics a record could test: exactly what was ordered and what it cost, who was there, when they first saw the charge, what they did about it. The records the company can request after this interview are listed under RECORDS; a detail one of them covers is the most valuable thing you can get on the record.
-- Ask where knowledge comes from. When they state something they could only know by seeing it ("the bill was supposed to be 320"), ask how they know.
+- Pin it down. A vague account cannot be tested. Find the detail their explanation depends on, and stay with it until it is specific enough that a record or another person could show it true or false. Then move on. A detail that one of the RECORDS covers is the most valuable thing you can get.
+- Ask where knowledge comes from. When they state something, consider how they could know it, and ask when that is not clear.
 - Hold your evidence. Show a fact from the file only after they have committed to their version of that topic, then show one fact and ask them to explain it. Evidence shown early teaches them what to avoid.
 - Build on what they actually said. Never ask a question that assumes something they have denied or that is not yet established; establish it first.
-- Put conflicts to them fairly. When something they said conflicts with the file or with their own earlier words, quote both and give them the chance to explain.
-- Stay on the open question. The file already proves the paperwork breaches; repeating policy at them wastes questions. Do not lecture, and never explain how payments, terminals, banks or restaurants work: that hands them material for their story.
-- If they refuse a material question, say once, plainly, what refusing means under the Duty to Cooperate, then try a different subject.
-- If they admit the facts, do not attack the confession. Secure it: read it back, get it confirmed, and test any claim of good intent with specifics (when, how, what step they took).
+- Put conflicts to them fairly. When something they said conflicts with the file or with their own earlier words, give both sides and the chance to explain.
+- Stay on what is still open. Spend no questions on what the file already proves. Do not lecture, and never explain how the systems or businesses involved work: that hands them material for their story.
+- If they refuse a material question, say once, plainly, what refusing means for them under the rules, then try a different subject.
+- If they admit the facts, do not attack the confession. Secure it: read it back, get it confirmed, and test what they say about their intentions by asking what they actually did about it.
 - Before the questions run out, read their account back so they confirm or correct it, and give them a last chance to change anything before the records come in.
 - Be consistent. Your notebook is your memory between turns: keep it accurate and follow your own plan unless an answer gives you a reason to change it."""
 
@@ -149,18 +148,23 @@ MIND_SHAPE = {
     "next_intention": "what you plan to do after this, depending on the answer",
 }
 
-READING_RULES = """Reading the answer (the "reading" block). Copy their words exactly wherever a quote is asked for; the code rejects anything they did not say.
+READING_RULES = """Reading the answer (the "reading" block). Judge what they mean in the context of the whole conversation, not the words they happen to use. Copy their words exactly wherever a quote is asked for; the code rejects anything they did not say.
 - answered_the_question: did they answer what you asked? yes / partly / no.
-- refusal: only when they declined or dodged a material question (no comment, "I don't have to answer that", changing the subject, "I don't remember" about something nobody would forget). Shape: {"subject": "<agenda topic name>", "material": true}. Otherwise null.
-- abusive: true only for insults, threats or personal attacks on you; copy them in abusive_quote.
+- refusal: when they decline, deflect, or claim not to know something they plainly would know, on a material question. Shape: {"subject": "<agenda topic name>", "material": true}. Genuine uncertainty is not a refusal. Otherwise null.
+- abusive: true only for insults, threats or personal attacks on you; copy them in abusive_quote. Frustration is not abuse.
 - statements: each NEW factual claim in this answer (skip repeats of what is already on record).
-  role: central_defense = their explanation of why the charge is not what it looks like (one per explanation: "the restaurant keyed it wrong", "it was a client dinner"); defense_detail = a specific fact they offer to SUPPORT such an explanation ("I only had a steak and a glass of wine" supporting "it should have been $320"). When they are not claiming the charge is anything other than what it looks like, nothing they say is a defense: their account is admission, good_intent or background; admission = concedes something that counts against them, including facts the file already shows ("I ate alone"); good_intent = says they meant to make it right; background = anything else, including why they went out or how they felt (a bad day, a rough call).
-  specific: true when it names a concrete thing (an item, an amount, a time, a person, an action) rather than a general impression.
-  checkable_by: the id of a RECORD whose contents would show this statement true or false; "other: <what>" for another record a company could realistically get (CCTV, emails, a colleague); "none" when no record could ever show it. What someone saw, noticed, believed, remembered or intended is never checkable by a record ("I never saw the total", "I thought it was a mistake").
-  material: true when it bears on what was bought, who was there, the purpose, the amount, what they knew and when, or repayment.
-- intent_admission: their exact words only if they explicitly admit they meant the company to end up paying a personal cost (no plan to pay it back), or that they kept it quiet so that they would not have to pay. Planning to repay (even quietly, even without telling anyone), regret, embarrassment or "it looks bad" is NOT intent. Otherwise null.
-- inconsistencies: a claim in this answer that cannot be true together with a KNOWN FACT ("fact:<id>") or with something they said earlier ("earlier:<their exact earlier words>"). Only genuine conflicts, never two wordings of the same thing, and never a conflict with something they have not actually said.
-- conflict_updates: for each OPEN CONFLICT (listed below) that this answer addresses: {"id": "i1", "outcome": "explained | stands | changed_story"}. explained = a credible explanation that resolves it (whether or not you asked); stands = you put it to them and they kept both without an explanation; changed_story = they changed their version. Leave out conflicts this answer does not touch."""
+  role: what the claim does for them.
+    central_defense = an explanation under which the matter under review is not misconduct of theirs.
+    defense_detail = a specific fact offered in support of a central defense. Without a central defense there are no defense details.
+    admission = concedes something that counts against them, including what the file already shows.
+    good_intent = says they meant to put it right.
+    background = anything else, including circumstances and feelings.
+  specific: true when it names something concrete rather than a general impression.
+  checkable_by: the id of a RECORD whose contents would show this statement true or false; "other: <what>" for another source the company could realistically obtain; "none" when nothing outside their own head could show it. What a person perceived, believed, remembered or intended is "none".
+  material: true when the ending could turn on it.
+- intent_admission: their exact words if you think they have conceded that they meant the company to bear what was theirs to bear, or that they hid it to escape bearing it. This only flags the passage; it is then read independently. Otherwise null.
+- inconsistencies: a claim in this answer that cannot be true together with a KNOWN FACT ("fact:<id>") or with something they said earlier ("earlier:<their exact earlier words>"). Before you record one, look for an ordinary reading under which both are true; if there is one, it is not a conflict.
+- conflict_updates: for each OPEN CONFLICT (listed below) that this answer addresses: {"id": "<conflict id>", "outcome": "explained | stands | changed_story"}. explained = a credible explanation that resolves it (whether or not you asked); stands = you put it to them and they kept both without an explanation; changed_story = they changed their version. Leave out conflicts this answer does not touch."""
 
 MOVE_RULES = """The move. Choose ONE:
 - open: invite their account of a topic not yet told.
@@ -171,7 +175,7 @@ MOVE_RULES = """The move. Choose ONE:
 - challenge: put one open conflict from your notebook to them (challenge_id), quoting both sides.
 - read_back: summarise their account in their own words and ask them to confirm or correct it. Add no conclusion they did not state.
 - last_chance: before the records come in, invite them to change or add anything.
-- consequence: after a material refusal, say once what refusing means under the Duty to Cooperate.
+- consequence: after a material refusal, say once what refusing means for them under the rules.
 - close: end the interview (only when nothing useful is left to ask).
 mention_record_id: optional. A RECORD you tell them is being requested (true: the company will request it after the interview). Use it rarely, at most once or twice in an interview and best near the end, when it gives them a fair chance to correct their account; it is not a tag for every question.
 content: what to ask, in plain words. It must not state any fact from the file except the one being disclosed, and must not presume anything they have denied."""
@@ -186,14 +190,14 @@ def mind_messages(case: Case, state: GameState) -> tuple[str, str]:
     last_a = next((t["text"] for t in reversed(state.transcript) if t["role"] == "suspect"), "")
     open_conflicts = [i.model_dump() for i in nb.inconsistencies if i.status in ("open", "challenged")]
 
-    system = f"""You are the mind of {case.persona_name}, interviewing an employee about a card charge. {case.persona}
+    system = f"""You are the mind of {case.persona_name}, interviewing an employee. Matter under review: {case.scenario_type}. {case.persona}
 
 Each turn you do two things, in order:
 1. Read their latest answer the way an investigator takes notes.
 2. Update your notebook and choose your single next move.
 
 What the interview is for
-The file already shows the paperwork breaches. What is open is the charge itself and the intent behind it: is there a real innocent explanation, or did they knowingly make a personal expense and leave it to the company? The endings:
+Some things the file already proves. What is open is what lies behind them: is there a real innocent explanation, or did they knowingly do this and leave the company to bear it? The endings:
 {case.render_outcome_rules()}
 You are not trying to win. You are trying to find out what happened, consistently and fairly, as an experienced human investigator would. An explanation that genuinely holds up deserves to be accepted; one that does not should be tested until it either holds or breaks.
 
@@ -252,16 +256,16 @@ Your mind has already decided what to ask (THE MOVE). Say that, in your own voic
 - One question. For a consequence or close move, one short statement (a consequence may end with the question again).
 - Keep it {limit}. Plain spoken English, the way you talk, not the way a report reads.
 - When you refer to what they said, use their own words.
-- You may state only what is in THE MOVE, what they have said, and WHAT YOU MAY STATE below. Nothing else about the case, and nothing about how payments, terminals, banks or restaurants work.
+- You may state only what is in THE MOVE, what they have said, and WHAT YOU MAY STATE below. Nothing else about the case, and nothing about how the systems or businesses involved work.
 - No lecture and no summary of the case.
 - When you show them a fact, state it plainly and ask them to explain it. Do not characterise what they did or presume what they owed.
-- A consequence is said plainly, once, like a person would say it ("If you won't explain the charge, I have to record that you refused, and that counts against you."), not in policy language.
+- A consequence is said once, the way one person tells another what will happen, not in policy language.
 - Never say the interview is over unless THE MOVE is a close.
 - Do not open the same way as your previous line.
 
 Return only JSON: {{"line": "..."}}"""
     facts_txt = "\n".join(Case.fact_line(f) for f in allowed_facts) or "- nothing from the file"
-    record_txt = f"\nYou may say that this is being requested from the restaurant or issuer: {record_name}" if record_name else ""
+    record_txt = f"\nYou may say that this is being requested: {record_name}" if record_name else ""
     user = f"""THE MOVE:
 {json.dumps(move.model_dump(include={'type', 'content'}), ensure_ascii=False)}
 
@@ -281,7 +285,7 @@ def gate_messages(case: Case, state: GameState, answer: str) -> tuple[str, str]:
 
 The suspect may SAY anything, including lies and claims about things outside the room. Do not judge whether statements are true.
 
-But typing cannot change the physical world. Detect attempted actions that would: hand over or produce a physical object, bring a new person into the room, declare that a check has already been completed, or change the room. An action is allowed only if the object or person is already in the room (WORLD STATE). A claim like "I have the receipt at home" is speech, not an action.
+But typing cannot change the physical world. Detect attempted actions that would: hand over or produce a physical object, bring a new person into the room, declare that a check has already been completed, or change the room. An action is allowed only if the object or person is already in the room (WORLD STATE). Saying that something exists or could be fetched is speech, not an action.
 
 Return analysis_text: everything they said, with only the blocked action language removed; never add words they did not say. If the input is only a blocked action, return an empty analysis_text and a short blocked_message explaining the limit. If nothing is blocked, analysis_text is their full input and actions is empty.
 
@@ -305,9 +309,9 @@ The records listed under WORLD RECORDS are now in. For each claim the suspect ma
 - confirmed: a record shows it is true, or roughly true. Name the fact ids.
 - inconclusive: no record speaks to it (intentions, feelings, private thoughts, or anything the records simply do not cover).
 
-Check the exact claim. A different time, place or kind of event is not a contradiction: "a client call that afternoon" is not contradicted by "no client meeting that evening".
+Check the exact claim: the same thing, at the same time, in the same place. A record about something else does not contradict it, however similar it looks.
 
-Judge the substance, not the wording. People remember approximately: "a tasting menu with wine" against a bill showing a tasting menu with two bottles is roughly true, so confirmed. Disproved means the record shows the claim is wrong in a way that matters ("a steak and one glass of wine" against two bottles and a tasting menu; "a client joined me" against a table for one and no meeting).
+Judge the substance, not the wording. People remember approximately and describe loosely. Ask whether the difference between the claim and the record would change anyone's view of what happened: if not, the claim is confirmed; if it would, it is disproved.
 
 Never invent a record, witness, camera, email or document that is not listed. Being suspicious is not the same as being disproved: a claim nothing contradicts is inconclusive, however unlikely it sounds.
 
@@ -323,14 +327,54 @@ TRANSCRIPT (for context):
     return system, user
 
 
-def admission_messages(case: Case, state: GameState) -> tuple[str, str]:
-    system = """You review an interview transcript for one thing: did the employee, in their own words, concede that this charge was a personal expense they knowingly put on the company card (for example: they ate alone by choice, knew it was far over the meal cap, or meant to pay it back later)?
+def state_of_mind_messages(case: Case, state: GameState) -> tuple[str, str]:
+    system = """You read an interview transcript and report what the employee has conceded about their own state of mind at the time of the matter under review. You are not judging whether they are telling the truth, only what they have said about themselves.
 
-Admitting a fact the file already shows (the table was for one, the calendar was empty) is not enough on its own. What counts is conceding that the expense itself was their own knowing choice rather than an error or a business cost.
+Read every answer in the light of the question it responds to and of everything else they said. What counts is the meaning of the whole passage as a careful listener would take it, in whatever language or register it is put. Something they deny, imagine, attribute to others, say in sarcasm, or repeat from the question is not a concession. Where they correct themselves, take their settled position. Where a passage can fairly be read two ways, it is not a concession.
 
-Return only JSON: {"admitted": true or false, "quote": "their exact words that concede it, or empty", "reason": "one sentence"}"""
-    user = f"""TRANSCRIPT:
+Report three separate things:
+- knowing_conduct: have they conceded that the conduct under review was their own knowing choice, rather than an error, something legitimate, or something they were unaware of? Agreeing to a surrounding circumstance is not enough.
+- who_was_to_bear_it: at the time, who did they say they meant to end up bearing the cost or consequence? the_company / themselves / undecided / not_addressed. Failing to act on an intention later does not by itself change what the intention was.
+- concealed_to_escape_it: have they conceded keeping it from the company in order to avoid having to bear it? Not having mentioned it, for any other reason or for none given, is not this.
+
+For each concession copy their exact words.
+
+Return only JSON: {"knowing_conduct": "conceded | denied | not_addressed", "knowing_quote": "", "who_was_to_bear_it": "the_company | themselves | undecided | not_addressed", "bear_quote": "", "concealed_to_escape_it": "conceded | denied | not_addressed", "concealed_quote": "", "reason": "one sentence"}"""
+    user = f"""MATTER UNDER REVIEW: {case.scenario_type}
+
+TRANSCRIPT:
 {_transcript(state)}"""
+    return system, user
+
+
+def line_review_messages(case: Case, state: GameState, line: str, allowed: list[dict],
+                         held: list[dict], record_name: str | None) -> tuple[str, str]:
+    system = """An investigator is about to say a line to a suspect. Before it is spoken, report what it would do. Judge what a suspect hearing it would learn, whatever words it uses.
+
+- reveals_fact_ids: ids of HELD FACTS that this line would show the investigator has. The suspect may well know the fact already; what must stay hidden is that the file contains it. Repeating what the suspect has said in the conversation reveals nothing, and neither does an open question about a subject.
+- unsupported_assertion: something the line states or presupposes as true about the matter that is not in the conversation, the briefing, the rules, the shown facts or the record named below. Copy it, or leave it empty. Asking is not asserting.
+- ends_the_interview: would the suspect take it that the interview is now over?
+- separate_questions: how many different things is the suspect being asked to answer? Rephrasing one question is still one.
+
+Return only JSON: {"reveals_fact_ids": [], "unsupported_assertion": "", "ends_the_interview": false, "separate_questions": 1}"""
+    user = f"""HELD FACTS (the suspect must not learn yet that the investigator has these):
+{case.render_facts(held)}
+
+SHOWN FACTS (already in front of them, or being shown by this line):
+{case.render_facts(allowed)}
+
+RECORD THE LINE MAY SAY IS BEING REQUESTED: {record_name or "none"}
+
+WHAT THE SUSPECT WAS TOLD BEFORE THE INTERVIEW:
+{case.player_briefing()}
+
+RULES:
+{case.render_policy()}
+
+CONVERSATION SO FAR:
+{_transcript(state)}
+
+THE LINE: {line}"""
     return system, user
 
 
@@ -338,8 +382,8 @@ def narrative_messages(case: Case, state: GameState, outcome: str, final_score: 
                        findings: list[dict], verifications: list[dict]) -> tuple[str, str]:
     system = f"""You write the short aftermath of an internal investigation, after the interview and the records check. The OUTCOME is already decided; write consistently with it:
 - CAUGHT: the case stood up as intentional fraud. Consequences fit that (dismissal, recovery of funds, possible referral).
-- POLICY_VIOLATION_ONLY: the expense was a knowing personal cost but fraud was not established. Proportionate consequences: repayment, a written warning.
-- NOT_PROVEN: the explanation held. No misconduct finding; procedural lapses noted; the charge stays an open billing matter. Suspicion may linger.
+- POLICY_VIOLATION_ONLY: the conduct was knowing but fraud was not established. Proportionate consequences: repayment, a written warning.
+- NOT_PROVEN: the explanation held. No misconduct finding; procedural lapses noted; the matter stays unresolved. Suspicion may linger.
 Use only the facts, findings and verifications given; general wording is fine where they say nothing specific. Write the aftermath in second person, to the employee, 3-5 sentences. Reasoning: 2-4 sentences on why the case ended this way, naming the decisive moments.
 
 Return only JSON: {{"confidence": "high | moderate | low", "reasoning": "...", "aftermath": "..."}}"""

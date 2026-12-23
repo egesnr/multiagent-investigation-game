@@ -10,15 +10,62 @@ ledger, the challenge state and the refusal warnings itself.
 
 from __future__ import annotations
 
-from . import llm
+from . import llm, scoring
 from .case import Case
-from .prompts import mind_messages
-from .state import GameState, MindOut, Move
+from .prompts import mind_messages, state_of_mind_messages
+from .state import GameState, MindOut, Move, StateOfMindOut
 
 
 def think(case: Case, state: GameState) -> MindOut:
     system, user = mind_messages(case, state)
     return llm.call_json("mind", system, user, MindOut, strong=True, temperature=0.3)
+
+
+def read_state_of_mind(case: Case, state: GameState) -> StateOfMindOut:
+    """An independent reading of what they have conceded about their own mind,
+    over the whole conversation. A part whose quote was never said is reset."""
+    system, user = state_of_mind_messages(case, state)
+    out = llm.call_json("state of mind", system, user, StateOfMindOut, strong=True, temperature=0.1)
+    answers = [t["text"] for t in state.transcript if t["role"] == "suspect"]
+
+    def said(quote: str) -> bool:
+        return any(scoring.quote_in(quote, a) for a in answers)
+
+    if out.knowing_conduct == "conceded" and not said(out.knowing_quote):
+        out.knowing_conduct = "not_addressed"
+    if out.who_was_to_bear_it == "the_company" and not said(out.bear_quote):
+        out.who_was_to_bear_it = "not_addressed"
+    if out.concealed_to_escape_it == "conceded" and not said(out.concealed_quote):
+        out.concealed_to_escape_it = "not_addressed"
+    return out
+
+
+def intent_quote(som: StateOfMindOut) -> str:
+    """The words that concede intent, or empty. Intent is conceded when they
+    meant the company to bear it, or hid it to escape bearing it themselves."""
+    if som.who_was_to_bear_it == "the_company":
+        return som.bear_quote
+    if som.concealed_to_escape_it == "conceded":
+        return som.concealed_quote
+    return ""
+
+
+def confirm_intent(case: Case, state: GameState, out: MindOut) -> list[str]:
+    """An intent admission can decide the game on its own, so the mind's flag
+    only opens the question; the independent reading settles it. If that call
+    fails nothing is booked now: the review after the interview runs anyway."""
+    flagged = out.reading.intent_admission
+    if not flagged or state.notebook.intent_admissions:
+        return []
+    try:
+        som = read_state_of_mind(case, state)
+    except RuntimeError:
+        out.reading.intent_admission = None
+        return [f"intent admission left to the final review (reader unavailable): {flagged!r}"]
+    if not intent_quote(som):
+        out.reading.intent_admission = None
+        return [f"intent admission not confirmed: {flagged!r} ({som.reason})"]
+    return []
 
 
 def update_notebook(state: GameState, out: MindOut) -> None:

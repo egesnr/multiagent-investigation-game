@@ -4,17 +4,20 @@ What happens after the suspect leaves the room.
 1. The records check (strong model): every material defense the suspect
    committed to is checked against the authored world, minus the suspect's
    inner state. Disproved needs a named fact; anything else is inconclusive.
-2. The ending (code): scoring.settle turns the checks into points, and
+2. The state-of-mind review (strong model): what they conceded about their
+   own mind, read once more over the whole conversation.
+3. The ending (code): scoring.settle turns the checks into points, and
    scoring.outcome applies the three ending rules.
-3. The aftermath (fast model), written for the ending already decided.
+4. The aftermath (fast model), written for the ending already decided.
 """
 
 from __future__ import annotations
 
 from . import llm, scoring
 from .case import Case
-from .prompts import admission_messages, narrative_messages, verify_messages
-from .state import AdmissionOut, GameState, NarrativeOut, Verification, VerifyOut
+from .mind import intent_quote, read_state_of_mind
+from .prompts import narrative_messages, verify_messages
+from .state import Finding, GameState, NarrativeOut, Verification, VerifyOut
 
 
 def check_records(case: Case, state: GameState) -> list[Verification]:
@@ -42,24 +45,29 @@ def check_records(case: Case, state: GameState) -> list[Verification]:
     return checked
 
 
-def knowing_spend_admitted(case: Case, state: GameState) -> tuple[bool, str]:
-    system, user = admission_messages(case, state)
-    out = llm.call_json("admission check", system, user, AdmissionOut, strong=True, temperature=0.1)
-    if not out.admitted:
-        return False, ""
-    answers = [t["text"] for t in state.transcript if t["role"] == "suspect"]
-    if out.quote and any(scoring.quote_in(out.quote, a) for a in answers):
-        return True, out.quote
-    return False, ""
+def settle_intent(state: GameState, findings: list[Finding], quote: str) -> list[Finding]:
+    """The whole conversation has the last word on intent, both ways: an
+    admission missed in the room is added, one it does not support comes off."""
+    kept = [f for f in findings if f.subject != "intent"]
+    booked = [f for f in findings if f.subject == "intent"]
+    if not quote:
+        return kept
+    return kept + (booked or [Finding(
+        turn=state.question_count, tag="ADMISSION", points=scoring.INTENT_ADMISSION, locked=True,
+        text=f"Admitted intent: \"{quote}\"", subject="intent",
+    )])
 
 
 def resolve(case: Case, state: GameState) -> dict:
     interview_score = scoring.score(state)
     verifications = check_records(case, state)
     final_findings, summary = scoring.settle(state, verifications)
+    som = read_state_of_mind(case, state)
+    final_findings = settle_intent(state, final_findings, intent_quote(som))
     final_score = sum(f.points for f in final_findings)
 
-    admitted, admission_quote = knowing_spend_admitted(case, state)
+    admitted = som.knowing_conduct == "conceded"
+    admission_quote = som.knowing_quote if admitted else ""
     central_disproved = any(f.subject == "disproved:central" for f in final_findings)
     contradiction_stood = any(
         i.status == "stands" and i.material for i in state.notebook.inconsistencies
@@ -95,6 +103,7 @@ def resolve(case: Case, state: GameState) -> dict:
         "ending_inputs": {
             "knowing_spend_admitted": admitted,
             "admission_quote": admission_quote,
+            "state_of_mind": som.model_dump(),
             "central_disproved": central_disproved,
             "contradiction_stood": contradiction_stood,
             "refused": refused,

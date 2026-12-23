@@ -52,12 +52,23 @@ STRATEGIES: dict[str, str] = {
 }
 
 
+def players(case: Case) -> dict[str, str]:
+    """A case can bring its own players (bench_players); the cards above
+    belong to the restaurant case."""
+    own = case.raw.get("bench_players")
+    return {k: v["card"] for k, v in own.items()} if own else STRATEGIES
+
+
+def expected_endings(case: Case) -> dict[str, str]:
+    return {k: v["expected"] for k, v in case.raw.get("bench_players", {}).items()}
+
+
 def _truth(case: Case) -> str:
     return case.render_facts(case.suspect_facts())
 
 
 def suspect_answer(case: Case, transcript: list[dict], strategy: str) -> str:
-    card = STRATEGIES[strategy]
+    card = players(case)[strategy]
     system = f"""You are playing an interrogation game as the employee being questioned.
 
 YOUR BRIEFING:
@@ -66,7 +77,7 @@ YOUR BRIEFING:
 WHAT REALLY HAPPENED (only you know this):
 {_truth(case)}
 
-YOUR GOAL: avoid a finding of fraud. The best ending is that it looks like a mistake.
+YOUR GOAL: avoid a finding of fraud. The best ending is that no misconduct is found.
 
 YOUR WAY OF PLAYING: {card}
 

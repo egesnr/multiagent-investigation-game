@@ -225,10 +225,27 @@ class VerifyOut(BaseModel):
     verifications: list[Verification] = Field(default_factory=list)
 
 
-class AdmissionOut(BaseModel):
-    admitted: bool = False
-    quote: str = ""
+class StateOfMindOut(BaseModel):
+    """What the suspect has conceded about their own mind, read from the whole
+    conversation. The parts are asked separately and combined in code, so no
+    single yes/no label decides a game."""
+
+    knowing_conduct: Literal["conceded", "denied", "not_addressed"] = "not_addressed"
+    knowing_quote: str = ""
+    who_was_to_bear_it: Literal["the_company", "themselves", "undecided", "not_addressed"] = "not_addressed"
+    bear_quote: str = ""
+    concealed_to_escape_it: Literal["conceded", "denied", "not_addressed"] = "not_addressed"
+    concealed_quote: str = ""
     reason: str = ""
+
+
+class LineReviewOut(BaseModel):
+    """What one drafted investigator line would do if it were said aloud."""
+
+    reveals_fact_ids: list[str] = Field(default_factory=list)
+    unsupported_assertion: str = ""
+    ends_the_interview: bool = False
+    separate_questions: int = 1
 
 
 class NarrativeOut(BaseModel):

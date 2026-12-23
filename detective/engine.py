@@ -3,8 +3,9 @@ The detective engine's game loop.
 
 Per turn: reality gate (fast) -> the mind reads the answer and picks a move
 (strong) -> the code grounds the reading and scores it -> the speaker says
-the move (fast). Three model calls instead of eight, and only one of them
-has to think.
+the move and a reviewer reads the line before it is spoken (fast). Four model
+calls instead of eight, and only one has to think. A fifth runs only when the
+mind thinks it heard an admission of intent.
 
     game = Game()                     # loads the case and its cached plan
     question = game.opening()
@@ -23,7 +24,7 @@ from pathlib import Path
 from . import llm, scoring
 from .case import DEFAULT_CASE_PATH, Case
 from .judge import resolve as judge_resolve
-from .mind import commit_move, sanitize_move, think, update_notebook
+from .mind import commit_move, confirm_intent, sanitize_move, think, update_notebook
 from .planner import load_or_make_plan, notebook_from_plan
 from .prompts import gate_messages
 from .speaker import speak
@@ -110,11 +111,13 @@ class Game:
 
         last_move = st.last_move
         out = think(self.case, st)
+        unconfirmed = confirm_intent(self.case, st, out)
         new_findings, dropped = scoring.apply_reading(
             st, self.case, out.reading, analysed,
             last_move.type if last_move else None,
             last_move.challenge_id if last_move else None,
         )
+        dropped = unconfirmed + dropped
         update_notebook(st, out)
         move, move_notes = sanitize_move(self.case, st, out.move)
         dropped.extend(move_notes)

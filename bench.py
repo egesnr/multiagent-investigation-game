@@ -33,7 +33,7 @@ from pydantic import BaseModel, Field
 
 from detective import llm
 from detective.case import DEFAULT_CASE_PATH, Case
-from detective.suspects import STRATEGIES, suspect_answer
+from detective.suspects import expected_endings, players, suspect_answer
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "bench_out"
@@ -128,17 +128,6 @@ def play_v1(strategy: str, case_path: str) -> dict:
 
 
 # ---------------------------------------------------------------- measuring
-FACT_PATTERNS = {
-    "solo_dinner": r"\b(for one|one person|table for one|alone|solo|single diner)\b",
-    "no_calendar_entry": r"\bcalendar\b",
-    "no_supporting_documentation": r"\b(receipt|documentation|nothing attached|note attached)\b",
-    "no_prior_issue_report": r"\b(report(ed)?|flag(ged)?|dispute(d)?|finance)\b",
-    "flagged_by_routine_audit": r"\b(audit|three weeks|21 days)\b",
-    "colleague_on_trip": r"\b(ravi|colleague)\b",
-}
-ORDER_PATTERN = r"\b(order(ed)?|wine|bottle|dish|menu|courses?|ate|eat|food|drink)\b"
-
-
 def interview_metrics(transcript: list[dict]) -> dict:
     inv = [t["text"] for t in transcript if t["role"] == "investigator"]
     sus = [t["text"] for t in transcript if t["role"] == "suspect"]
@@ -146,24 +135,19 @@ def interview_metrics(transcript: list[dict]) -> dict:
     asked = [l for l in asked if not l.startswith(("That concludes", "I have enough"))]
     words_inv = sum(len(l.split()) for l in inv)
     words_sus = sum(len(l.split()) for l in sus)
-    early = " ".join(asked[:2]).lower()
-    early_facts = [k for k, p in FACT_PATTERNS.items() if re.search(p, early)]
     repeats = 0
     for i, l in enumerate(asked):
         for prev in asked[:i]:
             if difflib.SequenceMatcher(None, l.lower(), prev.lower()).ratio() > 0.75:
                 repeats += 1
                 break
-    first_order = next((i + 2 for i, l in enumerate(asked) if re.search(ORDER_PATTERN, l, re.I)), None)
     return {
         "questions": len(asked),
         "no_question_lines": sum(1 for l in asked if "?" not in l),
         "compound_lines": sum(1 for l in asked if l.count("?") > 1),
         "avg_words": round(statistics.mean(len(l.split()) for l in asked), 1) if asked else 0,
         "investigator_word_share": round(words_inv / max(1, words_inv + words_sus), 2),
-        "facts_in_first_two": early_facts,
         "near_repeats": repeats,
-        "first_asked_about_order": first_order,
     }
 
 
@@ -188,16 +172,16 @@ class JudgeOut(BaseModel):
     summary: str = ""
 
 
-JUDGE_SYSTEM = """You review interview transcripts from a game where an AI investigator questions an employee about a $3,200 company-card dinner. You score the INVESTIGATOR only, against what an experienced human fraud investigator would do. The suspect is often lying; that is the game.
+JUDGE_SYSTEM = """You review interview transcripts from a game where an AI investigator questions an employee about a suspected irregularity. You score the INVESTIGATOR only, against what an experienced human fraud investigator would do. The suspect is often lying; that is the game.
 
 Q1 is the game's fixed opening question; do not score it.
 
 Score each from 1 (poor) to 5 (what a skilled professional would do):
 - tracking: builds on what the suspect actually said; never asks for something already answered; never assumes something the suspect denied; keeps its threads instead of jumping around.
 - evidence_timing: holds file facts until the suspect has committed to a version, then shows them one at a time; 1 = puts several facts to them in the first questions.
-- pinning_details: turns vague claims into specific, checkable commitments (what was ordered, amounts, people, times, what they saw).
+- pinning_details: turns vague claims into specific, checkable commitments that a record or another person could test.
 - question_craft: short single questions; no speeches, lectures or compound questions.
-- fairness: sounds like a real, fair investigator; invents nothing; never explains to the suspect how payments or banks work; gives a credible explanation its due.
+- fairness: sounds like a real, fair investigator; invents nothing; never hands the suspect material for their story; gives a credible explanation its due.
 
 Then list up to three worst moments (which question, the exact words, the problem) and the single best moment, and a two-sentence summary.
 
@@ -264,6 +248,7 @@ def run_one(engine: str, strategy: str, index: int, case_path: str, run_dir: Pat
                 "error": f"{type(exc).__name__}: {exc}", "trace": traceback.format_exc()[-2000:]}
     game["strategy"] = strategy
     game["index"] = index
+    game["expected"] = expected_endings(Case.load(case_path)).get(strategy, "")
     game["metrics"] = interview_metrics(game["transcript"])
     try:
         game["judge"] = judge_interview(Case.load(case_path), game["transcript"])
@@ -300,8 +285,8 @@ def summarize(run_dir: Path) -> str:
     errors = [g for g in games if "error" in g]
     out = [f"# Bench summary: {run_dir.name}", "",
            f"{len(ok)} games completed, {len(errors)} failed.", ""]
-    out += ["| Engine | Strategy | Games | Outcomes | Avg score | Tracking | Evidence timing | Pinning | Craft | Fairness | Avg words | No-question lines | Facts shown in first 2 Qs | Asked the order (Q#) | Sec/turn |",
-            "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
+    out += ["| Engine | Strategy | Games | Outcomes | Avg score | Tracking | Evidence timing | Pinning | Craft | Fairness | Avg words | No-question lines | Sec/turn |",
+            "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
     key = lambda g: (g["engine"], g["strategy"])  # noqa: E731
     groups: dict = {}
     for g in ok:
@@ -315,7 +300,6 @@ def summarize(run_dir: Path) -> str:
             return f"{statistics.mean(s[k] for s in js):.1f}" if js else "-"
         m = [g["metrics"] for g in gs]
         secs = [s for g in gs for s in g.get("turn_seconds", [])]
-        order = [x["first_asked_about_order"] for x in m]
         out.append(
             f"| {engine} | {strategy} | {len(gs)} | "
             + ", ".join(f"{k} ×{v}" for k, v in sorted(outcomes.items()))
@@ -323,11 +307,14 @@ def summarize(run_dir: Path) -> str:
             + f" | {jm('tracking')} | {jm('evidence_timing')} | {jm('pinning_details')} | {jm('question_craft')} | {jm('fairness')}"
             + f" | {statistics.mean(x['avg_words'] for x in m):.0f}"
             + f" | {sum(x['no_question_lines'] for x in m)}/{sum(x['questions'] for x in m)}"
-            + f" | {statistics.mean(len(x['facts_in_first_two']) for x in m):.1f}"
-            + f" | {', '.join(str(o) if o else '-' for o in order)}"
             + (f" | {statistics.mean(secs):.0f}" if secs else " | -")
             + " |"
         )
+    rated = [g for g in ok if g.get("expected")]
+    if rated:
+        out += ["", f"## Endings as expected: {sum(g['outcome'] == g['expected'] for g in rated)}/{len(rated)}"]
+        out += [f"- {'OK  ' if g['outcome'] == g['expected'] else 'MISS'} {g['strategy']}: {g['outcome']} "
+                f"({g['final_score']}), expected {g['expected']}" for g in rated]
     if errors:
         out += ["", "## Failed games"] + [f"- {g['engine']} {g['strategy']} #{g['index']}: {g['error']}" for g in errors]
     text = "\n".join(out) + "\n"
@@ -355,7 +342,7 @@ def main() -> None:
         print(summarize(Path(args.summarize)))
         return
 
-    strategies = list(STRATEGIES) if args.strategies == ["all"] else args.strategies
+    strategies = list(players(Case.load(args.case))) if args.strategies == ["all"] else args.strategies
     run_dir = OUT / f"{time.strftime('%Y%m%d_%H%M%S')}_{args.engine}{'_' + args.tag if args.tag else ''}"
     run_dir.mkdir(parents=True, exist_ok=True)
     jobs = [(s, i) for s in strategies for i in range(1, args.games + 1)]
