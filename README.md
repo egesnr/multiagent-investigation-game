@@ -110,6 +110,29 @@ DeepSeek, which supports the design's premise: the single thinking call is
 where a stronger model pays off. The old engine let the client-dinner liar
 off on both providers; the new one caught it every time.
 
+**Held-out test** (`case_files/overtime_case.json`, Gemini Flash-Lite, one
+game per player). The case, its players and the expected endings were
+committed before any game was played on it. The free daily quota ended the
+run early.
+
+| Player | Expected | New engine | Old engine |
+| --- | --- | --- | --- |
+| admits, meant to make good | policy violation | policy violation | **caught** |
+| admits, wanted the money | caught | caught | **policy violation** |
+| worked-from-home lie | caught | caught | caught |
+| at-the-depot lie | caught | caught | not finished |
+| deflector | caught | **policy violation** | not finished |
+| plays for the win | not proven | not finished | not finished |
+
+The engine changed after this run (no-account rule, withdrawn explanations,
+second reading of admissions), so this case no longer counts as unseen and
+has to be replayed.
+
+`bench.py` also reports consistency per question: does it use the answer,
+repeat itself, forget or contradict something, assume something unestablished,
+in the first and second half of the interview, and how many of the suspect's
+slips it pursued. These marks come from a small LLM judge.
+
 ## Original architecture
 
 An open-world suspect interview used to demonstrate and stress-test a multi-agent investigation architecture.
