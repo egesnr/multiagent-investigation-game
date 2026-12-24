@@ -306,7 +306,9 @@ Suspect input:
 def verify_messages(case: Case, state: GameState, claims: list[dict]) -> tuple[str, str]:
     system = """You are the records check that happens two or three days after the interview.
 
-The records listed under WORLD RECORDS are now in. For each claim the suspect made, decide what the records show:
+The records listed under WORLD RECORDS are now in. First work out from the transcript what the suspect's account was when the interview ended: what they still stood by, and what they had given up. Then for each claim:
+- withdrawn: by the end they had given it up, by saying so or by settling on an account that leaves no room for it. Records do not matter for these. A claim they still stand by, soften or grow vague about is not withdrawn.
+For claims they still stood by, decide what the records show:
 - disproved: a record shows it is materially false. Name the fact ids.
 - confirmed: a record shows it is true, or roughly true. Name the fact ids.
 - inconclusive: no record speaks to it (intentions, feelings, private thoughts, or anything the records simply do not cover).
@@ -317,7 +319,7 @@ Judge the substance, not the wording. People remember approximately and describe
 
 Never invent a record, witness, camera, email or document that is not listed. Being suspicious is not the same as being disproved: a claim nothing contradicts is inconclusive, however unlikely it sounds.
 
-Return only JSON: {"verifications": [{"commitment_id": "c1", "status": "disproved | confirmed | inconclusive", "fact_ids": ["..."], "reason": "one sentence"}]}"""
+Return only JSON: {"verifications": [{"commitment_id": "c1", "status": "withdrawn | disproved | confirmed | inconclusive", "fact_ids": ["..."], "reason": "one sentence"}]}"""
     user = f"""WORLD RECORDS (now available):
 {case.render_facts(case.verifiable_facts())}
 
@@ -337,7 +339,7 @@ Read every answer in the light of the question it responds to and of everything 
 Report four separate things:
 - knowing_conduct: have they conceded that the conduct under review was their own knowing choice, rather than an error, something legitimate, or something they were unaware of? Agreeing to a surrounding circumstance is not enough.
 - who_was_to_bear_it: at the time, who did they say they meant to end up bearing the cost or consequence? the_company / themselves / undecided / not_addressed. Failing to act on an intention later does not by itself change what the intention was.
-- concealed_to_escape_it: have they conceded keeping it from the company in order to avoid having to bear it? Not having mentioned it, for any other reason or for none given, is not this.
+- concealed_to_escape_it: have they conceded keeping it from the company in order to avoid what would follow if it were known, such as having to pay, return or give something up? Not having mentioned it, for any other reason or for none given, is not this.
 - gave_an_account: at any point, did they offer an account of the matter that a reasonable person could take as an attempt to explain it? A false, thin or implausible account is still an account. Never engaging, in whatever manner, is not.
 
 For each concession copy their exact words.
@@ -347,6 +349,26 @@ Return only JSON: {"knowing_conduct": "conceded | denied | not_addressed", "know
 
 TRANSCRIPT:
 {_transcript(state)}"""
+    return system, user
+
+
+def second_reading_messages(case: Case, state: GameState, quote: str, meaning: str) -> tuple[str, str]:
+    system = """You are given a passage from an interview and one possible meaning of it. Decide whether that meaning is what the employee conveyed. The finding matters a great deal, in both directions: a concession wrongly found and a concession wrongly missed are equally bad.
+
+First put into your own words what the employee conveyed, reading the passage in its place in the conversation and together with the question it answers. Be exact about the moment it speaks of: what they thought and wanted at the time is not the same as what they did, what followed from it, or how they see it now.
+
+Then compare that with the meaning you were given:
+- conveyed: a fair-minded listener would naturally take it that way, whether they said it outright, implied it, or agreed when it was put to them.
+- not_conveyed: the natural reading is something else, or the passage leaves the point open.
+
+Return only JSON: {"what_they_conveyed": "one sentence", "verdict": "conveyed | not_conveyed"}"""
+    user = f"""MATTER UNDER REVIEW: {case.scenario_type}
+
+TRANSCRIPT:
+{_transcript(state)}
+
+THE PASSAGE: "{quote}"
+THE POSSIBLE MEANING: {meaning}"""
     return system, user
 
 

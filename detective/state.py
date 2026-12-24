@@ -218,7 +218,7 @@ class GateOut(BaseModel):
 
 class Verification(BaseModel):
     commitment_id: str
-    status: Literal["disproved", "confirmed", "inconclusive"]
+    status: Literal["disproved", "confirmed", "inconclusive", "withdrawn"]
     fact_ids: list[str] = Field(default_factory=list)
     reason: str = ""
 
@@ -240,6 +240,11 @@ class StateOfMindOut(BaseModel):
     concealed_quote: str = ""
     gave_an_account: bool = True
     reason: str = ""
+
+
+class SecondReadingOut(BaseModel):
+    what_they_conveyed: str = ""
+    verdict: Literal["conveyed", "not_conveyed"] = "not_conveyed"
 
 
 class LineReviewOut(BaseModel):

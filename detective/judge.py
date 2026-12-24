@@ -46,6 +46,8 @@ def check_records(case: Case, state: GameState) -> list[Verification]:
         if v.status in ("disproved", "confirmed") and not v.fact_ids:
             # A verdict with no record behind it is not a verdict.
             v.status = "inconclusive"
+        if v.status == "withdrawn":
+            next(c for c in live if c.id == v.commitment_id).withdrawn = True
         checked.append(v)
     return checked
 

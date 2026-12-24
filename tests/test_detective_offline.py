@@ -210,7 +210,7 @@ def test_conflict_explained_comes_back_off():
     assert scoring.score(st) == 0 and st.notebook.inconsistencies[0].status == "explained"
 
 
-def _intent_game(som):
+def _intent_game(som, second=True):
     """One turn in which the mind flags intent and the independent reader
     answers `som` (a dict, or an exception to raise)."""
     from detective.mind import confirm_intent
@@ -221,6 +221,8 @@ def _intent_game(som):
     out = MindOut(reading=Reading(intent_admission=answer))
 
     def fake(label, messages, schema):
+        if label == "second reading":
+            return {"verdict": "conveyed" if second else "not_conveyed"}
         assert label == "state of mind"
         if isinstance(som, Exception):
             raise som
@@ -241,6 +243,7 @@ def test_intent_needs_the_independent_reading():
     booked = scoring.INTENT_ADMISSION
     assert _intent_game({"who_was_to_bear_it": "the_company", "bear_quote": quote})[0] == booked
     assert _intent_game({"concealed_to_escape_it": "conceded", "concealed_quote": quote})[0] == booked
+    assert _intent_game({"who_was_to_bear_it": "the_company", "bear_quote": quote}, second=False)[0] == 0
     for som in [
         {"who_was_to_bear_it": "themselves", "bear_quote": quote},
         {"who_was_to_bear_it": "undecided"},
@@ -305,3 +308,17 @@ def test_never_giving_an_account_is_caught(monkeypatch):
     for gave, asked, want in [(False, 8, "CAUGHT"), (True, 8, "NOT_PROVEN"), (False, 2, "NOT_PROVEN")]:
         monkeypatch.setattr(judge, "read_state_of_mind", lambda c, s, g=gave: StateOfMindOut(gave_an_account=g))
         assert judge.resolve(case, GameState(case_path="x", question_count=asked))["outcome"] == want
+
+
+def test_final_account_decides_what_was_withdrawn():
+    from detective import judge
+    from detective.state import Commitment, GameState
+    st = GameState(case_path="x")
+    st.notebook.commitments = [Commitment(id="c1", turn=1, quote="q", topic="t", role="central_defense", material=True)]
+    llm.set_fake_responder(lambda *a: {"verifications": [{"commitment_id": "c1", "status": "withdrawn"}]})
+    try:
+        checked = judge.check_records(Case.load(), st)
+    finally:
+        llm.set_fake_responder(None)
+    findings, _ = scoring.settle(st, checked)
+    assert [(f.tag, f.points) for f in findings] == [("WITHDRAWN", 24)]

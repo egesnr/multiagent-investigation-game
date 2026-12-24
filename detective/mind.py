@@ -12,8 +12,8 @@ from __future__ import annotations
 
 from . import llm, scoring
 from .case import Case
-from .prompts import mind_messages, state_of_mind_messages
-from .state import GameState, MindOut, Move, StateOfMindOut
+from .prompts import mind_messages, second_reading_messages, state_of_mind_messages
+from .state import GameState, MindOut, Move, SecondReadingOut, StateOfMindOut
 
 
 def think(case: Case, state: GameState) -> MindOut:
@@ -47,7 +47,25 @@ def read_state_of_mind(case: Case, state: GameState) -> StateOfMindOut:
         out.who_was_to_bear_it = "not_addressed"
     if out.concealed_to_escape_it == "conceded" and not said(out.concealed_quote):
         out.concealed_to_escape_it = "not_addressed"
+
+    # Each concession that would decide the game alone must be read the same
+    # way by a second reader who starts from the words, not from the finding.
+    if out.who_was_to_bear_it == "the_company" and not _stands(
+            case, state, out.bear_quote,
+            "at the time, they meant the company to end up bearing what was theirs to bear"):
+        out.who_was_to_bear_it = "not_addressed"
+    if out.concealed_to_escape_it == "conceded" and not _stands(
+            case, state, out.concealed_quote,
+            "they kept it from the company in order to avoid what would follow if it were known, "
+            "such as having to pay, return or give something up"):
+        out.concealed_to_escape_it = "not_addressed"
     return out
+
+
+def _stands(case: Case, state: GameState, quote: str, meaning: str) -> bool:
+    system, user = second_reading_messages(case, state, quote, meaning)
+    out = llm.call_json("second reading", system, user, SecondReadingOut, strong=True, temperature=0.1)
+    return out.verdict == "conveyed"
 
 
 def intent_quote(som: StateOfMindOut) -> str:
