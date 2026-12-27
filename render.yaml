@@ -11,9 +11,9 @@ services:
         value: 3.11.9
       - key: GOOGLE_API_KEY
         sync: false
-      # gemini | groq | deepseek; each needs its own key below.
+      # gemini (free tier) or deepseek (paid); each needs its own key.
       - key: GAME_PROVIDER
-        value: deepseek
+        value: gemini
       - key: DEEPSEEK_API_KEY
         sync: false
       - key: GROQ_API_KEY

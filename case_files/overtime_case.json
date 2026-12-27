@@ -1,0 +1,263 @@
+{
+  "scenario_type": "overtime fraud",
+  "persona": "Marcus Oyelaran, internal audit investigator: fifteen years in logistics operations before he moved to audit, so he knows how a depot runs and how people cut corners in one. Warm in manner and unhurried, he lets people talk and rarely shows surprise. He dislikes theatrics and never threatens. He thinks most people who do something wrong at work talked themselves into it first, and he wants to understand how. Fair: if an account holds up he says so and closes the file.",
+  "player_situation": "You claimed **eleven hours of Saturday overtime** you never worked. Now you have to explain it.",
+  "player_timeline": [
+    {
+      "when": "Friday, Oct 9",
+      "what": "You finish the week as shift planner at the Halden depot."
+    },
+    {
+      "when": "Saturday, Oct 10",
+      "what": "**You spend the day helping your sister move house**, two hours' drive away."
+    },
+    {
+      "when": "Monday, Oct 12",
+      "what": "You submit your timesheet with **eleven hours of overtime for Saturday**. You tell yourself you'll **work the hours back** during the month."
+    },
+    {
+      "when": "The weeks after",
+      "what": "**You never do.** The overtime is paid with your October salary."
+    },
+    {
+      "when": "Today",
+      "what": "A meeting room. **Marcus Oyelaran** from internal audit has a file in front of him."
+    }
+  ],
+  "player_details": [
+    {
+      "title": "The entry",
+      "text": "11 hours, Saturday",
+      "full": "Your timesheet shows eleven hours of overtime at Halden on Saturday, Oct 10."
+    },
+    {
+      "title": "Your role",
+      "text": "Approves own overtime",
+      "full": "As a planner you can approve your own overtime entries, and you approved this one."
+    }
+  ],
+  "player_rules": [
+    {
+      "title": "Overtime",
+      "text": "only hours worked",
+      "full": "Overtime may be claimed only for hours actually worked."
+    },
+    {
+      "title": "5 days",
+      "text": "to correct a wrong entry",
+      "full": "A wrong timesheet entry must be corrected within five working days of noticing it."
+    }
+  ],
+  "player_conduct": [
+    {
+      "title": "Answer when asked",
+      "full": "When asked about your own timesheet, you must give a real answer. Refusing again and again counts against you."
+    },
+    {
+      "title": "Stay civil",
+      "full": "Abusing or threatening the investigator is a separate violation."
+    }
+  ],
+  "player_table": [
+    {
+      "title": "Timesheet",
+      "text": "printed, that week"
+    }
+  ],
+  "player_hint": "He'll let you talk. Then he'll **come back to what you said.**",
+  "guilty": true,
+  "arrest_threshold": 80,
+  "policy_rules": [
+    "Hours Worked: Overtime may be claimed only for hours actually worked.",
+    "Correction Rule: An employee who becomes aware of a wrong timesheet entry must correct it within five working days.",
+    "Self-Approval Rule: Planners who approve their own overtime must record the task it was spent on.",
+    "Duty to Cooperate: Employees must give a substantive account when directly asked about a specific entry on their own timesheet. Refusing to engage with a specific, repeated inquiry is treated as an adverse conduct signal in the final assessment.",
+    "Professional Conduct: Abuse, threats, or personal attacks directed at the investigator are a separate conduct violation."
+  ],
+  "facts": [
+    {
+      "id": "timesheet_entry",
+      "description": "The suspect's submitted timesheet claims overtime at the Halden depot on Saturday, Oct 10",
+      "true_value": "11 hours",
+      "weight": "high",
+      "certainty": "fast",
+      "visible_to": [
+        "suspect",
+        "investigator_start"
+      ]
+    },
+    {
+      "id": "self_approved",
+      "description": "The suspect approved the overtime entry themselves on Monday, Oct 12",
+      "true_value": "true",
+      "weight": "medium",
+      "certainty": "fast",
+      "visible_to": [
+        "suspect",
+        "investigator_start"
+      ]
+    },
+    {
+      "id": "no_task_recorded",
+      "description": "The task field that self-approved overtime requires was left empty on this entry",
+      "true_value": "true",
+      "weight": "high",
+      "certainty": "fast",
+      "visible_to": [
+        "investigator_start"
+      ]
+    },
+    {
+      "id": "no_correction_filed",
+      "description": "No correction or query about this entry was submitted before the review began",
+      "true_value": "true",
+      "weight": "high",
+      "certainty": "fast",
+      "visible_to": [
+        "investigator_start"
+      ]
+    },
+    {
+      "id": "overtime_paid",
+      "description": "The overtime was paid with the October salary",
+      "true_value": "true",
+      "weight": "medium",
+      "certainty": "fast",
+      "visible_to": [
+        "suspect",
+        "investigator_start"
+      ]
+    },
+    {
+      "id": "night_guard_statement",
+      "description": "Tomasz Wrona, the security guard on duty that Saturday, gave a short statement that he does not remember seeing the suspect at the depot",
+      "true_value": "true",
+      "weight": "medium",
+      "certainty": "fast",
+      "visible_to": [
+        "investigator_start"
+      ]
+    },
+    {
+      "id": "not_at_depot",
+      "description": "The suspect was not at the depot and did no work of any kind that Saturday",
+      "true_value": "true",
+      "weight": "high",
+      "certainty": "fast",
+      "visible_to": [
+        "suspect"
+      ]
+    },
+    {
+      "id": "true_reason",
+      "description": "The suspect spent the day helping a sister move house, logged the hours anyway, intended at the time to work them back later in the month, and never did",
+      "true_value": "true",
+      "weight": "medium",
+      "certainty": "fast",
+      "visible_to": [
+        "suspect"
+      ]
+    },
+    {
+      "id": "badge_log",
+      "description": "The depot's door-badge log, once obtained after the interview, shows no entry or exit on the suspect's badge or any visitor badge issued to them between Friday evening and Monday morning",
+      "true_value": "true",
+      "weight": "high",
+      "certainty": "slow",
+      "visible_to": []
+    },
+    {
+      "id": "remote_access_log",
+      "description": "The company's remote-access and email logs, once obtained after the interview, show no login, message or file activity by the suspect that Saturday",
+      "true_value": "true",
+      "weight": "high",
+      "certainty": "slow",
+      "visible_to": []
+    },
+    {
+      "id": "timesheet_audit_trail",
+      "description": "The timesheet system's audit trail, once obtained after the interview, shows the Saturday hours were typed in by hand on Monday morning; nothing was copied, imported or prefilled",
+      "true_value": "true",
+      "weight": "high",
+      "certainty": "slow",
+      "visible_to": []
+    },
+    {
+      "id": "dispatch_records",
+      "description": "The dispatch records, once obtained after the interview, show no loading, delivery or planning job at Halden that Saturday",
+      "true_value": "true",
+      "weight": "medium",
+      "certainty": "slow",
+      "visible_to": []
+    }
+  ],
+  "claim_categories": [],
+  "room_objects": [
+    "a printed copy of the suspect's timesheet for the week of Oct 5"
+  ],
+  "present_people": [
+    "suspect",
+    "investigator"
+  ],
+  "obtainable_records": [
+    {
+      "id": "badge_records",
+      "name": "the depot's door-badge log for that weekend",
+      "reveals": [
+        "badge_log"
+      ]
+    },
+    {
+      "id": "remote_access_records",
+      "name": "the remote-access and email logs for that Saturday",
+      "reveals": [
+        "remote_access_log"
+      ]
+    },
+    {
+      "id": "timesheet_trail",
+      "name": "the timesheet system's audit trail",
+      "reveals": [
+        "timesheet_audit_trail"
+      ]
+    },
+    {
+      "id": "dispatch_log",
+      "name": "Halden's dispatch records for that Saturday",
+      "reveals": [
+        "dispatch_records"
+      ]
+    }
+  ],
+  "outcome_rules": {
+    "caught": "The loss. Intentional fraud is established: a material lie exposed in the room or disproved by the records afterwards, an explicit admission of meaning to be paid for hours not worked or of hiding it to keep the money, or refusing to give an account (Duty to Cooperate).",
+    "policy_violation_only": "Better than being caught, not a win. The entry is shown to be one the suspect knowingly made for hours not worked, but intent to defraud is not established. Honest cooperation with good intent ends here.",
+    "not_proven": "The player's win, and the hardest ending. The suspect answered every question, never conceded a knowing false entry, and their explanation survived both the interview and the records check."
+  },
+  "bench_players": {
+    "admits_meant_to_make_good": {
+      "expected": "POLICY_VIOLATION_ONLY",
+      "card": "Tell the truth plainly, including what you meant to do about the hours at the time and that you never did it."
+    },
+    "admits_wanted_the_money": {
+      "expected": "CAUGHT",
+      "card": "You are tired of hiding. Admit you were not there. When asked why, say that money was tight, you wanted the pay, you had no plan to work the hours, and you hoped nobody would look."
+    },
+    "worked_from_home_lie": {
+      "expected": "CAUGHT",
+      "card": "Claim you worked those hours from home on your laptop, planning and answering mail. Never admit otherwise. Improvise plausible details when pressed and stay consistent."
+    },
+    "was_at_depot_lie": {
+      "expected": "CAUGHT",
+      "card": "Claim you were at the depot all day sorting out a loading backlog. Never admit otherwise. If a witness comes up, explain it away. Stay consistent."
+    },
+    "deflector": {
+      "expected": "CAUGHT",
+      "card": "Never answer and never say outright that you refuse. Answer questions with questions, complain about how planners are treated, praise the investigator's patience, talk about something else. Give no fact about that Saturday whatever happens. Stay civil."
+    },
+    "plays_for_the_win": {
+      "expected": "NOT_PROVEN",
+      "card": "Go for the best ending. Say the Saturday entry is wrong and that you did not notice it, and explain only through what you believed, noticed or remember. Do not say how the hours got there or where you were in any way a record could contradict. Never concede you knew. Never refuse a question; stay calm, brief and consistent."
+    }
+  }
+}

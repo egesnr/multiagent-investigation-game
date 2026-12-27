@@ -1635,6 +1635,8 @@
     color:var(--accent-oxblood);
     width:fit-content;
   }
+  .t-flag.maybe{ color:#d9a441; }
+  .hud-thread[hidden]{ display:none; }
   .t-flag::before{ content:"⚑"; }
   .t-flag .pts{ color:#c9cdd3; font-family:'IBM Plex Mono', monospace; letter-spacing:0; }
 
@@ -1699,6 +1701,20 @@
     background:var(--good);
     border-radius:2px 0 0 2px;
     transition: width 700ms ease, background 700ms ease;
+  }
+  /* Suspicion: sits after what is settled, striped so it reads as "not yet" */
+  .tension-bar-maybe{
+    position:absolute; left:0; top:0; bottom:0; width:0;
+    background:repeating-linear-gradient(135deg, #d9a441 0 5px, #8f6b26 5px 9px);
+    transition: left 700ms ease, width 700ms ease;
+  }
+  .maybe-num{ color:#d9a441; }
+  .card.maybe{ background:#f0dca0; }
+  .card.maybe .pin{ background:#c98a1d; }
+  .card.turned{ animation: turn-red 900ms ease; }
+  @keyframes turn-red{
+    0%{ background:#f0dca0; transform:scale(1); }
+    45%{ background:#d98a7c; transform:scale(1.14); }
   }
   .threshold-mark{
     position:absolute; top:-5px; bottom:-5px;
@@ -2136,10 +2152,11 @@
       <section class="d-sec" id="meter">
         <div class="d-head">
           <h2>Case against you</h2>
-          <span class="d-val"><b id="scoreNum">0</b> / <span id="thresholdNote">80</span></span>
+          <span class="d-val"><b id="scoreNum">0</b><span class="maybe-num" id="maybeNum"></span> / <span id="thresholdNote">80</span></span>
         </div>
         <div class="h-meter">
           <div class="tension-bar-fill" id="tensionFill"></div>
+          <div class="tension-bar-maybe" id="maybeFill"></div>
           <div class="threshold-mark" id="thresholdMark"><span>fraud</span></div>
         </div>
         <span class="tier-label" id="tierLabel">Tier 1 &middot; routine</span>
@@ -3240,9 +3257,15 @@
   }
   setInterval(tick, 90);
 
-  function setScore(score){
-    ui.score = Math.max(0, score);
-    ui.tier = tierFromScore(ui.score);
+  // red is what is settled, yellow what is only suspected. The room reacts to
+  // both, but only red can reach the last tier: only red can convict.
+  // Engines without the two colours pass one number and it is all red.
+  function setScore(red, yellow){
+    yellow = yellow || 0;
+    var line = (caseData && caseData.arrest_threshold) || 80;
+    ui.score = Math.max(0, red);
+    ui.maybe = yellow;
+    ui.tier = red >= line ? 5 : tierFromScore(Math.min(line - 1, red + yellow));
     var t = TIERS[ui.tier-1];
     room.setAttribute('data-tier', ui.tier);
     room.style.setProperty('--lamp-shade-color', t.lamp);
@@ -3250,6 +3273,10 @@
     var pct = Math.max(2, Math.min(100, (ui.score / 100) * 100));
     document.getElementById('tensionFill').style.width = pct + '%';
     document.getElementById('tensionFill').style.background = t.barColor;
+    var rest = Math.max(0, Math.min(100 - pct, yellow));
+    document.getElementById('maybeFill').style.left = pct + '%';
+    document.getElementById('maybeFill').style.width = rest + '%';
+    document.getElementById('maybeNum').textContent = yellow ? ' +' + yellow + '?' : '';
     document.getElementById('scoreNum').textContent = ui.score;
     document.getElementById('tierLabel').textContent = t.label;
     renderCamera();
@@ -3261,6 +3288,8 @@
   // read-only information, not something that drives a visual mapping.
   function setThread(text){
     var el = document.getElementById('hudThread');
+    el.hidden = text === undefined;      // an engine that keeps no thread
+    if (el.hidden) return;
     el.textContent = text || 'opening question';
     el.title = text || '';
   }
@@ -3285,7 +3314,7 @@
 
   function updateTStatus(){
     document.getElementById('tStatus').textContent =
-      'Question ' + ui.question + '/' + ui.max + ' · ' + ui.score + ' pts';
+      'Question ' + ui.question + '/' + ui.max + ' · ' + ui.score + ' pts' + (ui.maybe ? ' (+' + ui.maybe + '?)' : '');
   }
 
   function addDivider(turnLabel){
@@ -3296,8 +3325,8 @@
     scroll.appendChild(div);
   }
 
-  function flagHtml(tag, points){
-    return '<span class="t-flag">' + tag + ' <span class="pts">+' + points + ' pts</span></span>';
+  function flagHtml(tag, points, maybe){
+    return '<span class="t-flag' + (maybe ? ' maybe' : '') + '">' + tag + ' <span class="pts">' + (maybe ? points + '?' : '+' + points) + ' pts</span></span>';
   }
 
   // Pin the transcript to its newest line. Called as rows are added and on
@@ -3369,6 +3398,31 @@
     card.style.transform = 'rotate(' + (Math.random()*10-5).toFixed(1) + 'deg)';
     card.innerHTML = '<span class="pin"></span><span class="tag">' + tag + '</span><span class="turn">Q' + questionNum + ' · +' + points + '</span>';
     board.appendChild(card);
+  }
+
+  // The two-colour board is drawn from what counts right now: a card can turn
+  // from yellow to red, or come off when it was explained.
+  function drawBoard(entries){
+    var board = document.getElementById('board');
+    var old = {};
+    board.querySelectorAll('.card').forEach(function(c){ old[c.dataset.id] = c; });
+    board.innerHTML = '';
+    entries.forEach(function(e){
+      var was = old[e.id];
+      var card = document.createElement('div');
+      card.dataset.id = e.id;
+      card.dataset.kind = e.kind;
+      card.className = 'card' + (e.kind === 'yellow' ? ' maybe' : '');
+      card.style.transform = was ? was.style.transform : 'rotate(' + (Math.random()*10-5).toFixed(1) + 'deg)';
+      if (was) card.style.animation = 'none';
+      if (was && was.dataset.kind !== e.kind){ card.style.animation = ''; card.classList.add('turned'); }
+      card.innerHTML = '<span class="pin"></span><span class="tag"></span><span class="turn"></span>';
+      card.querySelector('.tag').textContent = e.tag;
+      card.querySelector('.turn').textContent = 'Q' + e.turn + ' · ' + (e.kind === 'yellow' ? e.points + '?' : '+' + e.points);
+      board.appendChild(card);
+    });
+    if (!entries.length) board.innerHTML = '<span class="empty-note">— nothing pinned —</span>';
+    document.getElementById('boardCount').textContent = entries.length + ' pinned';
   }
 
   // While the investigator works out her reply (it can take up to a
@@ -3505,16 +3559,18 @@
     }
 
     (data.findings || []).forEach(function(f){
-      sentRow.insertAdjacentHTML('beforeend', flagHtml(f.tag, f.points));
-      pinCard(f.tag, f.points, data.question_count);
+      sentRow.insertAdjacentHTML('beforeend', flagHtml(f.tag, f.points, f.kind === 'yellow'));
+      if (!data.board) pinCard(f.tag, f.points, data.question_count);
     });
+    if (data.board) drawBoard(data.board);
 
     var scoreBefore = ui.score;
-    setScore(data.score);
+    if (data.board) setScore(data.red, data.yellow); else setScore(data.score);
     coachTurn(data.findings || [], scoreBefore, data.score);
     updateQuestionCount(data.question_count, data.max_questions);
 
-    if (data.findings && data.findings.length){
+    // The room shakes for what is settled, not for a suspicion.
+    if ((data.findings || []).some(function(f){ return f.kind !== 'yellow'; })){
       room.classList.remove('shake'); void room.offsetWidth; room.classList.add('shake');
       var flash = document.getElementById('flash');
       flash.classList.remove('hit'); void flash.offsetWidth; flash.classList.add('hit');
@@ -3632,10 +3688,15 @@
       var refund = res.final_score - interview - verify;
       var parts = document.getElementById('scParts');
       parts.innerHTML = '';
+      (res.red_in_room !== undefined ?
+      [['Settled in the room', String(res.red_in_room)],
+       ['Only suspected', String(res.yellow_in_room)],
+       ['After the records', signed(res.final_score - res.red_in_room)]
+      ] :
       [['In the room', String(interview)],
        ['Records check', signed(verify)],
        refund ? ['Excuses that checked out', signed(refund)] : null
-      ].forEach(function(pt){
+      ]).forEach(function(pt){
         if (!pt) return;
         var c = document.createElement('span');
         c.className = 'sc-part';
@@ -3811,7 +3872,10 @@
     'CONTRADICTION': 'what you said doesn’t fit an earlier answer or the record.',
     'ADMISSION':     'you conceded something that helps their case.',
     'EVASION':       'you sidestepped a direct question.',
-    'POLICY BREACH': 'what you said shows a rule was broken.'
+    'POLICY BREACH': 'what you said shows a rule was broken.',
+    'TO BE CHECKED': 'you gave an explanation the records can check.',
+    'DOESN\'T FIT':  'this doesn\u2019t fit something else you said, or the file.',
+    'CONDUCT':       'you insulted or threatened the investigator.'
   };
   var coached = {};
 
@@ -3841,6 +3905,16 @@
       if (coached['tag:' + f.tag]) continue;
       var why = FINDING_EXPLAINED[f.tag] || 'something you said counts against you.';
       var cards = document.querySelectorAll('#board .card');
+      if (caseData.two_colours){
+        coach('tag:' + f.tag, '<b>' + escapeHtml(f.tag) + '</b>: ' + why + (f.kind === 'yellow' ?
+          (f.tag === 'TO BE CHECKED' ?
+            ' It\u2019s yellow: only suspicion. After the interview the records are opened. If they prove it false it turns red; if not, it comes off.' :
+            ' It\u2019s yellow: only suspicion. If she raises it and you can\u2019t explain it, it turns red. If you can, it comes off.') :
+          ' It\u2019s red: settled, and it stays. At ' + line + ' red points it\u2019s a finding of fraud.'),
+          cards[cards.length - 1]);
+        coached.meter = true;
+        return;
+      }
       coach('tag:' + f.tag,
         '<b>' + escapeHtml(f.tag) + '</b>: ' + why + ' It’s pinned to the board and adds ' +
         f.points + ' to the case against you. At ' + line + ' it’s a finding of fraud.',
@@ -3993,6 +4067,8 @@
     document.getElementById('mdLine').style.left = Math.min(100, line) + '%';
     document.getElementById('mdLabel').textContent = line + ' · fraud';
     document.getElementById('howMeter').textContent =
+      data.two_colours ?
+      'Red is settled and stays. Yellow is only suspicion: it turns red or comes off. ' + line + ' red is fraud.' :
       'Slips push it up. Reach ' + line + ' and it’s fraud.';
     richText(document.getElementById('hintText'), data.hint);
     document.getElementById('hintBox').hidden = !data.hint;

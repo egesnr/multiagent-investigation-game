@@ -6,3 +6,4 @@ venv/
 .gradio/
 playtest_out/
 game_debug_log.txt
+interview_logs/

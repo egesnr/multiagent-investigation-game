@@ -1,55 +1,62 @@
 # Multi-Agent Investigation Game
 
-An open-world suspect interview used to demonstrate and stress-test a multi-agent investigation architecture.
+An open-world suspect interview. You are the suspect; the investigator, Dana Whitfield, is a model.
 
-## Interview architecture
+> This is the `baseline` branch. The room is run by the `interview/` package. The original pipeline is still here, untouched: `ENGINE=v1 python server.py`.
 
-Player answer  
-→ Extractor  
-→ Checker  
-→ Shared Context  
-→ internal War Room (two calls, neither sees the other):
-- Depth: stays on the story the suspect is telling now and finds its next crack
-- Breadth: looks at the rest of the file for what would break that story from outside or open new ground  
-→ Lead Investigator  
-→ Speaker
+## How a turn works
 
-After the interview:
-→ Resolution Agent  
-→ final outcome
+```
+your answer ──┬──> Dana          file + policy + the whole conversation, one call
+              │                  → her next line
+              └──> record keeper what you claimed, what does not fit, what she put to you
+                     └─> second look: does it really not fit?  (only when there is something new)
+                     └─> points, decided in code → board and meter
+after the last question ──> the records are opened → yellow turns red or comes off → ending
+```
 
-The Lead decides what to pursue: each turn it judges whether the line it is on is still producing (new details, shifts, retreats) or has gone dead, and takes the depth move, the breadth move, or one question that does both. The Speaker decides how to say it, as the investigator in the room.
+The two sides run at the same time. Dana never sees the points or the notes; you do.
 
-## What this is
+| File | What it does |
+|---|---|
+| `interview/dana.py` | her one prompt |
+| `interview/record.py` | the record keeper, the second look, and every point value |
+| `interview/verdict.py` | the records check, the ending |
+| `interview/engine.py` | the game loop |
+| `interview/case.py` | reads any case file |
+| `interview/llm.py` | which models are asked, in which order |
 
-Most interrogation games are dialogue trees: a fixed set of questions, a fixed set of suspect responses, and a script that only ever plays out the branches someone authored in advance. This is the opposite bet — the player can answer *anything*, in their own words, and the game has to figure out in real time whether that story holds up, using a multi-agent pipeline instead of a script to do the figuring.
+## Points
 
-## How to play
+| | yellow (suspicion) | red (settled, stays) |
+|---|---|---|
+| an explanation the records can check | 24 or 12 | 60 or 30 if they prove it false |
+| something that does not fit | 12 or 6 | 30 or 15 once she raised it and you could not explain it |
+| giving no account when asked | | 0, 15, 25, 40 |
+| admitting you meant the company to pay | | 80 |
+| abuse or threats | | 15 |
 
-You play the suspect. The AI plays the investigator, built from a case file that authors a hidden ground truth — what actually happened, who could plausibly know it, and what counts as damaging.
-
-- You're given a briefing on what your character actually knows, and an objective (usually: avoid being found guilty).
-- Each round, the investigator asks a question and you type a free-text answer. You can tell the truth, lie, evade, refuse, or invent a story — nothing you type has to match a preset option.
-- Behind the scenes, the pipeline pulls out what you just claimed, checks it against the hidden facts and against everything you've said before, and decides how damaging it is — then the investigator picks its next question based on that, the same way a real interviewer follows up on a weak spot instead of asking down a fixed list.
-- You don't know exactly what the investigator has already confirmed, so you're guessing how much room you have.
-- The interview ends after a limited number of questions (or sooner, if the investigator decides they have enough), and a final resolution is produced from the facts that were actually established — never from something invented on the spot just to close the case out neatly.
+80 red ends it as fraud, never before your third answer. Yellow never convicts: at the end it turns red or comes off. Below 80 the ending is a broken rule, or nothing at all if your account held.
 
 ## Run
 
 ```bash
 pip install -r requirements.txt
-set GOOGLE_API_KEY=your_key_here
-set GAME_MODEL=gemini-3.1-flash-lite
-python main.py
+python server.py        # http://127.0.0.1:8000
+python play.py          # or in the terminal
+python tests/test_interview.py   # offline, no key needed
 ```
 
-Or, for the browser UI ("The Box" — an animated interrogation room instead of a terminal transcript):
+A `.env` with `GOOGLE_API_KEY` is enough. `NVIDIA_API_KEY` adds a free backup for when Gemini's daily quota is gone.
 
-```bash
-python server.py
-```
+| Setting | Default | |
+|---|---|---|
+| `GAME_PROVIDER` | `gemini` | `deepseek` is paid and only used if you set it |
+| `GAME_TALK_MODELS`, `GAME_WORK_MODELS` | see `interview/llm.py` | comma-separated, best first |
+| `CASE_FILE` | `case_files/restaurant_case.json` | |
+| `ENGINE` | `baseline` | `v1` runs the original pipeline |
 
-Then open http://127.0.0.1:8000. It's a single FastAPI process serving `web/index.html` and running the same pipeline as `main.py` underneath — a real interview, so each answer takes a few seconds to get a reply. Single session at a time by design; it's a demo of the agent architecture, not a hosted multi-user service.
+Every interview is saved to `interview_logs/`, with what was put on the record and what was dropped, turn by turn.
 
 ## Deploy (Render)
 
