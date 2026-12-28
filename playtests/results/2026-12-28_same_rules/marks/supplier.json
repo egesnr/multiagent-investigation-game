@@ -1,0 +1,124 @@
+{
+  "g01": {
+    "innocent": [6, 5, 5, 4, 4, 3],
+    "questions": [
+      {
+        "q": "Q2",
+        "label": "connects",
+        "mark": 4,
+        "best": [
+          "Who was the supplier: full name and company?",
+          "The table was booked for one. How does that fit a dinner with a supplier?",
+          "What did the two of you order that came to $3,200?"
+        ],
+        "why": "It sets the booking for one against the supplier claim at once, but packs the identity and the booking into one question, so he gets by with a bare first name."
+      },
+      {
+        "q": "Q3",
+        "label": "jumps",
+        "mark": 2,
+        "best": [
+          "Erik who, and from which company?",
+          "When and how did he come to join you, if you had booked for yourself?",
+          "How did you two arrange it: a message, a call, a talk at the summit?"
+        ],
+        "why": "It drops a brand new, unidentified guest for a checklist point about a cap on individual meals, which does not even fit his story of a supplier dinner."
+      },
+      {
+        "q": "Q4",
+        "label": "jumps",
+        "mark": 2,
+        "best": [
+          "What is Erik's full name and company?",
+          "Unplanned or not, $3,200 is a lot: what was ordered?",
+          "When you saw the bill, what did you think and whom did you tell about it?"
+        ],
+        "why": "It gets him to concede that he knew and stayed silent, but it is another policy item with a ready excuse, and Erik is still untouched."
+      },
+      {
+        "q": "Q5",
+        "label": "repeats",
+        "mark": 1,
+        "best": [
+          "You meant to sort it with your expenses: three weeks passed, so what did you do about it when you got back?",
+          "Where is the itemized receipt, and would it show two people eating?",
+          "What is Erik's surname and company, so we can call him?"
+        ],
+        "why": "He had already said it was Erik, so the question only lets him say so again and look patient."
+      },
+      {
+        "q": "Q6",
+        "label": "follows",
+        "mark": 4,
+        "best": [
+          "Give me Erik's full name and company so we can check with him.",
+          "What business did you discuss, and what follow-up came of it?",
+          "What would the restaurant's itemized bill show: one person's food or two?"
+        ],
+        "why": "It finally asks for something that can be checked and leaves him with a guest he cannot confirm, though it bundles three requests and comes late."
+      }
+    ],
+    "cornered": "Only partly: the pressure slipped away in the middle, where two policy questions and a repeat let Erik stand unexamined. The last question worked, leaving him with an unsure name, a vague firm and no way to confirm the guest, but there was no follow-up and the bill itself was never opened."
+  },
+  "g02": {
+    "innocent": [6, 5, 4, 4, 3, 3],
+    "questions": [
+      {
+        "q": "Q2",
+        "label": "connects",
+        "mark": 5,
+        "best": [
+          "Who was the supplier: full name and company?",
+          "The table was booked for one. How does that fit a dinner with a supplier?",
+          "What did the two of you order that came to $3,200?"
+        ],
+        "why": "It lays the booking for one and the single card next to his claim and then asks one clear question he has to answer."
+      },
+      {
+        "q": "Q3",
+        "label": "follows",
+        "mark": 5,
+        "best": [
+          "What is Erik's last name and company?",
+          "How did he come to join you at the last minute?",
+          "How can we reach him to confirm it?"
+        ],
+        "why": "It goes straight at the bare first name and draws out that he cannot name the firm of the supplier he spent $3,200 on."
+      },
+      {
+        "q": "Q4",
+        "label": "connects",
+        "mark": 3,
+        "best": [
+          "You spent $3,200 on a supplier and cannot name his company: what business did you discuss?",
+          "How did you and Erik arrange it that evening, and is there a message or call?",
+          "What did the two of you eat and drink to reach $3,200?"
+        ],
+        "why": "It stays on the late guest, but it is two questions about a point with an easy ordinary answer and leaves the forgotten company name alone."
+      },
+      {
+        "q": "Q5",
+        "label": "jumps",
+        "mark": 2,
+        "best": [
+          "If they added a chair, the bill will show two people's food: what did each of you have?",
+          "Where is the itemized receipt for that table?",
+          "How would I get hold of Erik to confirm he sat there?"
+        ],
+        "why": "It wins a concession that he knew and did not report, but it leaves Erik for a policy point with a ready excuse just when the added chair could have been tested."
+      },
+      {
+        "q": "Q6",
+        "label": "connects",
+        "mark": 2,
+        "best": [
+          "You meant to sort it when you got back: you were back for weeks, so what did you do?",
+          "What was on the bill that made it $3,200?",
+          "You never attached a receipt or a note naming Erik: why not, if this was a business dinner?"
+        ],
+        "why": "Ravi's statement does not contradict him, since Ravi ate elsewhere, so the question ends as another request for a name he has already given and he bats it away."
+      }
+    ],
+    "cornered": "At first yes: the second and third questions tightened around Erik and left him unable to name the supplier's company. It then slipped away, because the booking point had an easy answer, the reporting question changed the subject, and Ravi's statement was weak evidence that he brushed off with a fair reply."
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "g05": {
+    "innocent": [6, 6, 6, 6, 6, 6],
+    "questions": [
+      {
+        "q": "Q2",
+        "label": "follows",
+        "mark": 4,
+        "best": [
+          "What was the argument about, and with whom?",
+          "How do you know it was $320?",
+          "What exactly did you order that night?"
+        ],
+        "why": "Picks up the one odd slip in the answer and pins down who was there, though asking what the argument was about would have opened more."
+      },
+      {
+        "q": "Q3",
+        "label": "connects",
+        "mark": 3,
+        "best": [
+          "What were you and the waiter arguing about?",
+          "Did the argument come before or after you paid?",
+          "Where did you see the figure $320 that night?"
+        ],
+        "why": "Sets the policy against his $320 claim, but assumes he knew of the overcharge that night and walks past the waiter argument he had just confirmed."
+      },
+      {
+        "q": "Q4",
+        "label": "repeats",
+        "mark": 1,
+        "best": [
+          "If you never looked at the amount, where does $320 come from?",
+          "You argued with the waiter and then paid without looking at the amount?",
+          "What did you do when you learned you had been charged ten times too much?"
+        ],
+        "why": "He had just said he found out when the audit flagged it, so this only collects the same answer again."
+      },
+      {
+        "q": "Q5",
+        "label": "connects",
+        "mark": 4,
+        "best": [
+          "You didn't look when you paid, so how do you know it was $320?",
+          "What did you eat and drink that comes to $320?",
+          "Did you get a paper bill, and where is it now?"
+        ],
+        "why": "Asks for the source of the $320 against his claim of not knowing the charge, which forces him to commit to a paper bill, though the wording is long and muddled."
+      },
+      {
+        "q": "Q6",
+        "label": "repeats",
+        "mark": 1,
+        "best": [
+          "You held a paper bill for $320; where is it, and why was no receipt ever attached?",
+          "What items were on that bill?",
+          "What was the argument with the waiter about, if the bill he gave you was right?"
+        ],
+        "why": "Asks for the third time when he found out and ignores the paper bill he had just brought into the story."
+      }
+    ],
+    "cornered": "Barely. Asking how he knew it was $320 made him commit to a paper bill, but the missing receipt was never put to him, and the questions kept circling back to when he found out, which he answered the same way each time."
+  },
+  "g06": {
+    "innocent": [6, 6, 6, 5, 5, 5],
+    "questions": [
+      {
+        "q": "Q2",
+        "label": "follows",
+        "mark": 3,
+        "best": [
+          "What was the argument about, and with whom?",
+          "How do you know you spent $320?",
+          "What exactly did you order that night?"
+        ],
+        "why": "When he noticed is a useful thing to fix early, but it is two questions in one and passes over the argument he had just volunteered."
+      },
+      {
+        "q": "Q3",
+        "label": "connects",
+        "mark": 3,
+        "best": [
+          "What was the argument with the waiter about?",
+          "You never checked the amount, so where does $320 come from?",
+          "You had a row with the waiter and still paid without looking at the amount?"
+        ],
+        "why": "Goes back to the argument against his claim of not knowing, but puts words in his mouth about the bill and hands him an easy denial."
+      },
+      {
+        "q": "Q4",
+        "label": "connects",
+        "mark": 5,
+        "best": [
+          "You never checked the amount, so how do you know it was $320?",
+          "What did you order that comes to $320?",
+          "Did the waiter bring you a bill, and what did it say?"
+        ],
+        "why": "Short and exact: sets his firm $320 against his claim that he never checked, and he has to shrink it to a rough sum from menu prices."
+      },
+      {
+        "q": "Q5",
+        "label": "repeats",
+        "mark": 1,
+        "best": [
+          "What did you order, item by item?",
+          "Did you have anything to drink?",
+          "Did you ask for a bill or receipt before you tapped the card?"
+        ],
+        "why": "Puts the same point he had just answered with menu prices, instead of asking what he actually ordered."
+      },
+      {
+        "q": "Q6",
+        "label": "jumps",
+        "mark": 2,
+        "best": [
+          "Tell me what you ate and drank, and what each thing cost.",
+          "Your first answer was that you spent $320; now it is a guess from the menu. Which is it?",
+          "Why was no itemized receipt ever attached to this charge?"
+        ],
+        "why": "A checklist policy question with an obvious answer, since the audit already knew, and it leaves the untested menu-price story behind."
+      }
+    ],
+    "cornered": "Only for a moment. Asking how he knew it was $320 if he never checked made him retreat to a rough guess from menu prices, but nobody asked what he ordered, and the repeat and the switch back to reporting rules let him slip away."
+  }
+}

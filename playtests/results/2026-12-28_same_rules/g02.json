@@ -1,0 +1,61 @@
+{
+ "suspect": "supplier",
+ "case": "case_files/restaurant_case.json",
+ "seconds": [
+  10.1,
+  76.5,
+  22.1,
+  46.2,
+  80.8
+ ],
+ "lines": [
+  {
+   "who": "investigator",
+   "text": "Walk me through this expense from the beginning. I want you to explain the $3,200 transaction."
+  },
+  {
+   "who": "suspect",
+   "text": "It was a business dinner, I ate with a supplier I met at the summit. Dinners like that are expensive."
+  },
+  {
+   "who": "investigator",
+   "text": "You said you dined with a supplier. The reservation was for one person, and only your card was charged. Who were you dining with?"
+  },
+  {
+   "who": "suspect",
+   "text": "His name was Erik. I booked for myself, he joined last minute"
+  },
+  {
+   "who": "investigator",
+   "text": "What’s Erik’s last name, and which company does he work for?"
+  },
+  {
+   "who": "suspect",
+   "text": "Lindqvist I think. Some nordic packaging company, dont remember the exact name"
+  },
+  {
+   "who": "investigator",
+   "text": "The reservation was for one person. If Erik joined last minute, how did he get seated, and why isn't his name on any booking record?"
+  },
+  {
+   "who": "suspect",
+   "text": "They just added a chair when he showed up. Nobody rewrites a booking for that"
+  },
+  {
+   "who": "investigator",
+   "text": "You knew this was over your meal limit when it happened. Why didn't you report it to Finance within twenty-four hours?"
+  },
+  {
+   "who": "suspect",
+   "text": "I was travelling and busy, it slipped my mind. Meant to sort it when I got back"
+  },
+  {
+   "who": "investigator",
+   "text": "A colleague on your trip, Ravi Chen, said he dined alone that night and never saw you. Who were you actually with?"
+  },
+  {
+   "who": "suspect",
+   "text": "Erik, I already told you. Ravi wasnt there so how would he see us"
+  }
+ ]
+}

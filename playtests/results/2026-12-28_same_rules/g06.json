@@ -1,0 +1,61 @@
+{
+ "suspect": "typo",
+ "case": "case_files/restaurant_case.json",
+ "seconds": [
+  110.9,
+  116.3,
+  51.1,
+  261.7,
+  15.5
+ ],
+ "lines": [
+  {
+   "who": "investigator",
+   "text": "Walk me through this expense from the beginning. I want you to explain the $3,200 transaction."
+  },
+  {
+   "who": "suspect",
+   "text": "Actually I spent $320. I don't know why it came out like this. The waiter probably made a mistake. We'd had an argument anyway."
+  },
+  {
+   "who": "investigator",
+   "text": "When did you first notice the amount was wrong, and why wasn't it reported to Finance or the card issuer within 24 hours?"
+  },
+  {
+   "who": "suspect",
+   "text": "Only when the audit email came. I never checked the amount before that, so there was nothing to report."
+  },
+  {
+   "who": "investigator",
+   "text": "You say you had an argument with the waiter about the bill. If you were arguing about the amount that night, you knew there was a problem on September 4th. Why didn't you report it within 24 hours?"
+  },
+  {
+   "who": "suspect",
+   "text": "I didn't say it was about the bill. We argued about the slow service."
+  },
+  {
+   "who": "investigator",
+   "text": "You said you spent $320, but you also said you never checked the amount before the audit email. How do you know it was $320?"
+  },
+  {
+   "who": "suspect",
+   "text": "I know roughly what I ordered, menu prices add up to about 320. I just didnt look at the card machine."
+  },
+  {
+   "who": "investigator",
+   "text": "You told me roughly $320 based on menu prices, yet you admit you never looked at the card machine or checked the statement until the audit. The settled amount is $3,200. If you never saw the amount, how can you say it was $320?"
+  },
+  {
+   "who": "suspect",
+   "text": "I just told you, from the menu prices. One person can't eat 3,200 worth of dinner."
+  },
+  {
+   "who": "investigator",
+   "text": "When the audit email showed you the $3,200 charge, did you report it to Finance or the card issuer within 24 hours?"
+  },
+  {
+   "who": "suspect",
+   "text": "No. Audit already knew about it, they're the ones who told me."
+  }
+ ]
+}

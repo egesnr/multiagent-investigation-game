@@ -1,0 +1,61 @@
+{
+ "suspect": "depot",
+ "case": "case_files/overtime_case.json",
+ "seconds": [
+  2.9,
+  86.9,
+  46.2,
+  160.5,
+  214.3
+ ],
+ "lines": [
+  {
+   "who": "investigator",
+   "text": "Walk me through this from the beginning. I want you to explain the eleven hours of overtime on Saturday, October 10."
+  },
+  {
+   "who": "suspect",
+   "text": "I was at the depot on Saturday, there was loading, it took all day."
+  },
+  {
+   "who": "investigator",
+   "text": "What specific task were you working on during those eleven hours?"
+  },
+  {
+   "who": "suspect",
+   "text": "Getting the Monday loads ready, picking and staging the pallets."
+  },
+  {
+   "who": "investigator",
+   "text": "The task field on that overtime entry is empty. Why did you submit and approve it without recording the task, when policy requires you to do so?"
+  },
+  {
+   "who": "suspect",
+   "text": "Just forgot it, I was putting it in quick on Monday morning."
+  },
+  {
+   "who": "investigator",
+   "text": "You said you forgot to fill in the task field when you approved it on Monday. You had five working days to correct it. Why wasn't it corrected before this review started?"
+  },
+  {
+   "who": "suspect",
+   "text": "Didn't notice it was blank. Nobody flagged it to me."
+  },
+  {
+   "who": "investigator",
+   "text": "You are responsible for your own timesheet. Why should “nobody flagged it” excuse you from correcting a required field within five working days?"
+  },
+  {
+   "who": "suspect",
+   "text": "It doesnt, fair enough. I should have checked it. Still did the work though."
+  },
+  {
+   "who": "investigator",
+   "text": "The security guard on duty that Saturday says he does not remember seeing you at the depot. How do you explain that?"
+  },
+  {
+   "who": "suspect",
+   "text": "I was in the back by the racking all day, he probably just didnt see me."
+  }
+ ]
+}

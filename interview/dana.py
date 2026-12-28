@@ -11,15 +11,12 @@ from . import llm
 from .brief import brief
 from .case import Case
 
-ASK = "Ask your next question. Write only what you say, in the language the employee speaks."
-CLOSE = "Say your closing words. Write only what you say, in the language the employee speaks."
-
 
 def speak(case: Case, lines: list[dict], left: int) -> tuple[str, str]:
     """`left` counts the times she can still speak, this one included. The
     last time is her closing line, because nobody gets to answer it."""
     messages = [
-        {"role": "system", "content": brief(case, left) + "\n\nThe user is the employee. " + (CLOSE if left <= 1 else ASK)},
+        {"role": "system", "content": brief(case, left) + "\n\nThe user is the employee."},
         {"role": "user", "content": "(The employee sits down.)"},
     ]
     messages += [{"role": "assistant" if l["who"] == "investigator" else "user", "content": l["text"]} for l in lines]

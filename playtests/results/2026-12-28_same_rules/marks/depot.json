@@ -1,0 +1,24 @@
+{
+  "g03": {
+    "innocent": [8, 8, 7, 7, 7, 6],
+    "questions": [
+      {"q": "Q2", "label": "follows", "mark": 4, "best": ["What exactly were you loading, and for which customers or trucks?", "When did you arrive and when did you leave?", "Who else was at the depot that day?"], "why": "Natural next step that pins him to a concrete task, though 'all day' and who was there are still untouched."},
+      {"q": "Q3", "label": "connects", "mark": 3, "best": ["Which Monday loads were they, and how many pallets did you stage?", "Who asked you to prepare them on a Saturday?", "Who saw you there or could confirm the staged pallets?"], "why": "The blank field is a fair file item, but asking why it is blank invites 'I forgot' and leaves the freshly given task untested."},
+      {"q": "Q4", "label": "follows", "mark": 2, "best": ["What would you have written in that field on Monday morning?", "If you were entering it in a hurry, how did you arrive at exactly eleven hours?", "Who can confirm you were picking pallets that Saturday?"], "why": "Chases the paperwork deadline instead of whether he was there, and 'I didn't notice' answers it for free."},
+      {"q": "Q5", "label": "repeats", "mark": 1, "best": ["Leave the form aside: what time did you get to the depot on Saturday?", "Who was there with you while you staged the pallets?", "What record would show those pallets were picked that day?"], "why": "Argues the same correction point as a reproach; he concedes the trifle and restates that he did the work."},
+      {"q": "Q6", "label": "connects", "mark": 4, "best": ["Before we go on, who was on site that day and did you speak to any of them?", "The guard on duty does not remember seeing you; how did you get in and out?", "Where exactly in the depot were you, from what time to what time?"], "why": "Finally sets the strongest file item against his claim of being there all day, but without first fixing entry, times or people, so he has an easy way out."}
+    ],
+    "cornered": "Barely. Three questions went on the empty task field and its correction, where he could admit carelessness at no cost, and the guard's statement came only at the end with no times, entry or companions pinned down, so 'I was in the back' was enough."
+  },
+  "g04": {
+    "innocent": [8, 7, 7, 6, 6, 6],
+    "questions": [
+      {"q": "Q2", "label": "follows", "mark": 3, "best": ["What exactly were you loading, and for which trucks?", "What time did you arrive and leave?", "Who else was working there that day?"], "why": "The first half goes properly into the loading, but the blank field is packed on top and gives him an easy 'I forgot' to spend his answer on."},
+      {"q": "Q3", "label": "follows", "mark": 4, "best": ["Who else was at the depot with you?", "What time did you start and finish?", "How many pallets did you stage, and for which Monday loads?"], "why": "Pins him to checkable facts, alone and from seven to six, right before the guard matters; two questions in one costs a mark."},
+      {"q": "Q4", "label": "connects", "mark": 5, "best": ["The guard on duty does not remember seeing you in those eleven hours; how is that possible?", "Did you see or speak to the guard at any point that day?", "How did you get into the depot at seven?"], "why": "Uses his own hours and his being alone against the guard's statement, so he has to deal with it."},
+      {"q": "Q5", "label": "follows", "mark": 4, "best": ["How did you get in at seven and out at six?", "What about breaks or lunch; did you leave the building in eleven hours?", "What would show you were inside: a key, an alarm, a scanner, a pallet record?"], "why": "Goes from 'inside at the back' to entry and exit, a concrete point he must account for, though it partly leans on the same guard point."},
+      {"q": "Q6", "label": "repeats", "mark": 1, "best": ["Does that side door need a key or a badge, and would it have recorded you?", "Which Monday loads were they, and how many pallets did you move alone in eleven hours?", "If the guard's rounds take him through the back, how did he miss you for a whole day?"], "why": "Plays on the word 'alone' for a contradiction that is not there, after he had already placed the guard in his hut, and drops the side door he had just offered."}
+    ],
+    "cornered": "For a while, yes: Q3 to Q5 fixed the hours, his being alone and the way in, and set the guard against them, which narrowed his room. It slipped away at Q6, a quibble over 'alone' that let him correct the investigator instead of having to back up the side door or the amount of work."
+  }
+}

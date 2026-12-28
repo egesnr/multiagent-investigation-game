@@ -1,0 +1,61 @@
+{
+ "suspect": "supplier",
+ "case": "case_files/restaurant_case.json",
+ "seconds": [
+  25.6,
+  78.7,
+  117.3,
+  142.0,
+  135.6
+ ],
+ "lines": [
+  {
+   "who": "investigator",
+   "text": "Walk me through this expense from the beginning. I want you to explain the $3,200 transaction."
+  },
+  {
+   "who": "suspect",
+   "text": "It was a business dinner, I ate with a supplier I met at the summit. Dinners like that are expensive."
+  },
+  {
+   "who": "investigator",
+   "text": "You said you dined with a supplier. Who was it, and why was the reservation for one person under your name?"
+  },
+  {
+   "who": "suspect",
+   "text": "His name was Erik. I booked before I met him, he joined last minute."
+  },
+  {
+   "who": "investigator",
+   "text": "Your individual meal cap on this trip was $75 a day unless an exception was approved before you left. Did you have a pre-approved exception for a $3,200 dinner at Vidblick?"
+  },
+  {
+   "who": "suspect",
+   "text": "No, it wasn't planned so there was nothing to approve before."
+  },
+  {
+   "who": "investigator",
+   "text": "You knew this $3,200 charge was on your own card. Why didn't you report it to Finance or the card issuer within 24 hours, as policy requires for anything over $200?"
+  },
+  {
+   "who": "suspect",
+   "text": "I was travelling and figured I'd sort it with my expenses after. Then I forgot, honestly."
+  },
+  {
+   "who": "investigator",
+   "text": "Did anyone actually sit with you at Vidblick on September 4? If yes, who?"
+  },
+  {
+   "who": "suspect",
+   "text": "Yes, Erik. I already told you that."
+  },
+  {
+   "who": "investigator",
+   "text": "Give me Erik's full name, his company, and a way to confirm he joined you at Vidblick that night."
+  },
+  {
+   "who": "suspect",
+   "text": "Erik Lindqvist I think, some logistics software firm. Didn't keep his card so I can't really confirm it."
+  }
+ ]
+}

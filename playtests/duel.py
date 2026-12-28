@@ -2,7 +2,8 @@
 Whole games between a detective engine and a suspect played by a strong model,
 then read by a judge who does not know which engine it was.
 
-    python playtests/duel.py new <folder> baseline challenger     deals every suspect to every engine
+    python playtests/duel.py new <folder> baseline challenger     deals every suspect to every engine;
+                                                              add names (typo depot) for only those
     python playtests/duel.py serve <engine> <folder>              one per engine, keeps running
     python playtests/duel.py say <folder> <game> "<answer>"       the suspect's side; prints her next question
     python playtests/duel.py sheet <folder> <suspect>             both games of one suspect, unnamed, for the judge
@@ -42,7 +43,8 @@ def _save(path: Path, data) -> None:
 def new(folder: Path, engines: list[str]) -> None:
     from suspects import SUSPECTS
     folder.mkdir(parents=True)
-    deals = [(s, e) for s in SUSPECTS for e in engines]
+    only = [e for e in engines if e in SUSPECTS]          # suspects named on the command line, or all of them
+    deals = [(s, e) for s in only or SUSPECTS for e in engines if e not in SUSPECTS]
     random.shuffle(deals)
     key = {}
     for i, (suspect, engine) in enumerate(deals, 1):

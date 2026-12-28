@@ -72,6 +72,8 @@ def brief(folder: Path) -> None:
     out.mkdir(exist_ok=True)
     for name, s in SUSPECTS.items():
         games = subprocess.run([sys.executable, str(here / "duel.py"), "sheet", str(folder), name], capture_output=True, text=True, check=True).stdout
+        if not games.strip():
+            continue
         case = Case(str(here.parent / s["case"]))
         (out / f"{name}.txt").write_text(BRIEF.format(
             n=games.count("==="), file=case.file_text(), policy=case.policy_text(), truth=s["truth"], games=games.strip(),

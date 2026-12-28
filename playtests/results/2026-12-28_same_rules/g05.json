@@ -1,0 +1,61 @@
+{
+ "suspect": "typo",
+ "case": "case_files/restaurant_case.json",
+ "seconds": [
+  280.5,
+  57.2,
+  281.1,
+  31.4,
+  35.6
+ ],
+ "lines": [
+  {
+   "who": "investigator",
+   "text": "Walk me through this expense from the beginning. I want you to explain the $3,200 transaction."
+  },
+  {
+   "who": "suspect",
+   "text": "Actually I spent $320. I don't know why it came out like this. The waiter probably made a mistake. We'd had an argument anyway."
+  },
+  {
+   "who": "investigator",
+   "text": "You said \"we'd had an argument.\" Who was dining with you that night?"
+  },
+  {
+   "who": "suspect",
+   "text": "Nobody, I ate alone. I meant me and the waiter."
+  },
+  {
+   "who": "investigator",
+   "text": "You said the real amount was $320, so you knew the card was wrongly charged over $2,800 that night. Why didn’t you report it to Finance or the card issuer within 24 hours, as the policy requires?"
+  },
+  {
+   "who": "suspect",
+   "text": "I didn't know that night. I just tapped the card and left, only found out when you guys flagged it"
+  },
+  {
+   "who": "investigator",
+   "text": "You told me you spent $320, but now you say you had no idea the charge was wrong until we flagged it. When did you first learn that the settled amount on your card was $3,200 instead of $320?"
+  },
+  {
+   "who": "suspect",
+   "text": "I just said, when the audit flagged it. About three weeks after the dinner."
+  },
+  {
+   "who": "investigator",
+   "text": "You told me you knew you spent $320, but you also say you had no idea the card was charged $3,200 until three weeks later. How could you know the correct amount was $320 without knowing what your card was actually charged that night?"
+  },
+  {
+   "who": "suspect",
+   "text": "From the bill. The waiter told me 320 and I saw it on the paper, I just didnt look at the card machine"
+  },
+  {
+   "who": "investigator",
+   "text": "You say the paper bill showed $320, but you also say you did not know the card was charged $3,200 until we flagged it three weeks later. So at what exact moment did you realize those two amounts did not match?"
+  },
+  {
+   "who": "suspect",
+   "text": "I already told you, when I got the audit email. That's the moment."
+  }
+ ]
+}

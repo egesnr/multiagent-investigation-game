@@ -1,0 +1,61 @@
+{
+ "suspect": "depot",
+ "case": "case_files/overtime_case.json",
+ "seconds": [
+  75.0,
+  135.5,
+  113.4,
+  170.0,
+  150.2
+ ],
+ "lines": [
+  {
+   "who": "investigator",
+   "text": "Walk me through this from the beginning. I want you to explain the eleven hours of overtime on Saturday, October 10."
+  },
+  {
+   "who": "suspect",
+   "text": "I was at the depot on Saturday, there was loading, it took all day."
+  },
+  {
+   "who": "investigator",
+   "text": "You said you spent the day loading. What exactly were you loading, and why is the task field blank on the overtime you approved yourself?"
+  },
+  {
+   "who": "suspect",
+   "text": "Pallets for the Monday loads. Just forgot to fill in the task box, was in a hurry"
+  },
+  {
+   "who": "investigator",
+   "text": "Who else was at the Halden depot with you on Saturday, and what time did you start and finish that loading?"
+  },
+  {
+   "who": "suspect",
+   "text": "Nobody, I was on my own. Started about 7, finished around 6"
+  },
+  {
+   "who": "investigator",
+   "text": "Tomasz Wrona was the security guard on duty that Saturday. He says he does not remember seeing you at the depot at all. If you were there alone from seven to six, how do you explain that?"
+  },
+  {
+   "who": "suspect",
+   "text": "He sits in his hut mostly. I was inside at the back, we didnt bump into each other"
+  },
+  {
+   "who": "investigator",
+   "text": "You said you were inside at the back all day. How did you get into and out of the Halden depot without the security guard on duty seeing you?"
+  },
+  {
+   "who": "suspect",
+   "text": "Just walked in the side door like always. Maybe he was on his rounds, ask him"
+  },
+  {
+   "who": "investigator",
+   "text": "You said you were alone and saw nobody, but Tomasz Wrona was the duty security guard that Saturday. Were you really alone, or was he there too?"
+  },
+  {
+   "who": "suspect",
+   "text": "I meant alone on the loading. Guard's always there somewhere, I dont count him. Already said we didnt meet"
+  }
+ ]
+}
