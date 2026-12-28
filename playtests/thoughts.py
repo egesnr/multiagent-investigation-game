@@ -1,5 +1,5 @@
 """Four moments with the model's own reasoning kept: the plain brief against the brief with one line on
-what an answer is worth. Run from the repo root; writes /tmp/think.json."""
+what an answer is worth. Run from the repo root; writes /tmp/think2.json."""
 import sys,time,json,os
 sys.path.insert(0,'playtests')
 import steps as s
@@ -11,6 +11,9 @@ def go(j):
     n,v,i=j; c,l,left=s.moment(n); b=s.B.brief(c,left)
     if v=='payoff':
         a="The interview has 8 questions"; assert a in b; b=b.replace(a,ADD+a,1)
+    if v=='header':
+        a="YOUR FILE (they do not know what is in it)"; assert a in b
+        b=b.replace(a,"YOUR FILE (they have not seen it; it is there to check what they say, not a list of things to ask)",1)
     for t in range(12):
         t0=time.time()
         try:
@@ -20,7 +23,7 @@ def go(j):
         except Exception as e: err=str(e)[:100]
         time.sleep(6+3*t)
     return dict(moment=n,version=v,i=i,said='FAILED '+err,thought='',s=0)
-J=[(n,v,i) for n in('depot_back','depot_pallets','supplier_chair','supplier_lost') for v in('baseline','payoff') for i in(0,1)]
+J=[(n,v,i) for n in('depot_back','depot_pallets','supplier_chair','supplier_lost') for v,i in(('header',0),('header',1),('header',2),('baseline',2))]
 with ThreadPoolExecutor(3) as ex: R=list(ex.map(go,J))
-json.dump(R,open('/tmp/think.json','w'),ensure_ascii=False,indent=1)
+json.dump(R,open('/tmp/think2.json','w'),ensure_ascii=False,indent=1)
 for r in R: print(f"\n=== {r['moment']} | {r['version']} {r['i']} | {r['s']}s | düşünce {len(r['thought'])} harf\nSÖZ: {r['said']}\nDÜŞÜNCE: {r['thought'][:2600]}")
