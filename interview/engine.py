@@ -112,7 +112,7 @@ class Game:
     def _read(self, lines: list[dict], n: int) -> tuple[rec.Record, list[str], str]:
         """The record after this answer, worked out on a copy."""
         new = self.record.model_copy(deep=True)
-        raising = _side.submit(rec.raised, self.case, lines, self.record)
+        raising = _side.submit(rec.raised, self.case, lines, self.record, self.record.read_up_to)
         try:
             reading, model = rec.read(self.case, lines, new)
             settled = raising.result()
@@ -120,13 +120,21 @@ class Game:
         except llm.ModelUnavailable as exc:
             return new, [f"not read yet: {exc}"], "-"
         dropped = rec.apply(self.case, lines, new, reading, back)
-        for x in new.conflicts:
-            if x.id in settled:
-                x.status, x.settled_turn = settled[x.id]
+        self._settle(new, settled)
         try:
             dropped += rec.second_look(self.case, lines, new)
         except llm.ModelUnavailable:
             pass                                # looked at again next turn
+        # What the investigator noticed herself is new on the record, but the
+        # suspect has already answered to it.
+        known = {x.id for x in self.record.conflicts}
+        if any(x.id not in known and x.status == "open" and x.turn <= self.record.read_up_to for x in new.conflicts):
+            late = new.model_copy(deep=True)
+            late.conflicts = [x for x in late.conflicts if x.id not in known and x.turn <= self.record.read_up_to]
+            try:
+                self._settle(new, rec.raised(self.case, lines, late, self.record.read_up_to))
+            except llm.ModelUnavailable:
+                pass
         if reading.intent and not new.intent:
             try:
                 if admits(self.case, lines, reading.intent):
@@ -136,6 +144,12 @@ class Game:
             except llm.ModelUnavailable:
                 pass                            # the final reading will catch it
         return new, dropped, model
+
+    @staticmethod
+    def _settle(record: rec.Record, settled: dict[str, tuple[str, int]]) -> None:
+        for x in record.conflicts:
+            if x.id in settled:
+                x.status, x.settled_turn = settled[x.id]
 
     # ------------------------------------------------------------ afterwards
     def resolve(self) -> dict:

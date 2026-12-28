@@ -85,6 +85,21 @@ def test_a_lie_needs_a_record_that_proves_it():
     assert game.resolve()["final_score"] == 0
 
 
+def test_wanting_to_put_it_right_rules_an_admission_out():
+    words = "I kept quiet so nobody would see, I was going to pay it back"
+    for never, points in (("", 0), ("I kept quiet", 80)):
+        def fake(label, prompt, shape):
+            return {"investigator": {"say": "Go on."}, "state of mind": {"closest_words": "I kept quiet so nobody would see"},
+                    "admission": {"says_it": True, "wanted_to_put_it_right": "I was going to pay it back", "never_wanted_to": never},
+                    }.get(label, {})
+        llm.set_fake(fake)
+        game = Game(log=False)
+        game.opening()
+        for _ in range(8):
+            game.turn(words)
+        assert game.resolve()["final_score"] == points
+
+
 def test_words_that_do_not_say_it_are_no_admission():
     mind = {"closest_words": "I let the place go wild", "says_it": False}
     game, _, _ = play(["I let the place go wild"] * 8, [{}], mind=mind)
@@ -95,6 +110,21 @@ def test_a_contradiction_has_to_be_put_to_them_before_it_is_red():
     _, res, _ = play(["a"] * 3, [{}, CLASH, put("does_not_explain")])
     assert (res[1]["red"], res[1]["yellow"]) == (0, 12)
     assert (res[2]["red"], res[2]["yellow"]) == (30, 0)
+
+
+def test_what_the_investigator_noticed_herself_counts_too():
+    hers = {"side_by_side": [{"new": "S2", "beside": "S1", "both_true": "no", "why": "x", "she_said_it": True}]}
+    _, res, _ = play(["a"] * 3, [{}, {}, {**hers, **put("does_not_explain")}])
+    assert (res[2]["red"], res[2]["yellow"]) == (30, 0)
+    hers["side_by_side"][0]["she_said_it"] = False
+    _, res, _ = play(["a"] * 3, [{}, {}, {**hers, **put("does_not_explain")}])
+    assert (res[2]["red"], res[2]["yellow"]) == (0, 0)
+
+
+def test_an_earlier_answer_is_held_against_them_once():
+    x = lambda i, new, old: {"id": i, "turn": 3, "between": [new, old], "why": "w", "weight": "heavy", "status": "stands"}
+    assert Record.model_validate({"conflicts": [x("X1", "S2", "S1"), x("X2", "S3", "S1")]}).points(80) == (30, 0)
+    assert Record.model_validate({"conflicts": [x("X1", "S2", "S1"), x("X2", "S3", "S2")]}).points(80) == (60, 0)
 
 
 def test_an_explained_contradiction_goes_away():

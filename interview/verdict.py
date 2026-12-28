@@ -37,7 +37,8 @@ Reply with one JSON object only:
 
 class Admission(BaseModel):
     in_other_words: str = ""
-    meant_to_put_it_right: bool = False
+    wanted_to_put_it_right: str = ""
+    never_wanted_to: str = ""
     says_it: bool
 
 
@@ -49,10 +50,11 @@ These words of the suspect may be an admission: "{words}"
 
 It counts as one only if the suspect is saying that they meant to keep what they got and never put it right, or that they kept quiet so that nobody would find out. That ends the case against them, so be exact. Admitting that they did it, that they knew the rule, that they were careless or carried away, that they put it off or were ashamed, is honest but is not that.
 - in_other_words: what they are saying there.
-- meant_to_put_it_right: do they say, in these words or anywhere in the interview, that they meant to pay it back, correct it or tell someone, without later saying that this was untrue?
+- wanted_to_put_it_right: the suspect's exact words, anywhere in the interview, saying that at some time they wanted, planned or promised to pay it back, correct it or tell someone. Whether they ever did it does not matter here. "" if there are none.
+- never_wanted_to: their exact words saying that this was not true and they never really wanted to. "" if there are none; that they did not get round to it is not that.
 - says_it: do these words say it? If they could fairly object "I never said that", they do not.
 
-Reply with one JSON object only: {{"in_other_words":"","meant_to_put_it_right":false,"says_it":false}}"""
+Reply with one JSON object only: {{"in_other_words":"","wanted_to_put_it_right":"","never_wanted_to":"","says_it":false}}"""
 
 
 def _said(words: str, lines: list[dict]) -> bool:
@@ -66,7 +68,8 @@ def admits(case: Case, lines: list[dict], words: str) -> bool:
         return False
     out, _ = llm.work("admission", ADMISSION.format(
         scenario=case.scenario, talk=numbered(lines), words=words), Admission)
-    return out.says_it and not out.meant_to_put_it_right
+    good_faith = _said(out.wanted_to_put_it_right, lines) and not _said(out.never_wanted_to, lines)
+    return out.says_it and not good_faith
 
 
 def read_mind(case: Case, lines: list[dict]) -> tuple[bool, str]:

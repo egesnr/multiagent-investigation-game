@@ -15,6 +15,7 @@ disappears.
      the records confirm it, or no record touches it    gone
   something that does not fit (their words or the file) 12 or 6
      put to them, and the answer does not explain it                30 or 15
+       (once for each earlier answer or item of the file)
      explained, or never put to them                    gone
   no account given: 1st time, 2nd, 3rd, 4th             -           0, 15, 25, 40
   admits meaning to keep it, or hiding it on purpose                the threshold
@@ -62,6 +63,11 @@ class Conflict(BaseModel):
     checked: bool = False
     settled_turn: Optional[int] = None
 
+    @property
+    def older(self) -> str:
+        """The side that was there first: an item of the file, or the earlier answer."""
+        return min(self.between, key=lambda ref: (ref[0] == "S", int(ref[1:])))
+
 
 class Entry(BaseModel):
     """One card on the evidence board."""
@@ -104,11 +110,17 @@ class Record(BaseModel):
                 out.append(Entry(id=c.id, tag="TO BE CHECKED", kind="yellow",
                                  points=CLAIM_YELLOW[c.role], turn=c.turn, text=c.text))
         out += self._false_claims()
+        held = set()
         for x in self.conflicts:
             if x.status == "open":
                 out.append(Entry(id=x.id, tag="DOESN'T FIT", kind="yellow",
                                  points=CONFLICT_YELLOW[x.weight], turn=x.turn, text=x.why))
             elif x.status == "stands":
+                # An earlier answer is held against them once. Coming away
+                # from the same story step by step is not a new lie each time.
+                if x.older in held:
+                    continue
+                held.add(x.older)
                 out.append(Entry(id=x.id, tag="CONTRADICTION", kind="red",
                                  points=CONFLICT_RED[x.weight], turn=x.settled_turn or x.turn, text=x.why))
         for i, turn in enumerate(self.no_account):
@@ -166,6 +178,7 @@ class Pair(BaseModel):
     new_means: str = ""
     beside_means: str = ""
     both_true: Literal["yes", "unclear", "no", "noted"]
+    she_said_it: bool = False           # an older pair the investigator has just put to them
     why: str = ""
     weight: Literal["heavy", "light"] = "heavy"
 
@@ -216,6 +229,7 @@ ALREADY ON THE RECORD
 Read {new}. Everything before that has been read. Report:
 
 - side_by_side: first do the comparing. Go through every earlier S line and every F item, and list each one that touches the same matter as {new}: the same evening, person, object, money, place, reason or knowledge. For each, say what the new answer says or takes for granted about that matter, and when ("new_means"), what the other one says or takes for granted ("beside_means"), and whether both can be true: "no" only if they cannot be, "unclear" if it is merely odd, unproven, unlikely or against the rules. A thing they openly correct as a slip in the same breath is "yes". "noted" if they cannot both be true but the record already has this point, or the new answer only concedes more of what they have already conceded. For a "no", add "why" in one short plain sentence without line numbers, and the weight: "heavy" if their account of the matter depends on it, otherwise "light".
+  If the investigator, in {asked}, has just set two earlier things against each other that are not on the record yet, list that pair too, the later one as "new", with "she_said_it": true.
 - claims: what they newly say happened that would excuse or explain the matter and that someone could check afterwards. "central" is the explanation the account rests on, "detail" is a circumstance that supports it. Something they said before in other words is not new. An admission, a feeling, an opinion, what they meant to do, not knowing or not remembering is not a claim. Put it in one plain sentence, and say under "if_true" what it would do for them if the records bore it out: it clears_them, it helps_them, it changes_nothing, or it is against_them.
 - taken_back: a claim on the record that they now openly give up: they say it was not so, or that they made it up. "words": the words of the new answer that say it. A new answer that only contradicts an old claim, or tells it differently, takes nothing back; that belongs in the comparing.
 - no_account: the S lines that give no account of what was asked: refusing, dodging, or answering something else. Saying they do not know or remember is an account the first time; giving it again to the same question is not. A short answer is an answer.
@@ -311,13 +325,13 @@ Look only at what the investigator says in {asked} and at the answer right after
 Reply with one JSON object only: {{"points":[{{"id":"X1","note":"right","raised":false,"words":"","answer":""}}]}}"""
 
 
-def raised(case: Case, lines: list[dict], record: Record) -> dict[str, tuple[str, int]]:
+def raised(case: Case, lines: list[dict], record: Record, read_up_to: int) -> dict[str, tuple[str, int]]:
     """Which open conflicts were just put to the suspect, and what came back:
     id -> (new status, turn). This is what turns yellow into red, so it is a
     question of its own and not one more item on the record keeper's list."""
     open_ = [x for x in record.conflicts if x.status == "open"]
     answers = sum(1 for l in lines if l["who"] == "suspect")
-    asked = {f"D{i}": i for i in range(record.read_up_to + 1, answers + 1)}
+    asked = {f"D{i}": i for i in range(read_up_to + 1, answers + 1)}
     if not open_ or not asked:
         return {}
     out, _ = llm.work("raised", RAISED.format(talk=numbered(lines), asked=" and ".join(asked),
@@ -395,7 +409,7 @@ def read(case: Case, lines: list[dict], record: Record) -> tuple[Reading, str]:
     known += [f"{x.id} conflict ({' / '.join(x.between)}), {state[x.status]}: {x.why}" for x in record.conflicts]
     return llm.work("record", PROMPT.format(
         scenario=case.scenario, file=case.file_text("F"), policy=case.policy_text("P"), room=case.room_text(),
-        talk=numbered(lines), known="\n".join(known) or "nothing yet", new=" and ".join(new),
+        talk=numbered(lines), known="\n".join(known) or "nothing yet", new=" and ".join(new), asked=" and ".join(n.replace("S", "D") for n in new),
     ), Reading)
 
 
@@ -441,7 +455,8 @@ def apply(case: Case, lines: list[dict], record: Record, r: Reading, back: set[s
         refs = [ref for ref in refs if int(ref[1:]) in range(1, (answers if ref[0] == "S" else len(case.file)) + 1)]
         turns = [int(ref[1:]) for ref in refs if ref[0] == "S"]
         # Two different things have to clash, one of them just said.
-        if len(refs) < 2 or not any(t in fresh for t in turns):
+        # Or the investigator noticed it herself, a turn later.
+        if len(refs) < 2 or not (any(t in fresh for t in turns) or (x.she_said_it and turns)):
             dropped.append(f"conflict: {x.new} / {x.beside} {x.why}")
             continue
         # One point costs once: the same two lines, or the same item of the
