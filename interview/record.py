@@ -17,7 +17,7 @@ disappears.
      put to them, and the answer does not explain it                30 or 15
      explained, or never put to them                    gone
   no account given: 1st time, 2nd, 3rd, 4th             -           0, 15, 25, 40
-  admits meaning to make the company pay, or to hide it             the threshold
+  admits meaning to keep it, or hiding it on purpose                the threshold
   abuse or threats (twice at most)                                  15
 
 Odd behaviour, nerves and vagueness cost nothing. They are a reason for the
@@ -429,7 +429,9 @@ def apply(case: Case, lines: list[dict], record: Record, r: Reading, back: set[s
         if c.if_true in ("changes_nothing", "against_them"):
             dropped.append(f"not an excuse ({c.if_true}): {c.text}")
             continue
-        record.claims.append(Claim(id=f"C{len(record.claims) + 1}", turn=turn, text=c.text.strip(), role=c.role))
+        record.claims.append(Claim(id=f"C{len(record.claims) + 1}", turn=turn, text=c.text.strip(),
+                                   # Only what would clear them can be what their account rests on.
+                                   role=c.role if c.if_true == "clears_them" else "detail"))
 
     for x in r.side_by_side:
         if x.both_true != "no":

@@ -35,7 +35,7 @@ def play(answers, readings, checks=(), mind=None, case=None, fail=()):
         if label == "taken back":
             return {"claims": [{"id": "C1", "says_it_was_not_so": True}]}
         if label == "proof":
-            return {"proofs": [{"id": c["id"], "can_still_be_true": not c.get("proof", True)} for c in checks]}
+            return {"proofs": [{"id": c["id"], "verdict": "cannot_both_be_so" if c.get("proof", True) else "only_a_detail_differs"} for c in checks]}
         if label == "admission":
             return {"says_it": (mind or {}).get("says_it", True)}
         if label == "state of mind":
@@ -53,7 +53,7 @@ def play(answers, readings, checks=(), mind=None, case=None, fail=()):
     return game, results, seen
 
 
-CLAIM = {"claims": [{"line": "S1", "text": "The waiter typed it in wrong", "role": "central"}]}
+CLAIM = {"claims": [{"line": "S1", "text": "The waiter typed it in wrong", "role": "central", "if_true": "clears_them"}]}
 CLASH = {"side_by_side": [{"both_true": "no", "new": "S2", "beside": "S1", "why": "both cannot be", "weight": "heavy"}]}
 
 
@@ -176,8 +176,14 @@ def test_a_claim_is_only_taken_back_in_their_own_words():
         assert res[1]["yellow"] == left
 
 
+def test_a_circumstance_is_never_the_central_claim():
+    aside = {"claims": [{"line": "S1", "text": "It rained", "role": "central", "if_true": "helps_them"}]}
+    _, res, _ = play(["a"], [aside])
+    assert res[0]["yellow"] == 12
+
+
 def test_an_old_line_is_not_a_new_claim():
-    old = {"claims": [{"line": "S1", "text": "x", "role": "central"}]}
+    old = {"claims": [{"line": "S1", "text": "x", "role": "central", "if_true": "clears_them"}]}
     _, res, _ = play(["a"] * 2, [old, old])
     assert res[0]["yellow"] == res[1]["yellow"] == 24
 

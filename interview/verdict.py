@@ -113,20 +113,23 @@ Reply with one JSON object only:
 class Proof(BaseModel):
     id: str
     why: str = ""
-    can_still_be_true: bool
+    verdict: Literal["cannot_both_be_so", "only_a_detail_differs", "record_is_about_something_else"]
 
 
 class Proofs(BaseModel):
     proofs: list[Proof] = Field(default_factory=list)
 
 
-PROOF = """After an interview these statements were set beside the records.
+PROOF = """After an interview someone concluded that the records prove these statements untrue:
 
 {pairs}
 
-A person will be held to have lied on the strength of this, so look at each once more, by itself. Take the record as right. Can the statement still be true? Yes, if the record only makes it unlikely, is about something else or about somebody's intention, or if the thing did happen and only its length, amount or a name was different. No, if both cannot have happened.
+A person will be held to have lied on the strength of this, so check each conclusion once more, by itself. Take the record as right and both sides the way anyone would take them. The suspect has had their say; do not think of an explanation nobody gave.
+- "cannot_both_be_so": if the record is right, what the statement tells did not happen.
+- "only_a_detail_differs": it did happen, and only its length, an amount, a name or the like was told wrong.
+- "record_is_about_something_else": the record does not touch what the statement tells, or the statement is about what somebody meant, felt or planned.
 
-Reply with one JSON object only: {{"proofs":[{{"id":"C1","why":"one short sentence","can_still_be_true":true}}]}}"""
+Reply with one JSON object only: {{"proofs":[{{"id":"C1","why":"one short sentence","verdict":"cannot_both_be_so"}}]}}"""
 
 
 STATUS = {"cannot_be_true": "false", "only_a_detail_is_off": "confirmed",
@@ -138,8 +141,9 @@ def _proven(claims: list, found: dict[str, Check]) -> set[str]:
     if not claims:
         return set()
     out, _ = llm.work("proof", PROOF.format(pairs="\n\n".join(
-        f"{c.id}: {c.text}\n" + "\n".join(f"  record: {r}" for r in found[c.id].records) for c in claims)), Proofs)
-    return {p.id.strip() for p in out.proofs if not p.can_still_be_true}
+        f"{c.id}: {c.text}\n" + "\n".join(f"  record: {r}" for r in found[c.id].records)
+        + f"\n  conclusion: {found[c.id].reason}" for c in claims)), Proofs)
+    return {p.id.strip() for p in out.proofs if p.verdict == "cannot_both_be_so"}
 
 
 def check_records(case: Case, lines: list[dict], record: Record) -> dict[str, Check]:
