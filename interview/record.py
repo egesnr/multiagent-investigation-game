@@ -385,9 +385,12 @@ def retracted(lines: list[dict], record: Record, r: Reading) -> set[str]:
     return {c.id.strip() for c in out.claims if c.says_it_was_not_so} & set(ids)
 
 
+def _plain(text: str) -> str:
+    return " ".join(re.sub(r"[^\w ]", " ", text.lower()).split())
+
+
 def quoted(words: str, text: str) -> bool:
-    plain = lambda t: " ".join(re.sub(r"[^\w ]", " ", t.lower()).split())
-    return bool(plain(words)) and plain(words) in plain(text)
+    return bool(_plain(words)) and _plain(words) in _plain(text)
 
 
 def numbered(lines: list[dict]) -> str:

@@ -58,7 +58,10 @@ Reply with one JSON object only: {{"in_other_words":"","wanted_to_put_it_right":
 
 
 def _said(words: str, lines: list[dict]) -> bool:
-    return any(quoted(words, l["text"]) for l in lines if l["who"] == "suspect")
+    """Are these words theirs? A model quoting two of their sentences often
+    runs them together, so each sentence is looked up by itself."""
+    parts = [p for p in re.split(r"[.!?…]+", words) if p.strip()]
+    return bool(parts) and all(any(quoted(p, l["text"]) for l in lines if l["who"] == "suspect") for p in parts)
 
 
 def admits(case: Case, lines: list[dict], words: str) -> bool:

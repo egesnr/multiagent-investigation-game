@@ -100,6 +100,14 @@ def test_wanting_to_put_it_right_rules_an_admission_out():
         assert game.resolve()["final_score"] == points
 
 
+def test_two_sentences_quoted_together_are_still_their_words():
+    from interview.verdict import _said
+    lines = [{"who": "suspect", "text": "I meant to pay. Then the car broke."}, {"who": "suspect", "text": "I said October instead, then it went."},
+             {"who": "investigator", "text": "You stole it."}]
+    assert _said("I meant to pay. I said October instead", lines)
+    assert not _said("I meant to pay. You stole it.", lines) and not _said("...", lines) and not _said("", lines)
+
+
 def test_words_that_do_not_say_it_are_no_admission():
     mind = {"closest_words": "I let the place go wild", "says_it": False}
     game, _, _ = play(["I let the place go wild"] * 8, [{}], mind=mind)
