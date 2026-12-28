@@ -24,12 +24,13 @@ from pathlib import Path
 
 from . import dana, llm, record as rec
 from .case import DEFAULT_CASE_PATH, Case
-from .verdict import read_mind, settle
+from .verdict import admits, settle
 
 MAX_QUESTIONS = 8
 EARLIEST_ARREST = 3          # nobody is caught before their third answer
 LOG_DIR = Path(os.environ.get("INTERVIEW_LOG_DIR", "interview_logs"))
 _pool = ThreadPoolExecutor(max_workers=8)
+_side = ThreadPoolExecutor(max_workers=8)     # for calls made from inside a _pool job
 
 
 class Game:
@@ -64,7 +65,7 @@ class Game:
 
         reading = _pool.submit(self._read, lines, n)
         try:
-            said, model = dana.speak(self.case, lines, left)
+            line, model = dana.speak(self.case, lines, left, self.record)
         except llm.ModelUnavailable:
             reading.cancel()
             raise                               # the answer stands unsent
@@ -74,8 +75,9 @@ class Game:
         decided = red >= self.case.threshold and n >= EARLIEST_ARREST
         if decided and left > 1:
             # She has enough. What she was about to ask becomes her last word.
-            said, model = dana.speak(self.case, lines, 1)
+            line, model = dana.speak(self.case, lines, 1, new_record)
 
+        said = line.say
         before = {(e.id, e.kind): e for e in self.record.board(self.case.threshold)}
         self.lines = lines + [{"who": "investigator", "text": said}]
         self.record, self.answers = new_record, n
@@ -101,7 +103,7 @@ class Game:
             "decided_in_room": decided,
             "seconds": round(time.perf_counter() - started, 1),
         }
-        self.turns.append({"answer": answer, "said": said, "model": model, "record_model": keeper,
+        self.turns.append({"answer": answer, "said": said, "prepared": line.model_dump(exclude={"say"}), "model": model, "record_model": keeper,
                            "dropped": dropped, "red": red, "yellow": yellow, "seconds": result["seconds"],
                            "board": [e.model_dump() for e in board]})
         self._save()
@@ -110,25 +112,28 @@ class Game:
     def _read(self, lines: list[dict], n: int) -> tuple[rec.Record, list[str], str]:
         """The record after this answer, worked out on a copy."""
         new = self.record.model_copy(deep=True)
+        raising = _side.submit(rec.raised, self.case, lines, self.record)
         try:
             reading, model = rec.read(self.case, lines, new)
+            settled = raising.result()
         except llm.ModelUnavailable as exc:
             return new, [f"not read yet: {exc}"], "-"
         dropped = rec.apply(self.case, lines, new, reading)
+        for x in new.conflicts:
+            if x.id in settled:
+                x.status, x.settled_turn = settled[x.id]
         try:
             dropped += rec.second_look(self.case, lines, new)
         except llm.ModelUnavailable:
             pass                                # looked at again next turn
         if reading.intent and not new.intent:
-            # The one entry that ends a game by itself gets a second reading.
             try:
-                mind = read_mind(self.case, lines)
+                if admits(self.case, lines, reading.intent):
+                    new.intent, new.intent_turn = reading.intent, n
+                else:
+                    dropped.append(f"no admission: {reading.intent}")
             except llm.ModelUnavailable:
-                mind = None                     # the final reading will catch it
-            if mind and mind.intent:
-                new.intent, new.intent_turn = mind.intent, n
-            else:
-                dropped.append(f"admission not confirmed: {reading.intent}")
+                pass                            # the final reading will catch it
         return new, dropped, model
 
     # ------------------------------------------------------------ afterwards
@@ -138,8 +143,9 @@ class Game:
         if self.verdict is None:
             record = copy.deepcopy(self.record)
             if record.read_up_to < self.answers:
-                reading, _ = rec.read(self.case, self.lines, record)
-                rec.apply(self.case, self.lines, record, reading)
+                record, dropped, model = self._read(self.lines, self.answers)
+                if model == "-":
+                    raise llm.ModelUnavailable(dropped[0])
             self.verdict = settle(self.case, self.lines, record, self.decided_in_room)
             self.record = record
             self._save()

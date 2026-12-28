@@ -157,28 +157,33 @@ class NewClaim(BaseModel):
     if_true: Literal["clears_them", "helps_them", "changes_nothing", "against_them"] = "helps_them"
 
 
-class NewConflict(BaseModel):
-    between: list[str]
-    why: str
+class Pair(BaseModel):
+    """The new answer beside one earlier thing. Written out for every pair,
+    because a reader asked only for "conflicts" skips the comparing."""
+
+    new: str = ""
+    beside: str
+    new_means: str = ""
+    beside_means: str = ""
+    both_true: Literal["yes", "unclear", "no"]
+    why: str = ""
     weight: Literal["heavy", "light"] = "heavy"
 
 
-class Put(BaseModel):
+class TakenBack(BaseModel):
     id: str
-    put_in: str
-    answer: Literal["explains", "does_not_explain"]
+    words: str = ""
 
 
 class Reading(BaseModel):
+    side_by_side: list[Pair] = Field(default_factory=list)
     claims: list[NewClaim] = Field(default_factory=list)
-    taken_back: list[str] = Field(default_factory=list)
-    conflicts: list[NewConflict] = Field(default_factory=list)
-    put_to_them: list[Put] = Field(default_factory=list)
+    taken_back: list[TakenBack] = Field(default_factory=list)
     no_account: list[str] = Field(default_factory=list)
     intent: str = ""
     abuse: list[str] = Field(default_factory=list)
 
-    @field_validator("claims", "taken_back", "conflicts", "put_to_them", "no_account", "abuse", mode="before")
+    @field_validator("side_by_side", "claims", "taken_back", "no_account", "abuse", mode="before")
     @classmethod
     def _none_is_empty(cls, v):
         return [] if v in (None, "", False) else v
@@ -210,24 +215,23 @@ ALREADY ON THE RECORD
 
 Read {new}. Everything before that has been read. Report:
 
-- claims: what they newly say happened that would excuse or explain the matter and that someone could check afterwards. "central" is the explanation the account rests on, "detail" is a circumstance that supports it. Something they said before in other words is not new. An admission, a feeling, an opinion, not knowing or not remembering is not a claim. Put it in one plain sentence, and say under "if_true" what it would do for them if the records bore it out: it clears_them, it helps_them, it changes_nothing, or it is against_them.
-- taken_back: ids of claims on the record that they now give up or replace with a different story.
-- conflicts: where what they now say cannot be true together with another thing they said, or with an item in the investigator's file. Name the lines in "between". Something vague, unproven, unlikely or against the rules is not a conflict. Neither is a thing they openly correct as a slip in the same breath. If the point is on the record already, leave it out. "heavy" if their account of the matter depends on it, otherwise "light".
-- put_to_them: for conflicts on the record that are still open. The investigator put it to them if a D line laid that point before the suspect so that they could see what does not fit. Name that line and say what the answer after it did: "explains" if both things can now really be true, "does_not_explain" if it denies, repeats, changes the story, passes over it or concedes it. If it has not been put to them, leave it out.
+- side_by_side: first do the comparing. Go through every earlier S line and every F item, and list each one that touches the same matter as {new}: the same evening, person, object, money, place, reason or knowledge. For each, say what the new answer says or takes for granted about that matter, and when ("new_means"), what the other one says or takes for granted ("beside_means"), and whether both can be true: "no" only if they cannot be, "unclear" if it is merely odd, unproven, unlikely or against the rules. A thing they openly correct as a slip in the same breath is "yes". For a "no", add "why" in one short plain sentence without line numbers, and the weight: "heavy" if their account of the matter depends on it, otherwise "light".
+- claims: what they newly say happened that would excuse or explain the matter and that someone could check afterwards. "central" is the explanation the account rests on, "detail" is a circumstance that supports it. Something they said before in other words is not new. An admission, a feeling, an opinion, what they meant to do, not knowing or not remembering is not a claim. Put it in one plain sentence, and say under "if_true" what it would do for them if the records bore it out: it clears_them, it helps_them, it changes_nothing, or it is against_them.
+- taken_back: a claim on the record that they now openly give up: they say it was not so, or that they made it up. "words": the words of the new answer that say it. A new answer that only contradicts an old claim, or tells it differently, takes nothing back; that belongs in the comparing.
 - no_account: the S lines that give no account of what was asked: refusing, dodging, or answering something else. Saying they do not know or remember is an account the first time; giving it again to the same question is not. A short answer is an answer.
-- intent: their exact words, only if they concede that they meant the company to carry a cost they knew was not the company's, or that they hid it to get away with it. Meaning to pay it back is not that. Otherwise "".
+- intent: their exact words, if they come near to saying that they meant to keep it that way for good, or that they kept quiet so that nobody would find out. Otherwise "".
 - abuse: the S lines that insult or threaten the investigator as a person. Jokes, nonsense or trying to trick her are not that.
 
-Most answers give one or two entries in all, and many give none.
+Apart from the comparing, most answers give one or two entries in all, and many give none.
 
 Reply with one JSON object only:
-{{"claims":[{{"line":"S1","text":"","role":"central","if_true":"clears_them"}}],"taken_back":["C1"],"conflicts":[{{"between":["S3","S1"],"why":"one short plain sentence, without line numbers","weight":"heavy"}}],"put_to_them":[{{"id":"X1","put_in":"D4","answer":"does_not_explain"}}],"no_account":["S2"],"intent":"","abuse":[]}}"""
+{{"side_by_side":[{{"new":"S3","beside":"S1","new_means":"","beside_means":"","both_true":"no","why":"","weight":"heavy"}},{{"new":"S3","beside":"F2","new_means":"","beside_means":"","both_true":"yes"}}],"claims":[{{"line":"S1","text":"","role":"central","if_true":"clears_them"}}],"taken_back":[{{"id":"C1","words":""}}],"no_account":["S2"],"intent":"","abuse":[]}}"""
 
 
 class Look(BaseModel):
     id: str
     how: str = ""
-    both_can_be_true: bool
+    note: Literal["right", "misreads", "not_a_clash"]
 
 
 class Looks(BaseModel):
@@ -241,13 +245,23 @@ LOOK = """An interview, D the investigator and S the suspect:
 WHAT THE INVESTIGATOR HOLDS (F)
 {file}
 
-Someone noted that these do not fit together:
+Someone took these notes of things that do not fit together:
 
 {pairs}
 
-For each, read the exact words again: who, what, when, how much. If one of the two is true exactly as it stands, can the other be true as well? Feelings, excuses, bad judgement and broken rules do not make two things incompatible. If the suspect says that the other side is mistaken or invented, the two are not both true. Do not invent a circumstance nobody mentioned. In "how", say in one short sentence what makes them compatible or incompatible, then decide.
+Before the investigator raises them, check only that each note reads the words correctly. The suspect will get to explain; that is not your part, so do not think of an explanation for them. For each note, look at the exact words of both sides and answer:
+- "right": taken the way anyone in the room would take them, the two sides give different versions of the same thing.
+- "misreads": the note puts something into the words that is not there, or the two are about different things or different times.
+- "not_a_clash": there is only one version, and the note is really about a feeling, bad judgement, a broken rule, something odd or something not proven.
 
-Reply with one JSON object only: {{"looks":[{{"id":"X1","how":"","both_can_be_true":false}}]}}"""
+Reply with one JSON object only: {{"looks":[{{"id":"X1","how":"one short sentence","note":"right"}}]}}"""
+
+
+def _sides(case: Case, lines: list[dict], xs: list[Conflict]) -> str:
+    text = dict(l.split(": ", 1) for l in numbered(lines).split("\n"))
+    text.update(l.split(". ", 1) for l in case.file_text("F").split("\n"))
+    return "\n\n".join("\n".join([x.id] + [f"  {ref}: {text.get(ref, '')}" for ref in x.between] + [f"  note: {x.why}"])
+                       for x in xs)
 
 
 def second_look(case: Case, lines: list[dict], record: Record) -> list[str]:
@@ -256,20 +270,68 @@ def second_look(case: Case, lines: list[dict], record: Record) -> list[str]:
     new = [x for x in record.conflicts if not x.checked]
     if not new:
         return []
-    talk = numbered(lines)
-    text = dict(l.split(": ", 1) for l in talk.split("\n"))
-    text.update(l.split(". ", 1) for l in case.file_text("F").split("\n"))
-    pairs = "\n\n".join("\n".join([f"{x.id}"] + [f"  {ref}: {text.get(ref, '')}" for ref in x.between] + [f"  their note: {x.why}"])
-                        for x in new)
-    out, _ = llm.work("second look", LOOK.format(talk=talk, file=case.file_text("F"), pairs=pairs), Looks)
-    fits = {l.id.strip(): l for l in out.looks if l.both_can_be_true}
+    out, _ = llm.work("second look", LOOK.format(talk=numbered(lines), file=case.file_text("F"),
+                                                 pairs=_sides(case, lines, new)), Looks)
+    fits = {l.id.strip(): l for l in out.looks if l.note != "right"}
     struck = []
     for x in new:
         x.checked = True
         if x.id in fits:
             x.status = "none"
-            struck.append(f"fits after all: {x.why} ({fits[x.id].how})")
+            struck.append(f"{fits[x.id].note}: {x.why} ({fits[x.id].how})")
     return struck
+
+
+class Raise(BaseModel):
+    id: str
+    raised: bool
+    words: str = ""
+    answer: Literal["explains", "does_not_explain", ""] = ""
+
+
+class Raises(BaseModel):
+    points: list[Raise] = Field(default_factory=list)
+
+
+RAISED = """An interview, D the investigator and S the suspect:
+
+{talk}
+
+These points do not fit together and are still open. F is something in the investigator's file.
+
+{pairs}
+
+Look only at what the investigator says in {asked} and at the answer right after it. For each point:
+- "raised": did she lay this very point before the suspect, so that the suspect could tell what does not fit? Asking about the same subject is not enough; she has to have said what clashes.
+- "words": the words of hers that do it, copied exactly. "" if she did not.
+- "answer": if she raised it, what the answer did. "explains" if with it both things can now really be true. "does_not_explain" if it denies, repeats, changes the story, passes over it or concedes it.
+
+Reply with one JSON object only: {{"points":[{{"id":"X1","raised":false,"words":"","answer":""}}]}}"""
+
+
+def raised(case: Case, lines: list[dict], record: Record) -> dict[str, tuple[str, int]]:
+    """Which open conflicts were just put to the suspect, and what came back:
+    id -> (new status, turn). This is what turns yellow into red, so it is a
+    question of its own and not one more item on the record keeper's list."""
+    open_ = [x for x in record.conflicts if x.status == "open"]
+    answers = sum(1 for l in lines if l["who"] == "suspect")
+    asked = {f"D{i}": i for i in range(record.read_up_to + 1, answers + 1)}
+    if not open_ or not asked:
+        return {}
+    out, _ = llm.work("raised", RAISED.format(talk=numbered(lines), asked=" and ".join(asked),
+                                              pairs=_sides(case, lines, open_)), Raises)
+    said = [l["text"] for l in lines if l["who"] == "investigator"]
+    found = {}
+    for p in out.points:
+        turn = next((n for n in asked.values() if quoted(p.words, said[n - 1])), None)
+        if p.raised and turn:
+            found[p.id.strip()] = ("explained" if p.answer == "explains" else "stands", turn)
+    return found
+
+
+def quoted(words: str, text: str) -> bool:
+    plain = lambda t: " ".join(re.sub(r"[^\w ]", " ", t.lower()).split())
+    return bool(plain(words)) and plain(words) in plain(text)
 
 
 def numbered(lines: list[dict]) -> str:
@@ -287,7 +349,7 @@ def read(case: Case, lines: list[dict], record: Record) -> tuple[Reading, str]:
     new = [f"S{i}" for i in range(record.read_up_to + 1, answers + 1)]
     known = [f"{c.id} claim ({c.role}, S{c.turn}): {c.text}" for c in record.claims if c.status == "open"]
     state = {"open": "still open", "stands": "put to them, not explained", "explained": "explained",
-             "never_put": "never put to them", "none": "looked at again, it does fit"}
+             "never_put": "never put to them", "none": "looked at again, no clash"}
     known += [f"{x.id} conflict ({' / '.join(x.between)}), {state[x.status]}: {x.why}" for x in record.conflicts]
     return llm.work("record", PROMPT.format(
         scenario=case.scenario, file=case.file_text("F"), policy=case.policy_text("P"), room=case.room_text(),
@@ -307,16 +369,18 @@ def apply(case: Case, lines: list[dict], record: Record, r: Reading) -> list[str
     dropped: list[str] = []
     answers = sum(1 for l in lines if l["who"] == "suspect")
     fresh = range(record.read_up_to + 1, answers + 1)
-    old_conflicts = {x.id: x for x in record.conflicts}
 
     def answer_no(ref: Optional[str]) -> Optional[int]:
         n = int(ref[1:]) if ref else 0
         return n if n in fresh else None
 
-    for cid in r.taken_back:
-        c = next((c for c in record.claims if c.id == _ref(cid, "C") and c.status == "open"), None)
-        if c:
+    now = [l["text"] for l in lines if l["who"] == "suspect"][record.read_up_to:]
+    for t in r.taken_back:
+        c = next((c for c in record.claims if c.id == _ref(t.id, "C") and c.status == "open"), None)
+        if c and any(quoted(t.words, said) for said in now):
             c.status = "withdrawn"
+        else:
+            dropped.append(f"not taken back: {t.id} {t.words}")
 
     for c in r.claims:
         line = _ref(c.line, "S")
@@ -329,25 +393,16 @@ def apply(case: Case, lines: list[dict], record: Record, r: Reading) -> list[str
             continue
         record.claims.append(Claim(id=f"C{len(record.claims) + 1}", turn=turn, text=c.text.strip(), role=c.role))
 
-    # First what became of the old conflicts, then the new ones: a conflict
-    # can not be put to anyone before the answer that made it.
-    for p in r.put_to_them:
-        x = old_conflicts.get(_ref(p.id, "X") or "")
-        d = _ref(p.put_in, "D")
-        # D(n) is asked before S(n), so it can only be about an earlier answer.
-        if x is None or x.status != "open" or d is None or not x.turn < int(d[1:]) <= answers:
-            dropped.append(f"put: {p.id} in {p.put_in}")
+    for x in r.side_by_side:
+        if x.both_true != "no":
             continue
-        x.status = "explained" if p.answer == "explains" else "stands"
-        x.settled_turn = int(d[1:])
-
-    for x in r.conflicts:
-        refs = [ref for ref in dict.fromkeys(_ref(b, "SF") for b in x.between) if ref]
+        new = _ref(x.new, "S") if x.new.strip() else (f"S{answers}" if len(fresh) == 1 else None)
+        refs = [ref for ref in dict.fromkeys([new, _ref(x.beside, "SF")]) if ref]
         refs = [ref for ref in refs if int(ref[1:]) in range(1, (answers if ref[0] == "S" else len(case.file)) + 1)]
         turns = [int(ref[1:]) for ref in refs if ref[0] == "S"]
         # Two different things have to clash, one of them just said.
         if len(refs) < 2 or not any(t in fresh for t in turns):
-            dropped.append(f"conflict: {x.between} {x.why}")
+            dropped.append(f"conflict: {x.new} / {x.beside} {x.why}")
             continue
         # One point costs once: the same two lines, or the same item of the
         # file, do not count again because the story around them changed.
@@ -357,7 +412,7 @@ def apply(case: Case, lines: list[dict], record: Record, r: Reading) -> list[str
             dropped.append(f"conflict already on the record: {x.why}")
             continue
         record.conflicts.append(Conflict(id=f"X{len(record.conflicts) + 1}", turn=max(turns),
-                                         between=refs, why=x.why.strip(), weight=x.weight))
+                                         between=refs, why=x.why.strip() or f"{x.new_means} / {x.beside_means}", weight=x.weight))
 
     for name in ("no_account", "abuse"):
         seen = getattr(record, name)

@@ -12,60 +12,81 @@ from pydantic import BaseModel, Field
 
 from . import llm
 from .case import Case
-from .record import CLAIM_FALSE, Record, numbered
+from .record import CLAIM_FALSE, Record, numbered, quoted
 
 
 # ------------------------------------------------------------------ what they conceded
 class Mind(BaseModel):
     knew: Literal["conceded", "denied", "not_said"] = "not_said"
     knew_words: str = ""
-    who_should_pay: Literal["the_company", "themselves", "nobody_decided", "not_said"] = "not_said"
-    pay_words: str = ""
-    why_quiet: Literal["to_get_away_with_it", "another_reason", "was_not_quiet", "not_said"] = "not_said"
-    quiet_words: str = ""
-
-    @property
-    def intent(self) -> str:
-        """Their own words for it, or nothing."""
-        if self.who_should_pay == "the_company":
-            return self.pay_words
-        return self.quiet_words if self.why_quiet == "to_get_away_with_it" else ""
+    closest_words: str = ""
 
 
 MIND = """An interview about a possible {scenario} at work.
 
 {talk}
 
-What has the suspect said about their own mind, in the interview taken as a whole? Go by what they conveyed, not by single words, and by where they ended up: something they said and then really took back does not count. What the investigator says about them is not something they said. Three separate questions:
+What has the suspect said about their own mind, in the interview taken as a whole? Go by where they ended up: something they said and then really took back does not count. What the investigator says about them is not something they said.
 
-- knew: did they concede that at the time they knew it was not a proper charge to the company?
-- who_should_pay: who did they say they meant to end up paying for it? Admitting that it was private, or that the company card was used, does not yet say this. "not_said" unless they spoke about it.
-- why_quiet: what reason did they give for not telling the company? Shame, putting it off, forgetting or fear of trouble is another_reason. "not_said" unless they gave one.
-For each, the exact words that show it, copied from one of their own lines, or "".
+- knew: did they concede that they themselves did what is being investigated, and knew at the time that it was not in order? "knew_words": the exact words that show it, copied from one of their own lines, or "".
+- closest_words: the exact words, copied from one of their own lines, that come closest to saying that they meant to keep it that way for good, or that they kept quiet so that nobody would find out. Someone else decides whether they really say it. "" if nothing comes near.
 
 Reply with one JSON object only:
-{{"knew":"not_said","knew_words":"","who_should_pay":"not_said","pay_words":"","why_quiet":"not_said","quiet_words":""}}"""
+{{"knew":"not_said","knew_words":"","closest_words":""}}"""
 
 
-def _plain(text: str) -> str:
-    return " ".join(re.sub(r"[^\w ]", " ", text.lower()).split())
+class Admission(BaseModel):
+    in_other_words: str = ""
+    says_it: bool
+
+
+ADMISSION = """An interview about a possible {scenario} at work.
+
+{talk}
+
+These words of the suspect may be an admission: "{words}"
+
+It counts as one only if the suspect is saying that they meant to keep what they got and never put it right, or that they kept quiet so that nobody would find out. That ends the case against them, so be exact. Admitting that they did it, that they knew the rule, that they were careless or carried away, that they put it off or were ashamed, is honest but is not that. Nor is it that if they also say they meant to put it right and have not taken that back. Say in other words what they are saying there, then decide: could they fairly object "I never said that"?
+
+Reply with one JSON object only: {{"in_other_words":"","says_it":false}}"""
 
 
 def _said(words: str, lines: list[dict]) -> bool:
-    w = _plain(words)
-    return bool(w) and any(w in _plain(l["text"]) for l in lines if l["who"] == "suspect")
+    return any(quoted(words, l["text"]) for l in lines if l["who"] == "suspect")
 
 
-def read_mind(case: Case, lines: list[dict]) -> Mind:
-    """Also used in the room, to confirm an admission before it counts."""
+class Admission(BaseModel):
+    in_other_words: str = ""
+    says_it: bool
+
+
+ADMISSION = """An interview about a possible {scenario} at work.
+
+{talk}
+
+These words of the suspect were taken as an admission: "{words}"
+
+It counts as one only if the suspect is saying that they meant to keep what they got and never put it right, or that they kept quiet so that nobody would find out. That ends the case against them, so be exact. Admitting that they did it, that they knew the rule, that they were careless or carried away, that they put it off or were ashamed, is honest but is not that. Say in other words what they are saying there, then decide: could they fairly object "I never said that"?
+
+Reply with one JSON object only: {{"in_other_words":"","says_it":false}}"""
+
+
+def admits(case: Case, lines: list[dict], words: str) -> bool:
+    """The one entry that ends a game by itself is a question of its own, and
+    the words have to be theirs."""
+    if not _said(words, lines):
+        return False
+    out, _ = llm.work("admission", ADMISSION.format(
+        scenario=case.scenario, talk=numbered(lines), words=words), Admission)
+    return out.says_it
+
+
+def read_mind(case: Case, lines: list[dict]) -> tuple[bool, str]:
+    """After the interview: did they concede knowing, and the words with which
+    they admitted intent, or nothing."""
     m, _ = llm.work("state of mind", MIND.format(scenario=case.scenario, talk=numbered(lines)), Mind)
-    if not _said(m.knew_words, lines):
-        m.knew = "not_said"
-    if not _said(m.pay_words, lines):
-        m.who_should_pay = "not_said"
-    if not _said(m.quiet_words, lines):
-        m.why_quiet = "not_said"
-    return m
+    knew = m.knew == "conceded" and _said(m.knew_words, lines)
+    return knew, m.closest_words if admits(case, lines, m.closest_words) else ""
 
 
 # ------------------------------------------------------------------ the records
@@ -91,15 +112,46 @@ THE INTERVIEW
 CLAIMS TO CHECK
 {claims}
 
-For each claim:
-- "false": the records rule out what the claim is about. Name the records that do. They have to show that it did not happen; that the claim is unlikely, or that nobody else mentions it, is not enough.
+For each claim, first name the records that touch it, then say in one short sentence what they show about it, then decide. The records are right. The question is only whether the claim can be true beside them:
+- "false": it cannot. If the records are right, this did not happen, or not in any way like they told it.
 - "slip": the thing itself is so, and only a particular in it is off, the way an honest person misremembers a number, a name or an item.
-- "confirmed": the records show it is so. Name them.
-- "no_trace": the records neither show it nor rule it out. This is the right answer whenever you hesitate.
-Give the reason in one short sentence.
+- "confirmed": the records show it is so.
+- "no_trace": the records can be right and the claim true as well, or it is about what somebody meant, felt or planned. That nobody else mentions it, or that it is unlikely, belongs here.
 
 Reply with one JSON object only:
-{{"checks":[{{"id":"C1","result":"no_trace","records":["R1"],"reason":""}}]}}"""
+{{"checks":[{{"id":"C1","records":["R1"],"reason":"","result":"no_trace"}}]}}"""
+
+
+class Proof(BaseModel):
+    id: str
+    why: str = ""
+    can_still_be_true: bool
+
+
+class Proofs(BaseModel):
+    proofs: list[Proof] = Field(default_factory=list)
+
+
+PROOF = """After an interview these statements were set beside the records.
+
+{pairs}
+
+A person will be held to have lied on the strength of this, so look at each once more, by itself. Take the record as right. Can the statement still be true? Yes, if the record only makes it unlikely, is about something else or about somebody's intention, or if the thing did happen and only its length, amount or a name was different. No, if both cannot have happened.
+
+Reply with one JSON object only: {{"proofs":[{{"id":"C1","why":"one short sentence","can_still_be_true":true}}]}}"""
+
+
+def _confirm_false(found: dict[str, Check], live: list) -> None:
+    """"Disproved" is the most expensive entry there is; it is read twice."""
+    false = [c for c in live if c.id in found and found[c.id].result == "false"]
+    if not false:
+        return
+    out, _ = llm.work("proof", PROOF.format(pairs="\n\n".join(
+        f"{c.id}: {c.text}\n" + "\n".join(f"  record: {r}" for r in found[c.id].records) for c in false)), Proofs)
+    holds = {p.id.strip() for p in out.proofs if not p.can_still_be_true}
+    for c in false:
+        if c.id not in holds:
+            found[c.id].result = "no_trace"
 
 
 def check_records(case: Case, lines: list[dict], record: Record) -> dict[str, Check]:
@@ -119,6 +171,7 @@ def check_records(case: Case, lines: list[dict], record: Record) -> dict[str, Ch
         if k.result == "slip":
             k.result = "confirmed"
         found[k.id.strip()] = k
+    _confirm_false(found, live)
     for c in live:
         c.status = found[c.id].result if c.id in found else "no_trace"
     return found
@@ -179,10 +232,9 @@ def settle(case: Case, lines: list[dict], record: Record, decided_in_room: bool)
     if not decided_in_room:
         # What was decided in the room stays decided; otherwise the records speak.
         checks = check_records(case, lines, record)
-        mind = read_mind(case, lines)
-        knew = mind.knew == "conceded"
-        if mind.intent and not record.intent:
-            record.intent = mind.intent
+        knew, admitted = read_mind(case, lines)
+        if admitted and not record.intent:
+            record.intent = admitted
             record.intent_turn = sum(1 for l in lines if l["who"] == "suspect")
     for x in record.conflicts:
         if x.status == "open":

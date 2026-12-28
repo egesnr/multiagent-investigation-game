@@ -152,7 +152,7 @@
     },
     {
       "id": "merchant_name",
-      "description": "The merchant name printed on the corporate card statement for that charge",
+      "description": "The restaurant's name, as printed on the corporate card statement for that charge",
       "true_value": "Vidblick, Stockholm",
       "weight": "medium",
       "certainty": "fast",

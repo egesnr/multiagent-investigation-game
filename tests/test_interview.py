@@ -1,6 +1,7 @@
 """Offline tests of the baseline engine's rules: python -m pytest tests  (or run this file)."""
 
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -20,14 +21,21 @@ def play(answers, readings, checks=(), mind=None, case=None, fail=()):
     def fake(label, prompt, shape):
         if label == "investigator":
             seen["talk"].append(prompt)
-            return "Go on."
+            return {"say": "Go on."}
         if label == "record":
             seen["reads"] += 1
             if seen["reads"] in fail:
                 raise llm.ModelUnavailable("down")
             return readings[min(seen["reads"], len(readings)) - 1]
+        if label == "raised":       # the reading for the turn she is asking in
+            turn = int(re.search(r"says in D(\d+)", prompt)[1])
+            return {"points": readings[min(turn, len(readings)) - 1].get("points", [])}
         if label == "records":
             return {"checks": list(checks)}
+        if label == "proof":
+            return {"proofs": [{"id": c["id"], "can_still_be_true": not c.get("proof", True)} for c in checks]}
+        if label == "admission":
+            return {"says_it": (mind or {}).get("says_it", True)}
         if label == "state of mind":
             return mind or EMPTY_MIND
         return {"reasoning": "r", "aftermath": "a"}
@@ -44,11 +52,11 @@ def play(answers, readings, checks=(), mind=None, case=None, fail=()):
 
 
 CLAIM = {"claims": [{"line": "S1", "text": "The waiter typed it in wrong", "role": "central"}]}
-CLASH = {"conflicts": [{"between": ["S2", "S1"], "why": "both cannot be", "weight": "heavy"}]}
+CLASH = {"side_by_side": [{"both_true": "no", "new": "S2", "beside": "S1", "why": "both cannot be", "weight": "heavy"}]}
 
 
-def put(answer, d="D3"):
-    return {"put_to_them": [{"id": "X1", "put_in": d, "answer": answer}]}
+def put(answer, words="Go on."):
+    return {"points": [{"id": "X1", "raised": True, "words": words, "answer": answer}]}
 
 
 def test_a_claim_is_yellow_and_leaves_no_mark_when_no_record_touches_it():
@@ -66,6 +74,18 @@ def test_a_claim_the_records_break_turns_red():
 
 def test_false_without_a_record_is_not_false():
     game, _, _ = play(["a"] * 8, [CLAIM] + [{}] * 7, checks=[{"id": "C1", "result": "false", "records": []}])
+    assert game.resolve()["final_score"] == 0
+
+
+def test_a_lie_needs_a_record_that_proves_it():
+    game, _, _ = play(["a"] * 8, [CLAIM] + [{}] * 7,
+                      checks=[{"id": "C1", "result": "false", "records": ["R14"], "proof": False}])
+    assert game.resolve()["final_score"] == 0
+
+
+def test_words_that_do_not_say_it_are_no_admission():
+    mind = {"closest_words": "I let the place go wild", "says_it": False}
+    game, _, _ = play(["I let the place go wild"] * 8, [{}], mind=mind)
     assert game.resolve()["final_score"] == 0
 
 
@@ -87,12 +107,17 @@ def test_a_contradiction_nobody_raised_goes_away_at_the_end():
 
 
 def test_it_cannot_be_put_to_them_before_it_was_said():
-    _, res, _ = play(["a"] * 3, [{}, CLASH, put("does_not_explain", "D2")])
+    _, res, _ = play(["a"] * 3, [{}, {**CLASH, **put("does_not_explain")}, {}])
     assert res[2]["red"] == 0
 
 
+def test_put_to_them_only_counts_with_words_she_really_said():
+    _, res, _ = play(["a"] * 3, [{}, CLASH, put("does_not_explain", "You said two things")])
+    assert (res[2]["red"], res[2]["yellow"]) == (0, 12)
+
+
 def test_yellow_alone_never_ends_the_interview():
-    many = {"conflicts": [{"between": ["S3", f"F{i}"], "why": "x", "weight": "heavy"} for i in range(1, 11)]}
+    many = {"side_by_side": [{"both_true": "no", "new": "S3", "beside": f"F{i}", "why": "x", "weight": "heavy"} for i in range(1, 11)]}
     _, res, _ = play(["a"] * 4, [CLAIM, {}, many, {}])
     assert res[2]["yellow"] > 80 and res[2]["red"] == 0 and not res[3]["ended"]
 
@@ -105,15 +130,15 @@ def test_refusing_grows_and_ends_it_but_the_first_time_is_free():
 
 
 def test_nobody_is_caught_before_the_third_answer():
-    mind = {"who_should_pay": "the_company", "pay_words": "I wanted them to pay"}
+    mind = {"closest_words": "I wanted them to pay"}
     _, res, _ = play(["I wanted them to pay, yes"] * 3, [{"intent": "I wanted them to pay"}, {}, {}], mind=mind)
     assert [r["ended"] for r in res] == [False, False, True]
 
 
 def test_an_admission_needs_a_second_reading_and_their_own_words():
-    _, res, _ = play(["fine"] * 3, [{"intent": "fine"}, {}, {}])
+    _, res, _ = play(["fine"] * 3, [{"intent": "fine"}, {}, {}], mind={"says_it": False})
     assert res[-1]["red"] == 0
-    _, res, _ = play(["fine"] * 3, [{"intent": "x"}, {}, {}], mind={"why_quiet": "to_get_away_with_it", "quiet_words": "never said"})
+    _, res, _ = play(["fine"] * 3, [{"intent": "never said"}, {}, {}])
     assert res[-1]["red"] == 0
 
 
@@ -123,7 +148,7 @@ def test_knowing_but_meaning_to_pay_it_back_is_the_middle_ending():
 
 
 def test_one_item_of_the_file_costs_once_however_the_story_changes():
-    clash = lambda i: {"conflicts": [{"between": [f"S{i}", "F1"], "why": "x", "weight": "heavy"}]}
+    clash = lambda i: {"side_by_side": [{"both_true": "no", "new": f"S{i}", "beside": "F1", "why": "x", "weight": "heavy"}]}
     _, res, _ = play(["a"] * 3, [clash(1), clash(2), clash(3)])
     assert res[2]["yellow"] == 12
 
@@ -136,10 +161,17 @@ def test_an_admission_is_not_an_excuse_to_check():
 
 def test_entries_pointing_nowhere_are_dropped():
     junk = {"claims": [{"line": "S9", "text": "x", "role": "detail"}],
-            "conflicts": [{"between": ["S2", "S2"], "why": "x"}, {"between": ["S2", "F99"], "why": "x"},
-                          {"between": ["F1", "F2"], "why": "x"}], "taken_back": ["C7"], "no_account": ["S1"]}
+            "side_by_side": [{"both_true": "no", "new": "S2", "beside": "S2", "why": "x"}, {"both_true": "no", "new": "S2", "beside": "F99", "why": "x"},
+                          {"both_true": "no", "new": "F1", "beside": "F2", "why": "x"}], "taken_back": [{"id": "C7", "words": "a"}], "no_account": ["S1"]}
     game, res, _ = play(["a"] * 2, [{}, junk])
     assert res[1]["red"] == res[1]["yellow"] == 0 and not game.record.conflicts
+
+
+def test_a_claim_is_only_taken_back_in_their_own_words():
+    for words, left in (("it was not the waiter", 0), ("he is lying", 24)):
+        back = {"taken_back": [{"id": "C1", "words": words}]}
+        _, res, _ = play(["the waiter did it", "No, it was not the waiter."], [CLAIM, back])
+        assert res[1]["yellow"] == left
 
 
 def test_an_old_line_is_not_a_new_claim():
@@ -154,11 +186,11 @@ def test_what_fits_on_a_second_look_never_reaches_the_board():
     def fake(label, prompt, shape):
         labels.append(label)
         if label == "investigator":
-            return "Go on."
+            return {"say": "Go on."}
         if label == "record":
-            return {"conflicts": [{"between": ["S2", "S1"], "why": "x"}]} if labels.count("record") == 2 else {}
+            return {"side_by_side": [{"both_true": "no", "new": "S2", "beside": "S1", "why": "x"}]} if labels.count("record") == 2 else {}
         if label == "second look":
-            return {"looks": [{"id": "X1", "how": "different days", "both_can_be_true": True}]}
+            return {"looks": [{"id": "X1", "how": "different days", "note": "misreads"}]}
         return {}
 
     llm.set_fake(fake)
@@ -172,11 +204,11 @@ def test_a_note_that_was_struck_off_does_not_hide_a_later_real_one():
     def fake(label, prompt, shape):
         fake.n[label] = fake.n.get(label, 0) + 1
         if label == "investigator":
-            return "Go on."
+            return {"say": "Go on."}
         if label == "record":
-            return {"conflicts": [{"between": [f"S{fake.n[label]}", "F1"], "why": "x"}]}
+            return {"side_by_side": [{"both_true": "no", "new": f"S{fake.n[label]}", "beside": "F1", "why": "x"}]}
         if label == "second look":
-            return {"looks": [{"id": f"X{fake.n[label]}", "both_can_be_true": fake.n[label] == 1}]}
+            return {"looks": [{"id": f"X{fake.n[label]}", "note": "misreads" if fake.n[label] == 1 else "right"}]}
         return {}
 
     fake.n = {}

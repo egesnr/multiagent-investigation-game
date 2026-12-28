@@ -1,9 +1,9 @@
 """
 Every model call the engine makes goes through here.
 
-Two kinds of call: `talk` returns the investigator's words, `work` returns a
-JSON object checked against a pydantic shape. Each has its own list of models,
-tried in order: free quotas run out per model, so a game carries on with the
+Two kinds of call, `talk` for the investigator and `work` for the record. Both
+return a JSON object checked against a pydantic shape. Each has its own list of
+models, tried in order: free quotas run out per model, so a game carries on with the
 next one instead of stopping.
 
 GAME_PROVIDER picks the list: "gemini" (default, free; NVIDIA stands behind it
@@ -45,12 +45,21 @@ DEEPSEEK = {
 }
 HOSTS = {"gemini": GEMINI, "nvidia": NVIDIA, "deepseek": DEEPSEEK}
 NEMOTRON = "nvidia/nemotron-3.5-super-vl-120b-a12b"
+QWEN = "qwen/qwen4-35b-a3b"
+# Models that need other settings than their host's. Qwen thinks for a minute
+# or more over the record; the record's own comparing step does that job, so
+# there it answers straight away.
+OVERRIDES = {
+    (QWEN, "talk"): {"max_tokens": 9000, "timeout": 60, "extra_body": {}},
+    (QWEN, "work"): {"max_tokens": 6000, "timeout": 40,
+                     "extra_body": {"chat_template_kwargs": {"enable_thinking": False}}},
+}
 DEFAULTS = {
     "gemini": {
         "talk": ["gemini-3-flash-preview", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite"],
         "work": ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-3-flash-preview"],
     },
-    "nvidia": {"talk": [NEMOTRON], "work": [NEMOTRON]},
+    "nvidia": {"talk": [QWEN, NEMOTRON], "work": [QWEN, NEMOTRON]},
     "deepseek": {"talk": ["deepseek-flash"], "work": ["deepseek-flash"]},
 }
 
@@ -73,7 +82,7 @@ def models(kind: str) -> list[tuple[str, str]]:
     names = [m.strip() for m in override.split(",") if m.strip()] or DEFAULTS[PROVIDER][kind]
     out = [(PROVIDER, m) for m in names]
     if PROVIDER == "gemini" and os.environ.get("NVIDIA_API_KEY"):
-        out.append(("nvidia", NEMOTRON))
+        out += [("nvidia", QWEN), ("nvidia", NEMOTRON)]
     return out
 
 
@@ -121,7 +130,7 @@ def _ask(kind: str, label: str, messages: list[dict]) -> tuple[str, str]:
                 continue
             try:
                 resp = _client(host).chat.completions.create(
-                    model=model, messages=messages, **HOSTS[host]["args"]
+                    model=model, messages=messages, **OVERRIDES.get((model, kind), HOSTS[host]["args"])
                 )
                 text = (resp.choices[0].message.content or "").strip()
                 if text:
@@ -135,19 +144,22 @@ def _ask(kind: str, label: str, messages: list[dict]) -> tuple[str, str]:
     raise ModelUnavailable(f"{label}: no model answered ({type(last).__name__}: {str(last)[:200]})")
 
 
-def talk(label: str, prompt: str) -> tuple[str, str]:
-    """The investigator's words, and the model that spoke them."""
-    if _fake:
-        return str(_fake(label, prompt, None)), "fake"
-    return _ask("talk", label, [{"role": "user", "content": prompt}])
-
-
 def first_object(text: str) -> dict:
     start = text.index("{")
     return json.JSONDecoder(strict=False).raw_decode(text[start:])[0]
 
 
+def talk(label: str, prompt: str, shape: Type[T]) -> tuple[T, str]:
+    """The investigator's side: the models that speak best."""
+    return _shaped("talk", label, prompt, shape)
+
+
 def work(label: str, prompt: str, shape: Type[T]) -> tuple[T, str]:
+    """Reading and checking: the models with the most free calls."""
+    return _shaped("work", label, prompt, shape)
+
+
+def _shaped(kind: str, label: str, prompt: str, shape: Type[T]) -> tuple[T, str]:
     """A JSON answer in the given shape. A malformed one is sent back once
     with the error, then asked for afresh."""
     if _fake:
@@ -156,7 +168,7 @@ def work(label: str, prompt: str, shape: Type[T]) -> tuple[T, str]:
     for _ in range(2):
         messages = [{"role": "user", "content": prompt}]
         for _ in range(2):
-            text, model = _ask("work", label, messages)
+            text, model = _ask(kind, label, messages)
             try:
                 return shape.model_validate(first_object(text)), model
             except (ValueError, ValidationError) as exc:
