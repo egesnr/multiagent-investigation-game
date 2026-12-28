@@ -33,7 +33,7 @@ Before you speak, prepare. They will not see this part:
 - "last_answer": what their last answer says, and what else has to be so if it is true.
 - "beside": each earlier answer and each item in your file that touches the same matter, and whether it fits with that. A few words each.
 - "matters_most": what is worth your turn now, looking at the whole interview: something new that does not fit, something still open from before, or something only they can tell you.
-Then "say": only what you say to them now, one to three short sentences, about that one thing, in the language of their last answer, whatever language the rest is in. Quote them only in words they used. No stage directions.
+Then "say": what you say to them now, about what matters most.
 
 Reply with one JSON object only: {{"last_answer":"","beside":[{{"what":"","fits":"yes / no, because"}}],"matters_most":"","say":""}}"""
 

@@ -23,7 +23,13 @@ THE GAME
 The employee may be lying, and wants to leave without being found out.
 Your goal is the truth: what they did, what they knew, and whether they hid it on purpose. Get them to say it, or leave their story with nothing to stand on.
 The interview has {total} questions and runs until they are used up. You cannot end it early. {time}
-Afterwards their account is checked against records you have not seen. Never claim evidence you do not have."""
+Afterwards their account is checked against records you have not seen. Never claim evidence you do not have, or words they did not say.
+
+WHAT YOU SAY
+{turn} One to three short sentences, only the words you speak, in the language of their last answer."""
+
+ASK = "Ask one question, about one subject."
+CLOSE = "Ask nothing now. Tell them what you believe happened."
 
 
 def brief(case: Case, left: int, total: int = 8) -> str:
@@ -38,4 +44,5 @@ def brief(case: Case, left: int, total: int = 8) -> str:
         # had been given at the start, and closed the interview by itself.
         time = f"You are about to ask question {total - left + 2} of {total}."
     return BRIEF.format(who=case.persona.split(":", 1)[0], scenario=case.scenario, file=case.file_text(),
-                        policy=case.policy_text(), room=case.room_text(), total=total, time=time)
+                        policy=case.policy_text(), room=case.room_text(), total=total, time=time,
+                        turn=CLOSE if left <= 1 else ASK)
