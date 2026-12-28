@@ -1752,6 +1752,10 @@
     align-content:flex-start;
     gap:10px;
   }
+  /* A long interview pins many cards: they get smaller and the board scrolls,
+     so the room and the conversation stay where they are. */
+  .board.crowded{ gap:7px; max-height:270px; overflow-y:auto; scrollbar-width:thin; scrollbar-color:#8a745c transparent; }
+  .board.crowded .card{ min-width:0; font-size:0.56rem; padding:5px 5px 5px; }
   .board .empty-note{
     font-family:'Courier Prime', 'IBM Plex Mono', monospace;
     color:#c9b79a;
@@ -3423,6 +3427,8 @@
     });
     if (!entries.length) board.innerHTML = '<span class="empty-note">— nothing pinned —</span>';
     document.getElementById('boardCount').textContent = entries.length + ' pinned';
+    board.classList.toggle('crowded', entries.length > 4);
+    board.scrollTop = board.scrollHeight;
   }
 
   // While the investigator works out her reply (it can take up to a

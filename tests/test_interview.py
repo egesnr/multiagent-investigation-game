@@ -32,6 +32,8 @@ def play(answers, readings, checks=(), mind=None, case=None, fail=()):
             return {"points": readings[min(turn, len(readings)) - 1].get("points", [])}
         if label == "records":
             return {"checks": list(checks)}
+        if label == "taken back":
+            return {"claims": [{"id": "C1", "says_it_was_not_so": True}]}
         if label == "proof":
             return {"proofs": [{"id": c["id"], "can_still_be_true": not c.get("proof", True)} for c in checks]}
         if label == "admission":
@@ -60,26 +62,26 @@ def put(answer, words="Go on."):
 
 
 def test_a_claim_is_yellow_and_leaves_no_mark_when_no_record_touches_it():
-    game, res, _ = play(["a"] * 8, [CLAIM] + [{}] * 7, checks=[{"id": "C1", "result": "no_trace"}])
+    game, res, _ = play(["a"] * 8, [CLAIM] + [{}] * 7, checks=[{"id": "C1", "result": "could_be_true"}])
     assert (res[0]["red"], res[0]["yellow"]) == (0, 24)
     v = game.resolve()
     assert v["outcome"] == "NOT_PROVEN" and v["final_score"] == 0
 
 
 def test_a_claim_the_records_break_turns_red():
-    game, _, _ = play(["a"] * 8, [CLAIM] + [{}] * 7, checks=[{"id": "C1", "result": "false", "records": ["R14"]}])
+    game, _, _ = play(["a"] * 8, [CLAIM] + [{}] * 7, checks=[{"id": "C1", "result": "cannot_be_true", "records": ["R14"]}])
     v = game.resolve()
     assert v["final_score"] == 60 and v["outcome"] == "POLICY_VIOLATION_ONLY"
 
 
 def test_false_without_a_record_is_not_false():
-    game, _, _ = play(["a"] * 8, [CLAIM] + [{}] * 7, checks=[{"id": "C1", "result": "false", "records": []}])
+    game, _, _ = play(["a"] * 8, [CLAIM] + [{}] * 7, checks=[{"id": "C1", "result": "cannot_be_true", "records": []}])
     assert game.resolve()["final_score"] == 0
 
 
 def test_a_lie_needs_a_record_that_proves_it():
     game, _, _ = play(["a"] * 8, [CLAIM] + [{}] * 7,
-                      checks=[{"id": "C1", "result": "false", "records": ["R14"], "proof": False}])
+                      checks=[{"id": "C1", "result": "cannot_be_true", "records": ["R14"], "proof": False}])
     assert game.resolve()["final_score"] == 0
 
 

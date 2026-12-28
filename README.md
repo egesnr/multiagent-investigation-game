@@ -7,24 +7,30 @@ An open-world suspect interview. You are the suspect; the investigator, Dana Whi
 ## How a turn works
 
 ```
-your answer ──┬──> Dana          file + policy + the whole conversation, one call
-              │                  → her next line
-              └──> record keeper what you claimed, what does not fit, what she put to you
-                     └─> second look: does it really not fit?  (only when there is something new)
-                     └─> points, decided in code → board and meter
+your answer ──┬──> Dana           file + policy + the whole conversation + her notes so far
+              │                   she prepares (sets your answer beside everything before it), then speaks
+              │
+              └──> record keeper  sets the new answer beside each earlier answer and each item
+                     │            in the file; what cannot both be true becomes a note
+                     ├─> second look   does the note read the words correctly?
+                     ├─> raised?       did Dana put an open point to you, did you explain it?
+                     └─> points, decided in code → board, meter, and Dana's notes for the next turn
+
 after the last question ──> the records are opened → yellow turns red or comes off → ending
 ```
 
-The two sides run at the same time. Dana never sees the points or the notes; you do.
+The two sides run at the same time, so you wait for the slower one, not for both. Dana sees the notes but never the points; you see the points.
 
 | File | What it does |
 |---|---|
-| `interview/dana.py` | her one prompt |
-| `interview/record.py` | the record keeper, the second look, and every point value |
-| `interview/verdict.py` | the records check, the ending |
+| `interview/dana.py` | her one prompt: prepare, then speak |
+| `interview/record.py` | the record keeper, its checks, and every point value |
+| `interview/verdict.py` | admissions, the records check, the ending |
 | `interview/engine.py` | the game loop |
 | `interview/case.py` | reads any case file |
 | `interview/llm.py` | which models are asked, in which order |
+
+Whatever costs you a lot is a question of its own to the model, never one more item on a list: whether a point was really raised, whether you really took a claim back, whether you really admitted intent, whether a record really proves you wrong.
 
 ## Points
 
@@ -33,7 +39,7 @@ The two sides run at the same time. Dana never sees the points or the notes; you
 | an explanation the records can check | 24 or 12 | 60 or 30 if they prove it false |
 | something that does not fit | 12 or 6 | 30 or 15 once she raised it and you could not explain it |
 | giving no account when asked | | 0, 15, 25, 40 |
-| admitting you meant the company to pay | | 80 |
+| admitting you meant to keep it, or kept quiet so nobody would find out | | 80 |
 | abuse or threats | | 15 |
 
 80 red ends it as fraud, never before your third answer. Yellow never convicts: at the end it turns red or comes off. Below 80 the ending is a broken rule, or nothing at all if your account held.
@@ -47,11 +53,11 @@ python play.py          # or in the terminal
 python tests/test_interview.py   # offline, no key needed
 ```
 
-A `.env` with `GOOGLE_API_KEY` is enough. `NVIDIA_API_KEY` adds a free backup for when Gemini's daily quota is gone.
+A `.env` with `GOOGLE_API_KEY` is enough. `NVIDIA_API_KEY` adds a free backup (Qwen 4, then Nemotron) for when Gemini's daily quota is gone.
 
 | Setting | Default | |
 |---|---|---|
-| `GAME_PROVIDER` | `gemini` | `deepseek` is paid and only used if you set it |
+| `GAME_PROVIDER` | `gemini` | `nvidia` is free too; `deepseek` is paid and only used if you set it |
 | `GAME_TALK_MODELS`, `GAME_WORK_MODELS` | see `interview/llm.py` | comma-separated, best first |
 | `CASE_FILE` | `case_files/restaurant_case.json` | |
 | `ENGINE` | `baseline` | `v1` runs the original pipeline |

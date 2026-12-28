@@ -28,7 +28,7 @@ MIND = """An interview about a possible {scenario} at work.
 
 What has the suspect said about their own mind, in the interview taken as a whole? Go by where they ended up: something they said and then really took back does not count. What the investigator says about them is not something they said.
 
-- knew: did they concede that they themselves did what is being investigated, and knew at the time that it was not in order? "knew_words": the exact words that show it, copied from one of their own lines, or "".
+- knew: did they concede that they themselves did what is being investigated and that it was not in order? "knew_words": the exact words that show it, copied from one of their own lines, or "".
 - closest_words: the exact words, copied from one of their own lines, that come closest to saying that they meant to keep it that way for good, or that they kept quiet so that nobody would find out. Someone else decides whether they really say it. "" if nothing comes near.
 
 Reply with one JSON object only:
@@ -80,7 +80,7 @@ def read_mind(case: Case, lines: list[dict]) -> tuple[bool, str]:
 # ------------------------------------------------------------------ the records
 class Check(BaseModel):
     id: str
-    result: Literal["false", "slip", "confirmed", "no_trace"]
+    result: Literal["cannot_be_true", "only_a_detail_is_off", "shown_to_be_true", "could_be_true"]
     records: list[str] = Field(default_factory=list)
     reason: str = ""
 
@@ -101,13 +101,13 @@ CLAIMS TO CHECK
 {claims}
 
 For each claim, first name the records that touch it, then say in one short sentence what they show about it, then decide. The records are right. The question is only whether the claim can be true beside them:
-- "false": it cannot. If the records are right, this did not happen, or not in any way like they told it.
-- "slip": the thing itself is so, and only a particular in it is off, the way an honest person misremembers a number, a name or an item.
-- "confirmed": the records show it is so.
-- "no_trace": the records can be right and the claim true as well, or it is about what somebody meant, felt or planned. That nobody else mentions it, or that it is unlikely, belongs here.
+- "cannot_be_true": if the records are right, there is no room for it. It did not happen, or not in any way like they told it.
+- "only_a_detail_is_off": the thing itself is so, and only a particular in it is off, the way an honest person misremembers a number, a name or an item.
+- "shown_to_be_true": the records themselves show it.
+- "could_be_true": the records can be right and the claim true as well, or it is about what somebody meant, felt or planned. That nobody else mentions it, or that it is unlikely, belongs here.
 
 Reply with one JSON object only:
-{{"checks":[{{"id":"C1","records":["R1"],"reason":"","result":"no_trace"}}]}}"""
+{{"checks":[{{"id":"C1","records":["R1"],"reason":"","result":"could_be_true"}}]}}"""
 
 
 class Proof(BaseModel):
@@ -129,17 +129,17 @@ A person will be held to have lied on the strength of this, so look at each once
 Reply with one JSON object only: {{"proofs":[{{"id":"C1","why":"one short sentence","can_still_be_true":true}}]}}"""
 
 
-def _confirm_false(found: dict[str, Check], live: list) -> None:
+STATUS = {"cannot_be_true": "false", "only_a_detail_is_off": "confirmed",
+          "shown_to_be_true": "confirmed", "could_be_true": "no_trace"}
+
+
+def _proven(claims: list, found: dict[str, Check]) -> set[str]:
     """"Disproved" is the most expensive entry there is; it is read twice."""
-    false = [c for c in live if c.id in found and found[c.id].result == "false"]
-    if not false:
-        return
+    if not claims:
+        return set()
     out, _ = llm.work("proof", PROOF.format(pairs="\n\n".join(
-        f"{c.id}: {c.text}\n" + "\n".join(f"  record: {r}" for r in found[c.id].records) for c in false)), Proofs)
-    holds = {p.id.strip() for p in out.proofs if not p.can_still_be_true}
-    for c in false:
-        if c.id not in holds:
-            found[c.id].result = "no_trace"
+        f"{c.id}: {c.text}\n" + "\n".join(f"  record: {r}" for r in found[c.id].records) for c in claims)), Proofs)
+    return {p.id.strip() for p in out.proofs if not p.can_still_be_true}
 
 
 def check_records(case: Case, lines: list[dict], record: Record) -> dict[str, Check]:
@@ -150,18 +150,19 @@ def check_records(case: Case, lines: list[dict], record: Record) -> dict[str, Ch
         records=case.records_text(), talk=numbered(lines),
         claims="\n".join(f"{c.id} (S{c.turn}): {c.text}" for c in live),
     ), Checks)
-    found = {}
-    for k in out.checks:
-        refs = re.findall(r"R(\d+)", " ".join(k.records))
-        k.records = [case.records[int(n) - 1]["description"] for n in refs if 1 <= int(n) <= len(case.records)]
-        if k.result != "no_trace" and not k.records:
-            k.result = "no_trace"       # a finding with no record behind it is no finding
-        if k.result == "slip":
-            k.result = "confirmed"
-        found[k.id.strip()] = k
-    _confirm_false(found, live)
+    found = {k.id.strip(): k for k in out.checks}
     for c in live:
-        c.status = found[c.id].result if c.id in found else "no_trace"
+        k = found.get(c.id)
+        if k:
+            refs = re.findall(r"R(\d+)", " ".join(k.records))
+            k.records = [case.records[int(n) - 1]["description"] for n in refs if 1 <= int(n) <= len(case.records)]
+        # A finding with no record behind it is no finding.
+        c.status = STATUS[k.result] if k and k.records else "no_trace"
+    false = [c for c in live if c.status == "false"]
+    proven = _proven(false, found)
+    for c in false:
+        if c.id not in proven:
+            c.status = "no_trace"
     return found
 
 

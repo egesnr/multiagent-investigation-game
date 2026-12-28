@@ -3,7 +3,7 @@ The record: what each answer does to the suspect's own account, and what that
 costs. A second model call reads the interview beside the investigator and
 only describes; every point is decided here, in code.
 
-The investigator never sees any of this. The player sees the points.
+The investigator sees the notes, never the points. The player sees the points.
 
 RED is settled and never comes off. Only red can end the interview early.
 YELLOW is suspicion. It never convicts anyone in the room; it turns red or
@@ -284,6 +284,7 @@ def second_look(case: Case, lines: list[dict], record: Record) -> list[str]:
 
 class Raise(BaseModel):
     id: str
+    note: Literal["right", "misreads", "not_a_clash"] = "right"
     raised: bool
     words: str = ""
     answer: Literal["explains", "does_not_explain", ""] = ""
@@ -302,11 +303,12 @@ These points do not fit together and are still open. F is something in the inves
 {pairs}
 
 Look only at what the investigator says in {asked} and at the answer right after it. For each point:
+- "note": read the exact words of both sides once more. "right" if they really give different versions of the same thing. "misreads" if the note puts something into the words that is not there, or the two are about different things or different times. "not_a_clash" if it is really about something odd, unproven or against the rules.
 - "raised": did she lay this very point before the suspect, so that the suspect could tell what does not fit? Asking about the same subject is not enough; she has to have said what clashes.
 - "words": the words of hers that do it, copied exactly. "" if she did not.
 - "answer": if she raised it, what the answer did. "explains" if with it both things can now really be true. "does_not_explain" if it denies, repeats, changes the story, passes over it or concedes it.
 
-Reply with one JSON object only: {{"points":[{{"id":"X1","raised":false,"words":"","answer":""}}]}}"""
+Reply with one JSON object only: {{"points":[{{"id":"X1","note":"right","raised":false,"words":"","answer":""}}]}}"""
 
 
 def raised(case: Case, lines: list[dict], record: Record) -> dict[str, tuple[str, int]]:
@@ -324,9 +326,49 @@ def raised(case: Case, lines: list[dict], record: Record) -> dict[str, tuple[str
     found = {}
     for p in out.points:
         turn = next((n for n in asked.values() if quoted(p.words, said[n - 1])), None)
-        if p.raised and turn:
-            found[p.id.strip()] = ("explained" if p.answer == "explains" else "stands", turn)
+        if not p.raised or not turn:
+            continue
+        # Red never comes off, so the note is read once more before it is red.
+        found[p.id.strip()] = ("none" if p.note != "right" else
+                               "explained" if p.answer == "explains" else "stands", turn)
     return found
+
+
+class Retraction(BaseModel):
+    id: str
+    now_says: str = ""
+    says_it_was_not_so: bool
+
+
+class Retractions(BaseModel):
+    claims: list[Retraction] = Field(default_factory=list)
+
+
+RETRACTED = """An interview, D the investigator and S the suspect:
+
+{talk}
+
+Someone thinks the suspect has just given up these earlier claims:
+
+{claims}
+
+For each: what do they say about it now, and is that the same as saying it was not so? Having guessed, not being sure, not being able to explain it, leaving it aside, or telling it differently is not giving it up.
+
+Reply with one JSON object only: {{"claims":[{{"id":"C1","now_says":"","says_it_was_not_so":false}}]}}"""
+
+
+def retracted(lines: list[dict], record: Record, r: Reading) -> set[str]:
+    """A claim that is taken back is not checked against the records any more,
+    so a way out like that has to be a real one."""
+    now = [l["text"] for l in lines if l["who"] == "suspect"][record.read_up_to:]
+    live = {c.id: c for c in record.claims if c.status == "open"}
+    ids = {_ref(t.id, "C"): t.words for t in r.taken_back if any(quoted(t.words, said) for said in now)}
+    ids = {i: w for i, w in ids.items() if i in live}
+    if not ids:
+        return set()
+    out, _ = llm.work("taken back", RETRACTED.format(talk=numbered(lines), claims="\n".join(
+        f'{i}: {live[i].text}\n  words: "{w}"' for i, w in ids.items())), Retractions)
+    return {c.id.strip() for c in out.claims if c.says_it_was_not_so} & set(ids)
 
 
 def quoted(words: str, text: str) -> bool:
@@ -363,7 +405,7 @@ def _ref(text: str, letters: str) -> Optional[str]:
     return m[1] + m[2] if m else None
 
 
-def apply(case: Case, lines: list[dict], record: Record, r: Reading) -> list[str]:
+def apply(case: Case, lines: list[dict], record: Record, r: Reading, back: set[str] = frozenset()) -> list[str]:
     """Put a reading on the record. Anything that points at a line, an item or
     an id that does not exist is dropped. Returns what was dropped, for the log."""
     dropped: list[str] = []
@@ -374,13 +416,9 @@ def apply(case: Case, lines: list[dict], record: Record, r: Reading) -> list[str
         n = int(ref[1:]) if ref else 0
         return n if n in fresh else None
 
-    now = [l["text"] for l in lines if l["who"] == "suspect"][record.read_up_to:]
-    for t in r.taken_back:
-        c = next((c for c in record.claims if c.id == _ref(t.id, "C") and c.status == "open"), None)
-        if c and any(quoted(t.words, said) for said in now):
+    for c in record.claims:
+        if c.id in back and c.status == "open":
             c.status = "withdrawn"
-        else:
-            dropped.append(f"not taken back: {t.id} {t.words}")
 
     for c in r.claims:
         line = _ref(c.line, "S")

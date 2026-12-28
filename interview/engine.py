@@ -116,9 +116,10 @@ class Game:
         try:
             reading, model = rec.read(self.case, lines, new)
             settled = raising.result()
+            back = rec.retracted(lines, new, reading)
         except llm.ModelUnavailable as exc:
             return new, [f"not read yet: {exc}"], "-"
-        dropped = rec.apply(self.case, lines, new, reading)
+        dropped = rec.apply(self.case, lines, new, reading, back)
         for x in new.conflicts:
             if x.id in settled:
                 x.status, x.settled_turn = settled[x.id]
