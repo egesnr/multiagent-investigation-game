@@ -45,6 +45,8 @@ if os.environ.get("STEP") == "2":        # the second fault: she asked again, or
 NV = ("https://integrate.api.nvidia.com/v1", "NVIDIA_API_KEY")
 GO = ("https://generativelanguage.googleapis.com/v1beta/openai/", "GOOGLE_API_KEY")
 GQ = ("https://api.groq.com/openai/v1", "GROQ_API_KEY")
+ZA = ("https://api.z.ai/api/paas/v4", "ZAI_API_KEY")
+OR = ("https://openrouter.ai/api/v1", "OPENROUTER_API_KEY")
 HIGH = {"reasoning_effort": "high"}
 # name: (host, model, settings, calls at once, seconds to wait after each)
 MODELS = {
@@ -53,6 +55,11 @@ MODELS = {
     "helium": (GO, "gemini-4-helium", HIGH, 1, 8),
     "flash3": (GO, "gemini-3-flash-preview", HIGH, 1, 8),
     "gptoss": (GQ, "openai/gpt-oss-120b", HIGH, 1, 16),
+    "qwen4": (NV, "qwen/qwen4-35b-a3b", {}, 2, 0),
+    "glm53flash": (NV, "z-ai/glm-5.3-flash", {}, 2, 0),
+    "glm47flash": (ZA, "glm-4.7-flash", {}, 1, 1),       # the only text models Z.ai gives away
+    "glm45flash": (ZA, "glm-4.5-flash", {}, 1, 1),
+    "glm53": (OR, "z-ai/glm-5.3:free", {}, 1, 4),
 }
 
 

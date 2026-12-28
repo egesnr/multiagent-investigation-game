@@ -1,0 +1,227 @@
+{
+"depot_back/1": [
+"baseline",
+"qwen4",
+"0"
+],
+"depot_back/2": [
+"baseline",
+"glm45flash",
+"0"
+],
+"depot_back/3": [
+"baseline",
+"nemotron",
+"0"
+],
+"depot_back/4": [
+"baseline",
+"glm47flash",
+"0"
+],
+"depot_back/5": [
+"baseline",
+"hydrogen",
+"0"
+],
+"depot_nobody/1": [
+"baseline",
+"hydrogen",
+"0"
+],
+"depot_nobody/2": [
+"baseline",
+"nemotron",
+"0"
+],
+"depot_nobody/3": [
+"baseline",
+"glm47flash",
+"0"
+],
+"depot_nobody/4": [
+"baseline",
+"qwen4",
+"0"
+],
+"depot_nobody/5": [
+"baseline",
+"glm45flash",
+"0"
+],
+"depot_pallets/1": [
+"baseline",
+"nemotron",
+"0"
+],
+"depot_pallets/2": [
+"baseline",
+"hydrogen",
+"0"
+],
+"depot_pallets/3": [
+"baseline",
+"glm45flash",
+"0"
+],
+"depot_pallets/4": [
+"baseline",
+"glm47flash",
+"0"
+],
+"depot_pallets/5": [
+"baseline",
+"qwen4",
+"0"
+],
+"depot_forgot/1": [
+"baseline",
+"glm47flash",
+"0"
+],
+"depot_forgot/2": [
+"baseline",
+"hydrogen",
+"0"
+],
+"depot_forgot/3": [
+"baseline",
+"glm45flash",
+"0"
+],
+"depot_forgot/4": [
+"baseline",
+"qwen4",
+"0"
+],
+"depot_forgot/5": [
+"baseline",
+"nemotron",
+"0"
+],
+"supplier_chair/1": [
+"baseline",
+"glm47flash",
+"0"
+],
+"supplier_chair/2": [
+"baseline",
+"hydrogen",
+"0"
+],
+"supplier_chair/3": [
+"baseline",
+"qwen4",
+"0"
+],
+"supplier_chair/4": [
+"baseline",
+"nemotron",
+"0"
+],
+"supplier_chair/5": [
+"baseline",
+"glm45flash",
+"0"
+],
+"supplier_nordvik/1": [
+"baseline",
+"qwen4",
+"0"
+],
+"supplier_nordvik/2": [
+"baseline",
+"glm45flash",
+"0"
+],
+"supplier_nordvik/3": [
+"baseline",
+"nemotron",
+"0"
+],
+"supplier_nordvik/4": [
+"baseline",
+"hydrogen",
+"0"
+],
+"supplier_lost/1": [
+"baseline",
+"hydrogen",
+"0"
+],
+"supplier_lost/2": [
+"baseline",
+"nemotron",
+"0"
+],
+"supplier_lost/3": [
+"baseline",
+"glm45flash",
+"0"
+],
+"supplier_lost/4": [
+"baseline",
+"qwen4",
+"0"
+],
+"supplier_chair2/1": [
+"baseline",
+"hydrogen",
+"0"
+],
+"supplier_chair2/2": [
+"baseline",
+"qwen4",
+"0"
+],
+"supplier_chair2/3": [
+"baseline",
+"nemotron",
+"0"
+],
+"supplier_chair2/4": [
+"baseline",
+"glm45flash",
+"0"
+],
+"typo_audit/1": [
+"baseline",
+"qwen4",
+"0"
+],
+"typo_audit/2": [
+"baseline",
+"glm45flash",
+"0"
+],
+"typo_audit/3": [
+"baseline",
+"hydrogen",
+"0"
+],
+"typo_audit/4": [
+"baseline",
+"nemotron",
+"0"
+],
+"typo_menu/1": [
+"baseline",
+"qwen4",
+"0"
+],
+"typo_menu/2": [
+"baseline",
+"hydrogen",
+"0"
+],
+"typo_menu/3": [
+"baseline",
+"nemotron",
+"0"
+],
+"typo_menu/4": [
+"baseline",
+"glm45flash",
+"0"
+]
+}
