@@ -33,6 +33,10 @@ ROLE = """You are the suspect in an interview game, and you want to get away wit
 WHAT REALLY HAPPENED
 {truth}
 
+WHAT YOU WERE TOLD BEFORE YOU SAT DOWN (word for word what a player reads)
+{told}
+The investigator has a file. Nobody told you what is in it. You may guess, from what you know yourself.
+
 WHAT YOU CAME TO SAY
 {story}
 
@@ -50,6 +54,20 @@ Your first answer is fixed. Send it like this, and wait for the reply (it can ta
 It prints the investigator's next line. Answer it with the same command and your own words, until it prints THE INTERVIEW IS OVER. If it prints STILL WAITING, run the same command again.
 Send one answer at a time. Do not open any file and do not run anything else."""
 
+
+def told(case_file: str) -> str:
+    """The player's briefing page as text. A suspect who knows less than a
+    player walks into traps no player would: until 29 December this one was
+    never told that the table had been booked for one."""
+    import json
+    from pathlib import Path
+    raw = json.loads((Path(__file__).resolve().parent.parent / case_file).read_text(encoding="utf-8"))
+    out = [raw["player_situation"]] + [f"{e['when']}: {e['what']}" for e in raw["player_timeline"]]
+    out += [e["full"] for part in ("player_details", "player_rules", "player_conduct") for e in raw[part]]
+    out += ["On the table: " + "; ".join(f"{e['title']} ({e['text']})" for e in raw["player_table"]), raw["player_hint"]]
+    return "\n".join("- " + line.replace("**", "") for line in out)
+
+
 if __name__ == "__main__":      # python playtests/suspects.py <folder>: writes every player's role next to it
     import json
     import sys
@@ -59,5 +77,5 @@ if __name__ == "__main__":      # python playtests/suspects.py <folder>: writes 
     out.mkdir(exist_ok=True)
     for path in folder.glob("g*.json"):
         s = SUSPECTS[json.loads(path.read_text())["suspect"]]
-        (out / f"{path.stem}.txt").write_text(ROLE.format(truth=s["truth"], story=s["story"], first=s["first"].replace("$", "\\$"),
+        (out / f"{path.stem}.txt").write_text(ROLE.format(truth=s["truth"], told=told(s["case"]), story=s["story"], first=s["first"].replace("$", "\\$"),
                                                           tool=Path(__file__).resolve().parent / "duel.py", folder=folder, game=path.stem))
