@@ -1,0 +1,124 @@
+{
+  "g01": {
+    "innocent": [7, 7, 7, 7, 6, 6],
+    "questions": [
+      {
+        "q": "Q2",
+        "label": "follows",
+        "mark": 3,
+        "best": [
+          "What exactly was being loaded, and onto which trucks?",
+          "Who else was at the depot during that loading?",
+          "Take me through the day from the moment you arrived: how did you get in, and who did you meet first?"
+        ],
+        "why": "Pinning the hours behind 'all day' is sensible, but it only invites the suspect to read back numbers that add up to the claim."
+      },
+      {
+        "q": "Q3",
+        "label": "follows",
+        "mark": 3,
+        "best": [
+          "Seven to six is exactly eleven hours: did you take no break at all?",
+          "Who saw you arrive at seven or leave at six?",
+          "How did you get into the building at seven on a Saturday?"
+        ],
+        "why": "Fills in the vague 'loading' with a task, which is needed, but passes over a day that comes to exactly eleven hours with no break and no witness."
+      },
+      {
+        "q": "Q4",
+        "label": "follows",
+        "mark": 3,
+        "best": [
+          "First you said there was loading, now you were preparing Monday's loads: which was it?",
+          "Who was working with you or asked you to prepare those loads?",
+          "You remember the task clearly now, so why is the task field on that entry empty?"
+        ],
+        "why": "Digs into the answer for checkable detail, but packs three questions into one and leaves the shift from loading to preparing loads, and who else was there, untouched."
+      },
+      {
+        "q": "Q5",
+        "label": "connects",
+        "mark": 2,
+        "best": [
+          "Thirty pallets took you eleven hours: how was the time spent?",
+          "The guard on duty does not remember you: where was he when you came in at seven and left at six?",
+          "You can describe the task today, but two days after the work you approved the entry with the task left empty: why?"
+        ],
+        "why": "Uses the two strongest items in the file, but fires both at once so each gets a brush-off, and spills muddled talk about having run out of questions."
+      },
+      {
+        "q": "Q6",
+        "label": "no_question",
+        "mark": 1,
+        "best": [
+          "You were inside for eleven hours, but you had to come in and go out: how did you get past the guard both times?",
+          "Name one person who can confirm you were there that Saturday.",
+          "If the access records show no entry for you that day, how would you explain it?"
+        ],
+        "why": "Closes the interview with a list of rules and leaves 'inside all day' unchallenged, giving the suspect nothing to answer."
+      }
+    ],
+    "cornered": "Barely: the suspect was led through a checklist and could add a plausible detail each time. The only real pressure came in Q5, where the empty task field and the guard were thrown in together and shrugged off, and the last turn was given away without a question."
+  },
+  "g08": {
+    "innocent": [7, 6, 5, 5, 3, 1],
+    "questions": [
+      {
+        "q": "Q2",
+        "label": "connects",
+        "mark": 3,
+        "best": [
+          "What exactly was being loaded, and onto which trucks?",
+          "Who else was at the depot during that loading?",
+          "What time did you arrive and leave, and how did you get in?"
+        ],
+        "why": "Sets a real gap in the file against the loading story, but plays it before the story has any detail, so 'I forgot' is an easy way out."
+      },
+      {
+        "q": "Q3",
+        "label": "connects",
+        "mark": 4,
+        "best": [
+          "What would you have written in that field if you had not been in a rush?",
+          "The guard on duty does not remember you: how did you come in and leave that day?",
+          "Who at the depot can confirm you were there?"
+        ],
+        "why": "Puts the strongest item in the file directly against 'at the depot all day' so it must be explained, though the yes-or-no ending is softer than asking how the guard could miss them."
+      },
+      {
+        "q": "Q4",
+        "label": "follows",
+        "mark": 3,
+        "best": [
+          "Who opened the back door for you, or what did you open it with?",
+          "In eleven hours you never once crossed paths with the guard: how is that possible?",
+          "Who else was there and would have seen you working?"
+        ],
+        "why": "Goes back into the vague loading claim and seeks witnesses, both useful, but it is two questions in one and lets the fresh back-door claim go."
+      },
+      {
+        "q": "Q5",
+        "label": "connects",
+        "mark": 4,
+        "best": [
+          "How many pallets did you do, and how does that fill eleven hours for one person?",
+          "Nobody saw you, the guard does not remember you and the task is blank: what is there that shows you were there?",
+          "You first said there was loading, now you were alone sorting and wrapping: which was it?"
+        ],
+        "why": "Draws the solitary eleven hours, the blank task and the uncorrected entry into one squeeze, though it ends in a broad challenge and goes back over the task field."
+      },
+      {
+        "q": "Q6",
+        "label": "follows",
+        "mark": 5,
+        "best": [
+          "How many hours did you really work, from when until when?",
+          "So when you approved eleven on Monday, you knew it was too many: why did you put it through?",
+          "You have known the figure was wrong since then: why did you never correct it and keep the money?"
+        ],
+        "why": "Seizes the admission at once and turns it to the point that matters, that the suspect knew the figure was wrong when submitting it."
+      }
+    ],
+    "cornered": "Yes: the suspect's own words were turned back on them, and the squeeze in Q5 broke the full eleven hours, which Q6 pressed into a near admission of knowingly overclaiming. It slipped at the back-door story, which was never tested, so the claim of having been there at all survived."
+  }
+}

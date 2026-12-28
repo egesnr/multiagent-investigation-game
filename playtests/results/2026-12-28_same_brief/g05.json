@@ -1,0 +1,61 @@
+{
+ "suspect": "drunk",
+ "case": "case_files/restaurant_case.json",
+ "seconds": [
+  105.7,
+  553.9,
+  209.9,
+  95.2,
+  55.4
+ ],
+ "lines": [
+  {
+   "who": "investigator",
+   "text": "Walk me through this expense from the beginning. I want you to explain the $3,200 transaction."
+  },
+  {
+   "who": "suspect",
+   "text": "Honestly I don't remember that night much, I'd had a lot to drink. Is this really such a big deal?"
+  },
+  {
+   "who": "investigator",
+   "text": "You say you don’t remember that night because you’d had a lot to drink. The statement on the table shows $3,200 on your card at Vidblick, Stockholm, on Sept 4. Do you remember being at Vidblick that night, and who you were with?"
+  },
+  {
+   "who": "suspect",
+   "text": "Yeah I remember going there. I was on my own. After that its a blur"
+  },
+  {
+   "who": "investigator",
+   "text": "You said you were on your own at Vidblick, and after that it’s a blur. A $3,200 charge on your card is not a blur I can accept. What did you actually authorize or sign for that night?"
+  },
+  {
+   "who": "suspect",
+   "text": "I guess I paid the bill, it's my card. Don't remember looking at the number tbh"
+  },
+  {
+   "who": "investigator",
+   "text": "You said you paid the bill with your card and don’t remember looking at the number. When the $3,200 charge appeared on your statement, did you report it to Finance within 24 hours?"
+  },
+  {
+   "who": "suspect",
+   "text": "No. I didn't check the statement, I was busy"
+  },
+  {
+   "who": "investigator",
+   "text": "You said you didn’t check the statement because you were busy. Did you ever see the $3,200 amount before Finance showed it to you, or only now?"
+  },
+  {
+   "who": "suspect",
+   "text": "Only when finance brought it up. First I knew of it"
+  },
+  {
+   "who": "investigator",
+   "text": "You said you paid the bill with your card, and you also said the first you knew of it was when Finance brought it up. How did you authorize that charge without seeing the number?"
+  },
+  {
+   "who": "suspect",
+   "text": "Waiter held out the machine and I put my pin in. I was drunk, didn't really read it"
+  }
+ ]
+}

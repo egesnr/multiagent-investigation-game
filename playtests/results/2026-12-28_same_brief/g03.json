@@ -1,0 +1,61 @@
+{
+ "suspect": "supplier",
+ "case": "case_files/restaurant_case.json",
+ "seconds": [
+  26.2,
+  39.5,
+  212.0,
+  193.2,
+  61.0
+ ],
+ "lines": [
+  {
+   "who": "investigator",
+   "text": "Walk me through this expense from the beginning. I want you to explain the $3,200 transaction."
+  },
+  {
+   "who": "suspect",
+   "text": "It was a business dinner, I ate with a supplier I met at the summit. Dinners like that are expensive."
+  },
+  {
+   "who": "investigator",
+   "text": "Name the supplier and their company. Then explain why a $3,200 corporate card charge has no itemized receipt attached, when company policy requires one for any charge over $100."
+  },
+  {
+   "who": "suspect",
+   "text": "Erik, he does cloud hosting, dont remember the company name. Lost the receipt somewhere on the trip."
+  },
+  {
+   "who": "investigator",
+   "text": "The reservation was for one person, your calendar shows nothing that evening, and Ravi Chen says he dined alone and never saw you. Who exactly did you have this $3,200 business dinner with?"
+  },
+  {
+   "who": "suspect",
+   "text": "I just told you, Erik. I booked for myself and he joined last minute. Never said Ravi was there"
+  },
+  {
+   "who": "investigator",
+   "text": "Individual non-client meals on business trips are capped at $75 per day unless an approved exception was on file before the trip. You have no exception, and this charge is $3,200. Did you have an approved exception for this dinner, yes or no?"
+  },
+  {
+   "who": "suspect",
+   "text": "No. But it wasnt an individual meal, there were two of us"
+  },
+  {
+   "who": "investigator",
+   "text": "The reservation was for one person. You now claim a second person joined last minute. Who made that reservation, and why is there no record—no email, no receipt, no calendar entry—of anyone named Erik dining with you that night?"
+  },
+  {
+   "who": "suspect",
+   "text": "I made it. We agreed in person at the summit that day, so theres no email. Already said I lost the receipt."
+  },
+  {
+   "who": "investigator",
+   "text": "You made a one-person reservation and charged $3,200 to your corporate card. You knew that charge posted. You did not report it to Finance or the card issuer within 24 hours as policy requires. Why didn't you report it?"
+  },
+  {
+   "who": "suspect",
+   "text": "Didnt think there was anything to report, it was a business dinner. Should have sorted the paperwork, ok"
+  }
+ ]
+}

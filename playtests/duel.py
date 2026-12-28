@@ -8,12 +8,12 @@ then read by a judge who does not know which engine it was.
     python playtests/duel.py sheet <folder> <suspect>             both games of one suspect, unnamed, for the judge
 
 Games have numbers; which engine plays which is only in <folder>.key.json,
-next to the folder and not in it. Five questions after the opening.
+next to the folder and not in it. A game stops after five questions, but the
+investigator is told the real number, eight, so she does not play for the end.
 """
 
 import contextlib
 import json
-import os
 import random
 import sys
 import time
@@ -23,7 +23,6 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 QUESTIONS = 5
-os.environ["TEST_QUESTIONS"] = str(QUESTIONS + 1)
 
 
 def _load(path: Path):

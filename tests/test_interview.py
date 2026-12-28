@@ -47,7 +47,7 @@ def test_she_gets_the_conversation_as_a_chat_and_nothing_else_about_the_game():
     _, _, seen = play(["one", "two"], [LIE, {}])
     system, chat = seen["dana"][1][0], seen["dana"][1][1:]
     assert [m["role"] for m in chat] == ["user", "assistant", "user", "assistant", "user"]
-    assert chat[-1]["content"] == "two" and "7 questions left" not in system["content"]
+    assert chat[-1]["content"] == "two" and "question 3 of 8" in system["content"]
     assert "a waiter's mistake" not in system["content"]
 
 

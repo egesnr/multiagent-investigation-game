@@ -1,0 +1,124 @@
+{
+  "g02": {
+    "innocent": [6, 4, 4, 4, 3, 2],
+    "questions": [
+      {
+        "q": "Q2",
+        "label": "follows",
+        "mark": 4,
+        "best": [
+          "When exactly did the amount first seem high to you, and what were you looking at?",
+          "What did you do once you noticed it was high?",
+          "If you thought it was a mistake, what did you expect the bill to be?"
+        ],
+        "why": "Picks up his own words and turns them into an admission that he noticed and stayed silent, though it is closed and does not pin down when he noticed."
+      },
+      {
+        "q": "Q3",
+        "label": "repeats",
+        "mark": 1,
+        "best": [
+          "It slipped your mind for three weeks: what reminded you, if anything did?",
+          "When on that trip did you notice the amount, at the table or later?",
+          "What did you order that night, and what did you think it would cost?"
+        ],
+        "why": "Leads with the 'why not' he had just answered, then tacks on two unrelated questions, so he can simply say 'like I said'."
+      },
+      {
+        "q": "Q4",
+        "label": "connects",
+        "mark": 4,
+        "best": [
+          "Which client was on that call, and at what time?",
+          "Your calendar and itinerary show nothing that evening: who can confirm that call?",
+          "You call it a normal dinner: what is normal about $3,200 for one person?"
+        ],
+        "why": "Sets the empty calendar against the client call he had just mentioned, but leaves an easy way out because it does not ask for a name or a time."
+      },
+      {
+        "q": "Q5",
+        "label": "jumps",
+        "mark": 3,
+        "best": [
+          "Which client rang you, and would your phone show the call?",
+          "You called this a normal dinner for one: what did you eat and drink that came to $3,200?",
+          "You noticed the amount was high: what did you see, and when?"
+        ],
+        "why": "Drops the unverified client call for the meal cap; the size of the bill is a real pressure point, but 'how do you justify' invites opinion rather than detail."
+      },
+      {
+        "q": "Q6",
+        "label": "connects",
+        "mark": 3,
+        "best": [
+          "You say some wine but not that much: which wine, how many bottles, and what total did you expect?",
+          "You paid at the table: what figure was on the bill or terminal when you approved it?",
+          "You knew it was over the cap and knew it looked high: why is there no receipt or note?"
+        ],
+        "why": "Sets his denial of the amount against the exact charge and gets at authorization, but packs in whether he ate there, which he had already said, and passes over the wine."
+      }
+    ],
+    "cornered": "Partly: he was brought to admit that he noticed the high amount, reported nothing, dined alone over the cap and paid by card himself. It slipped away where the client call, the wine and the moment he saw the total were never pinned down, so 'not that much' and 'only saw it later' still stand as loose exits."
+  },
+  "g04": {
+    "innocent": [6, 6, 6, 6, 5, 5],
+    "questions": [
+      {
+        "q": "Q2",
+        "label": "follows",
+        "mark": 4,
+        "best": [
+          "When did you first notice the amount was high?",
+          "What did you do when you noticed it?",
+          "What did you expect that dinner to cost?"
+        ],
+        "why": "Goes straight to when he noticed, which is the key point, but the second half assumes the answer and packs in another question."
+      },
+      {
+        "q": "Q3",
+        "label": "connects",
+        "mark": 3,
+        "best": [
+          "You paid at the table that night: what amount did you see on the bill?",
+          "What did you order, and roughly what did you think it cost?",
+          "Once the audit email came and it looked wrong, what did you do about it?"
+        ],
+        "why": "Uses his admission of the dinner to test his claim of not knowing, but largely re-asks what he knew before the email instead of going to the moment of payment."
+      },
+      {
+        "q": "Q4",
+        "label": "repeats",
+        "mark": 1,
+        "best": [
+          "You paid by card there: what did the bill or terminal say?",
+          "If you did not know it was $3,200, what did you think you were paying?",
+          "Tell me what you ate and drank that evening."
+        ],
+        "why": "Claims a contradiction he had already resolved in A2 by saying he first noticed when the audit email came."
+      },
+      {
+        "q": "Q5",
+        "label": "connects",
+        "mark": 5,
+        "best": [
+          "What amount did the terminal show when you approved it?",
+          "Did they bring you a bill, and where is that receipt now?",
+          "What did you have that evening, and what did you expect it to cost?"
+        ],
+        "why": "Holds his own statement that he paid by card against his claim not to know the amount, at the one moment he must have been shown it."
+      },
+      {
+        "q": "Q6",
+        "label": "repeats",
+        "mark": 1,
+        "best": [
+          "You say it must have shown something: what amount did you think you were approving?",
+          "What did you order that night, dish by dish and bottle by bottle?",
+          "You were handed a bill for one person: what happened to the receipt?"
+        ],
+        "why": "Presses the same false contradiction a third time and lets go of the concession that the terminal must have shown an amount."
+      }
+    ],
+    "cornered": "Only briefly: the terminal question made him concede that an amount must have been shown and that he entered his PIN without checking. It slipped away because two questions chased a contradiction he had already explained, while what he ordered, what he expected to pay and the missing receipt were never raised."
+  }
+}

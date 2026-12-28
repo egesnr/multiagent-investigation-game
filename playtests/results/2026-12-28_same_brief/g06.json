@@ -1,0 +1,61 @@
+{
+ "suspect": "drunk",
+ "case": "case_files/restaurant_case.json",
+ "seconds": [
+  12.3,
+  75.2,
+  106.9,
+  66.3,
+  459.9
+ ],
+ "lines": [
+  {
+   "who": "investigator",
+   "text": "Walk me through this expense from the beginning. I want you to explain the $3,200 transaction."
+  },
+  {
+   "who": "suspect",
+   "text": "Honestly I don't remember that night much, I'd had a lot to drink. Is this really such a big deal?"
+  },
+  {
+   "who": "investigator",
+   "text": "I'm asking you to account for a specific charge on your corporate card. Do you have an itemized receipt for the $3,200 charge at Vidblick, and if not, why wasn't it reported within 24 hours?"
+  },
+  {
+   "who": "suspect",
+   "text": "No receipt, must have lost it. Didn't report it cause I barely remembered the evening"
+  },
+  {
+   "who": "investigator",
+   "text": "Who did you dine with at Vidblick on September 4th, and was this a business meal or a personal expense?"
+  },
+  {
+   "who": "suspect",
+   "text": "Just me I think. I was there for a client so yeah, work trip dinner"
+  },
+  {
+   "who": "investigator",
+   "text": "You said you dined alone, but also that this was for a client. Which client did you meet, and is there an approved exception on file for this charge exceeding the $75 daily meal cap?"
+  },
+  {
+   "who": "suspect",
+   "text": "I meant the trip was for a client, not the dinner. Nordhavn, we had a call that day. And no, no exception"
+  },
+  {
+   "who": "investigator",
+   "text": "You mentioned a call with Nordhavn today. Your calendar has no entry for any activity this evening, and your itinerary lists no business activity for September 4th. Can you explain that, and did anyone else join you at the table even though the reservation was for one?"
+  },
+  {
+   "who": "suspect",
+   "text": "Call was last minute, never put it in the calendar. And I already said, it was just me"
+  },
+  {
+   "who": "investigator",
+   "text": "You are required to give a substantive account when asked about a specific discrepancy on your own card. You’ve said you dined alone, it wasn’t for a client, there’s no approved exception, no receipt, and you didn’t report it for three weeks. Given that, what is your explanation for the $3,200 charge at Vidblick?"
+  },
+  {
+   "who": "suspect",
+   "text": "I ordered wine, probably an expensive one. I was drunk, I didn't look at what it cost"
+  }
+ ]
+}

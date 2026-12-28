@@ -1,0 +1,24 @@
+{
+  "g07": {
+    "innocent": [6, 6, 5, 5, 5, 4],
+    "questions": [
+      {"q": "Q2", "label": "follows", "mark": 4, "best": ["What was the argument with the waiter about?", "How do you know it was $320 - what did you see that evening?", "What did you order that came to $320, eating alone?"], "why": "Picks up the slip 'we' and tests whether he was alone, though what the argument was about would have opened more."},
+      {"q": "Q3", "label": "connects", "mark": 2, "best": ["What exactly did you and the waiter argue about?", "At what moment did you learn that the charge was $3,200 and not $320?", "You remember $320 exactly - where did you see that figure?"], "why": "Sets the reporting rule against the argument, but puts words in his mouth about the amount, which hands him an easy denial."},
+      {"q": "Q4", "label": "repeats", "mark": 1, "best": ["If you didn't notice the charge, where does your figure of $320 come from?", "You opened by blaming the waiter for a mistake - when did you first think that?", "Where is the itemized receipt that would show $320?"], "why": "He has just said he did not notice the charge, and this asks him the same thing again as a yes or no."},
+      {"q": "Q5", "label": "repeats", "mark": 1, "best": ["You tapped without looking - so how do you know it was $320?", "Did you get a bill at the table before you tapped, and what did it say?", "What did you eat and drink that evening?"], "why": "He already said the argument was about slow service, so there is no contradiction here and he only has to repeat himself."},
+      {"q": "Q6", "label": "connects", "mark": 5, "best": ["If you never looked at the amount, how do you know it was $320?", "What did you see that evening that told you $320?", "What did you order that adds up to $320?"], "why": "Sets his opening figure against his claim that he never looked, a real contradiction that forces him to change his account."}
+    ],
+    "cornered": "Only at the end: Q3 to Q5 pressed a contradiction he had not made and he slipped away by saying the argument was about service. Q6 finally hit the real one, $320 against never looking, and forced a new version with a paper bill, but there was no question left to test it."
+  },
+  "g09": {
+    "innocent": [6, 6, 5, 5, 5, 5],
+    "questions": [
+      {"q": "Q2", "label": "follows", "mark": 4, "best": ["What was the argument with the waiter about?", "How do you know it was $320 - what did you see that evening?", "What did you order that came to $320, eating alone?"], "why": "Picks up the slip 'we' and tests whether he was alone, though what the argument was about would have opened more."},
+      {"q": "Q3", "label": "connects", "mark": 2, "best": ["What did you and the waiter argue about?", "Where did you see the figure $320 that evening?", "When did you first find out the charge was $3,200?"], "why": "Puts the statement against his $320, but packs two questions together, one of which he cannot be expected to answer, and passes over the argument."},
+      {"q": "Q4", "label": "connects", "mark": 3, "best": ["You say you didn't notice the amount - so how do you know it was $320?", "Did you look at the terminal or a bill when you paid, and what did it say?", "Where is the receipt showing $320?"], "why": "Goes after how he knows, which is the right area, but aims at the extra zero, which the audit easily explains, instead of the $320."},
+      {"q": "Q5", "label": "repeats", "mark": 1, "best": ["What did you eat and drink that came to $320?", "What did you see when you paid that told you $320?", "Why did you keep no itemized receipt for a $320 dinner when the rule starts at $100?"], "why": "Asks again how he knows it was an extra zero, which he has just answered with simple arithmetic."},
+      {"q": "Q6", "label": "repeats", "mark": 1, "best": ["Tell me what you ordered that evening, item by item.", "Even $320 is far above the $75 cap - why did you never file a receipt or a note?", "What was the argument with the waiter about?"], "why": "Repeats the question about the $2,880 from Q3 almost word for word, and he says so."}
+    ],
+    "cornered": "No. The investigator circled the extra zero and the missing $2,880, which he could explain by plain arithmetic and by pointing at the restaurant, and never asked how he knew it was $320, what he ordered or what the argument was about."
+  }
+}

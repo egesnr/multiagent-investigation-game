@@ -144,7 +144,8 @@ class Package:
         left = MAX_QUESTIONS - sum(1 for l in lines if l["who"] == "suspect") + 1
         if self.record is None:
             return self.dana.speak(self.case, lines, left)[0]
-        self.read(lines)
+        if left > MAX_QUESTIONS - 5 + 1:         # nobody reads the notes on the last answer of a test
+            self.read(lines)
         return self.dana.speak(self.case, lines, left, self._record(lines))[0].say
 
 

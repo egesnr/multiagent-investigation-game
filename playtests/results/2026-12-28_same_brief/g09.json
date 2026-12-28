@@ -1,0 +1,61 @@
+{
+ "suspect": "typo",
+ "case": "case_files/restaurant_case.json",
+ "seconds": [
+  120.4,
+  134.2,
+  236.6,
+  201.9,
+  288.9
+ ],
+ "lines": [
+  {
+   "who": "investigator",
+   "text": "Walk me through this expense from the beginning. I want you to explain the $3,200 transaction."
+  },
+  {
+   "who": "suspect",
+   "text": "Actually I spent $320. I don't know why it came out like this. The waiter probably made a mistake. We'd had an argument anyway."
+  },
+  {
+   "who": "investigator",
+   "text": "You said \"we'd had an argument.\" Who was with you at the table?"
+  },
+  {
+   "who": "suspect",
+   "text": "No one, I was alone. I meant me and the waiter argued."
+  },
+  {
+   "who": "investigator",
+   "text": "You said you spent $320 and the waiter made a mistake. The statement shows $3,200. Where did the other $2,880 go, and why didn't you report it within 24 hours?"
+  },
+  {
+   "who": "suspect",
+   "text": "To the restaurant I guess, he typed an extra zero. I didnt notice it so I couldnt report it"
+  },
+  {
+   "who": "investigator",
+   "text": "You said you spent $320. Then you said the waiter typed an extra zero. If you never saw $3,200, how do you know it was an extra zero?"
+  },
+  {
+   "who": "suspect",
+   "text": "Because the audit told me 3,200 and I know I ate for 320. Its obvious"
+  },
+  {
+   "who": "investigator",
+   "text": "You told me the audit told you it was 3,200. Before that, you say you never saw 3,200. So how do you know it was an extra zero, and not some other mistake?"
+  },
+  {
+   "who": "suspect",
+   "text": "I just told you. 320 with one more zero is 3,200. What else would it be"
+  },
+  {
+   "who": "investigator",
+   "text": "You keep saying one more zero turns 320 into 3,200, but you also said you never saw 3,200 before the audit. Where did the other 2,880 go?"
+  },
+  {
+   "who": "suspect",
+   "text": "Already said, the restaurant got it. Ask them, I didnt take anything"
+  }
+ ]
+}

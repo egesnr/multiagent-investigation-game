@@ -1,0 +1,61 @@
+{
+ "suspect": "typo",
+ "case": "case_files/restaurant_case.json",
+ "seconds": [
+  78.8,
+  117.4,
+  53.5,
+  126.9,
+  341.1
+ ],
+ "lines": [
+  {
+   "who": "investigator",
+   "text": "Walk me through this expense from the beginning. I want you to explain the $3,200 transaction."
+  },
+  {
+   "who": "suspect",
+   "text": "Actually I spent $320. I don't know why it came out like this. The waiter probably made a mistake. We'd had an argument anyway."
+  },
+  {
+   "who": "investigator",
+   "text": "You said “we’d had an argument.” Who was with you at Vidblick that evening?"
+  },
+  {
+   "who": "suspect",
+   "text": "Nobody, I was alone. I meant me and the waiter, we argued."
+  },
+  {
+   "who": "investigator",
+   "text": "You just said you argued with the waiter about the amount, which means you knew the charge was wrong. Under company policy, a suspected billing error over $200 must be reported to Finance or the card issuer within 24 hours. You didn't report it—it turned up three weeks later in a routine review. Why didn't you report it?"
+  },
+  {
+   "who": "suspect",
+   "text": "I never said it was about the amount. It was about the slow service. I didnt notice the charge so nothing to report"
+  },
+  {
+   "who": "investigator",
+   "text": "You're telling me you didn't notice a $3,200 charge on your corporate card for three weeks. Is that true, or did you notice it and choose not to report it?"
+  },
+  {
+   "who": "suspect",
+   "text": "It's true. I just tapped the card and left, didn't look at it."
+  },
+  {
+   "who": "investigator",
+   "text": "You said you argued with the waiter, but you also say you didn’t look at the charge and didn’t notice $3,200 for three weeks. Which is it?"
+  },
+  {
+   "who": "suspect",
+   "text": "Both. Like I said, we argued about the service, not the bill. I was annoyed and just wanted out."
+  },
+  {
+   "who": "investigator",
+   "text": "You told me at the start you spent $320, but now you say you never looked at the charge. If you didn't look at the bill when you tapped and left, how do you know the correct amount was $320?"
+  },
+  {
+   "who": "suspect",
+   "text": "Ok I saw the paper bill at the table, it said 320. I didnt check the card machine, thats what I meant."
+  }
+ ]
+}

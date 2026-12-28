@@ -11,10 +11,11 @@ your answer ──┬──> Dana     case file + policy + goal + the interview 
               └──> scorer   what did this answer do? ──> points, decided in code
 ```
 
-Two model calls, side by side. Dana's prompt says what she holds and that she should ask her next question. It has no advice on how to think or what to ask, and she sees no notes and no points.
+Two model calls, side by side. Dana gets the brief in `interview/brief.py`: what she holds, the rules of the game and its goal. The same file is on the `challenger` branch, so engines differ in how they work and never in what they know. Then she is told to ask her next question. It has no advice on how to think or what to ask, and she sees no notes and no points.
 
 | File | What it does |
 |---|---|
+| `interview/brief.py` | what every investigator is told, the same in all engines |
 | `interview/dana.py` | the investigator, one plain prompt |
 | `interview/score.py` | the scorer, every point value, the ending |
 | `interview/engine.py` | the game loop |

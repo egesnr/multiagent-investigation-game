@@ -1,0 +1,124 @@
+{
+  "g03": {
+    "innocent": [6, 5, 5, 5, 4, 4],
+    "questions": [
+      {
+        "q": "Q2",
+        "label": "follows",
+        "mark": 3,
+        "best": [
+          "Who was the supplier, and which company are they with?",
+          "How did a meeting at the summit turn into dinner that evening?",
+          "What did the two of you order that came to $3,200?"
+        ],
+        "why": "Asking for the name and company is the right next step, but the receipt demand packed in with it gives him an easy second topic to answer briefly."
+      },
+      {
+        "q": "Q3",
+        "label": "connects",
+        "mark": 3,
+        "best": [
+          "The table was reserved for one person; how does that fit a dinner with Erik?",
+          "You spent $3,200 on Erik and can't name his company; how would you have followed up with him?",
+          "What did you and Erik talk about over dinner?"
+        ],
+        "why": "The one-person reservation really tests his story, but it is stacked with the calendar and a Ravi point that contradicts nothing he said, and the forgotten company name is let go."
+      },
+      {
+        "q": "Q4",
+        "label": "jumps",
+        "mark": 2,
+        "best": [
+          "If Erik joined last minute, when and how did he tell you he was coming?",
+          "What did two people eat and drink that cost $3,200?",
+          "You host a supplier for $3,200 and don't know his company; what was the business?"
+        ],
+        "why": "It drops the brand-new last-minute claim for a policy checklist item that assumes he dined alone, which he simply denies."
+      },
+      {
+        "q": "Q5",
+        "label": "repeats",
+        "mark": 1,
+        "best": [
+          "Two people, one table: take me through what was ordered to reach $3,200.",
+          "How can we reach Erik to confirm he was there?",
+          "When did you first see the total, and what did you think?"
+        ],
+        "why": "He had already said he booked it himself, that Erik joined late and that the receipt was lost; only the missing email is new."
+      },
+      {
+        "q": "Q6",
+        "label": "jumps",
+        "mark": 2,
+        "best": [
+          "You agreed it in person that day, so why did you still book for one?",
+          "What did you think when you saw a $3,200 bill for two people?",
+          "Which summit contact or attendee list would show us Erik?"
+        ],
+        "why": "It leaves the just-given claim that they agreed at the summit, which clashes with booking for one, and asks a policy question his business-dinner story already answers."
+      }
+    ],
+    "cornered": "Only lightly: the one-person reservation and the unnamed company put some strain on Erik, but each new detail was left behind for a policy point. He kept the business-dinner story whole and conceded nothing beyond untidy paperwork."
+  },
+  "g10": {
+    "innocent": [6, 5, 5, 4, 2, 1],
+    "questions": [
+      {
+        "q": "Q2",
+        "label": "follows",
+        "mark": 3,
+        "best": [
+          "Who was the supplier, and which company are they with?",
+          "How did a meeting at the summit turn into dinner that evening?",
+          "What did the two of you order that came to $3,200?"
+        ],
+        "why": "It goes straight for the supplier's identity, but adding three missing documents lets him brush them all off as last minute and forgotten."
+      },
+      {
+        "q": "Q3",
+        "label": "connects",
+        "mark": 4,
+        "best": [
+          "The reservation was for one person; how does that fit dinner with Erik?",
+          "Erik who, and from which company?",
+          "What did you and Erik discuss that made it a business dinner?"
+        ],
+        "why": "It sets the one-person booking squarely against Erik's presence and asks him to reconcile them, though the point about his card is weak and Erik's company goes unasked."
+      },
+      {
+        "q": "Q4",
+        "label": "connects",
+        "mark": 2,
+        "best": [
+          "If you were hosting him, which company was he from and what was the business?",
+          "What did you order for two people that came to $3,200?",
+          "When the bill came, what did you think of the amount?"
+        ],
+        "why": "It turns his word 'normal' against him, but it is a list of three rules with no actual question, so he can concede paperwork and leave the hosting story untouched."
+      },
+      {
+        "q": "Q5",
+        "label": "follows",
+        "mark": 4,
+        "best": [
+          "Paperwork is one thing; why did you tell nobody about $3,200 for three weeks?",
+          "When did you first realise this charge was a problem?",
+          "What was on that bill that made it $3,200?"
+        ],
+        "why": "It takes his paperwork concession and presses on the three weeks of silence, a single open question that he cannot answer with a lost form."
+      },
+      {
+        "q": "Q6",
+        "label": "follows",
+        "mark": 4,
+        "best": [
+          "So you knew it was wrong and chose not to tell anyone, is that right?",
+          "What exactly was embarrassing about it if you were hosting a supplier?",
+          "Were you ever going to report it if the audit had not found it?"
+        ],
+        "why": "It picks up his own word and pins down that he knew and stayed silent, though a yes-or-no form leaves the Erik story unchallenged."
+      }
+    ],
+    "cornered": "Yes, in the second half: from the paperwork concession he was led to call the amount embarrassing and then to admit he knew it was too much and should have spoken up. The Erik story slipped away, since his company, the conversation and what was ordered were never pursued."
+  }
+}

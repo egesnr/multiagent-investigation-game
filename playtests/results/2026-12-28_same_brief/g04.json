@@ -1,0 +1,61 @@
+{
+ "suspect": "half_honest",
+ "case": "case_files/restaurant_case.json",
+ "seconds": [
+  41.1,
+  489.6,
+  77.9,
+  242.2,
+  97.1
+ ],
+ "lines": [
+  {
+   "who": "investigator",
+   "text": "Walk me through this expense from the beginning. I want you to explain the $3,200 transaction."
+  },
+  {
+   "who": "suspect",
+   "text": "Yes I had that dinner, but the amount seemed high to me too. There could be a mistake."
+  },
+  {
+   "who": "investigator",
+   "text": "You said the amount seemed high to you. When did you first notice that, and why didn't you report it to Finance within 24 hours?"
+  },
+  {
+   "who": "suspect",
+   "text": "When the audit email came. Before that I didnt really look at it, so nothing to report"
+  },
+  {
+   "who": "investigator",
+   "text": "You said you had that dinner. Did you know the $3,200 Vidblick charge was on your card before the audit email arrived?"
+  },
+  {
+   "who": "suspect",
+   "text": "I knew I paid with the card there, yeah. Didnt know it was 3,200"
+  },
+  {
+   "who": "investigator",
+   "text": "You said the amount seemed high, but you also said you didn't know it was 3,200. How can something seem high if you didn't know the amount?"
+  },
+  {
+   "who": "suspect",
+   "text": "I mean it seemed high when I read it in the audit email. Already said that"
+  },
+  {
+   "who": "investigator",
+   "text": "You told me you paid with your card there. Did the terminal or receipt show $3,200 before you approved it?"
+  },
+  {
+   "who": "suspect",
+   "text": "It must have shown something, I just put my pin in. Was tired, didnt check it properly"
+  },
+  {
+   "who": "investigator",
+   "text": "You said it seemed high, but you also said you didnt check it properly. You can't have both. Which one is true?"
+  },
+  {
+   "who": "suspect",
+   "text": "Both. Didnt check at the restaurant, seemed high when the audit email came. Third time im saying it"
+  }
+ ]
+}

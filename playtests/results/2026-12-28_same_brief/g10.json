@@ -1,0 +1,61 @@
+{
+ "suspect": "supplier",
+ "case": "case_files/restaurant_case.json",
+ "seconds": [
+  239.9,
+  231.5,
+  211.8,
+  89.9,
+  298.6
+ ],
+ "lines": [
+  {
+   "who": "investigator",
+   "text": "Walk me through this expense from the beginning. I want you to explain the $3,200 transaction."
+  },
+  {
+   "who": "suspect",
+   "text": "It was a business dinner, I ate with a supplier I met at the summit. Dinners like that are expensive."
+  },
+  {
+   "who": "investigator",
+   "text": "You said it was a business dinner with a supplier you met at the summit. Which supplier was it? And why is there no calendar entry, no itemized receipt, and no exception on file for it?"
+  },
+  {
+   "who": "suspect",
+   "text": "Guy called Erik. It was last minute so no calendar entry, and I just forgot the paperwork"
+  },
+  {
+   "who": "investigator",
+   "text": "You said you ate with Erik, but the reservation was for one person and only your card was charged. How can both be true?"
+  },
+  {
+   "who": "suspect",
+   "text": "I booked for myself, then he joined me. I was hosting so I paid, thats normal"
+  },
+  {
+   "who": "investigator",
+   "text": "You called paying \"normal.\" But an individual meal over $75 needs an exception, anything over $100 needs an itemized receipt, and you never reported it within 24 hours. That is not normal."
+  },
+  {
+   "who": "suspect",
+   "text": "Yeah ok, fair. I messed up the paperwork"
+  },
+  {
+   "who": "investigator",
+   "text": "You kept quiet about a $3,200 charge on your own card for three weeks until the audit found it. Why didn't you report it within twenty-four hours as policy requires?"
+  },
+  {
+   "who": "suspect",
+   "text": "Was travelling, got busy, then honestly the amount was embarrassing so I kept putting it off"
+  },
+  {
+   "who": "investigator",
+   "text": "You said the amount was embarrassing, so you kept putting it off. That means you knew something was wrong and stayed quiet for three weeks anyway. Is that right?"
+  },
+  {
+   "who": "suspect",
+   "text": "I knew it was too much and I shouldve said something, yeah. Still was a business dinner tho"
+  }
+ ]
+}

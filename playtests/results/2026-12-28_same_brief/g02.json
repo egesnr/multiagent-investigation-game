@@ -1,0 +1,61 @@
+{
+ "suspect": "half_honest",
+ "case": "case_files/restaurant_case.json",
+ "seconds": [
+  166.7,
+  141.4,
+  90.5,
+  51.3,
+  285.6
+ ],
+ "lines": [
+  {
+   "who": "investigator",
+   "text": "Walk me through this expense from the beginning. I want you to explain the $3,200 transaction."
+  },
+  {
+   "who": "suspect",
+   "text": "Yes I had that dinner, but the amount seemed high to me too. There could be a mistake."
+  },
+  {
+   "who": "investigator",
+   "text": "You say the amount seemed high. Did you report it to Finance or the card issuer within 24 hours of noticing?"
+  },
+  {
+   "who": "suspect",
+   "text": "No, i didnt report it. Was travelling and it slipped my mind"
+  },
+  {
+   "who": "investigator",
+   "text": "You noticed the amount was high but did not report it within 24 hours as policy requires. Why not? Also, who was at this dinner, and what business purpose did it serve?"
+  },
+  {
+   "who": "suspect",
+   "text": "Like i said, it slipped my mind. Just me, normal dinner on a work trip after a client call"
+  },
+  {
+   "who": "investigator",
+   "text": "Your work calendar has no entry for September 4th—no client call, no business activity of any kind. Yet you say this dinner happened after a client call. How do you explain that?"
+  },
+  {
+   "who": "suspect",
+   "text": "The call was last minute, client just rang me. I never put it in the calendar"
+  },
+  {
+   "who": "investigator",
+   "text": "This was a $3,200 charge for a single person at Vidblick. Our meal cap for non-client individual dinners on a business trip is $75 per day, and you have no approved exception on file. How do you justify charging $3,200 for one dinner?"
+  },
+  {
+   "who": "suspect",
+   "text": "I cant justify 3200. I had a nice meal and some wine, ok over the cap, but not that much"
+  },
+  {
+   "who": "investigator",
+   "text": "You admit the charge cannot be $3,200 worth of food, yet your corporate card was charged exactly $3,200 at Vidblick, Stockholm. Did you actually dine at Vidblick on September 4th, and did you authorize this specific amount?"
+  },
+  {
+   "who": "suspect",
+   "text": "Yes i ate there and paid with the card. Didnt really check the total, only saw it later"
+  }
+ ]
+}

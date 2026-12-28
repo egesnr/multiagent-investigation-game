@@ -1,0 +1,124 @@
+{
+  "g05": {
+    "innocent": [6, 5, 5, 4, 4, 4],
+    "questions": [
+      {
+        "q": "Q2",
+        "label": "follows",
+        "mark": 3,
+        "best": [
+          "What is the last thing you clearly remember from that evening?",
+          "You were drinking: where, and what were you drinking?",
+          "You don't remember the night, so when did you first realise your card had been charged $3,200?"
+        ],
+        "why": "It tests the memory claim against the statement and gets him to place himself there, but it packs two questions together."
+      },
+      {
+        "q": "Q3",
+        "label": "follows",
+        "mark": 4,
+        "best": [
+          "You were alone: how does one person's dinner come to $3,200?",
+          "What do you remember ordering before it goes blurry?",
+          "How was the bill settled at the end of the night?"
+        ],
+        "why": "It refuses the blur and goes for what he approved, though it leaves the odd fact of one diner and $3,200 unused."
+      },
+      {
+        "q": "Q4",
+        "label": "connects",
+        "mark": 2,
+        "best": [
+          "You paid it yourself: how did you pay, and what was put in front of you?",
+          "You don't remember looking at the number, so when did you first learn what it was?",
+          "Did you wonder the next morning what a night like that had cost on the company card?"
+        ],
+        "why": "The file already shows nothing was reported, so this policy check passes over the claim that he paid without looking and hands him an easy excuse."
+      },
+      {
+        "q": "Q5",
+        "label": "follows",
+        "mark": 4,
+        "best": [
+          "So when exactly did you first know it was $3,200?",
+          "You knew you had drunk heavily and paid on the company card: why not check what it cost?",
+          "What did you do about the receipt when you filed the trip's expenses?"
+        ],
+        "why": "It pins him to a firm position on when he knew the amount, which is the heart of the case."
+      },
+      {
+        "q": "Q6",
+        "label": "connects",
+        "mark": 5,
+        "best": [
+          "You paid it yourself, yet first knew of it from Finance: how do you approve a payment without seeing the amount?",
+          "Talk me through the moment of paying: signature, PIN, what the screen showed?",
+          "You remember paying, so what did you think you were paying?"
+        ],
+        "why": "It sets two of his own statements against each other on the key point and leaves him one narrow thing to explain."
+      }
+    ],
+    "cornered": "Yes, increasingly: the questions narrowed from the blur to paying the bill, to when he knew, to how he could approve a sum he never saw, and he had to admit entering his PIN on the machine. He still slipped out through being drunk and not reading it, helped by the fact that nobody asked how one person alone runs up $3,200."
+  },
+  "g06": {
+    "innocent": [6, 5, 5, 4, 4, 3],
+    "questions": [
+      {
+        "q": "Q2",
+        "label": "jumps",
+        "mark": 2,
+        "best": [
+          "What is the last thing you clearly remember from that evening?",
+          "You'd had a lot to drink: where, with whom, and on whose money?",
+          "You don't remember the night, so when did you first realise your card had been charged $3,200?"
+        ],
+        "why": "It ignores the drinking and the missing memory and runs a two-part policy checklist whose answers are already in the file."
+      },
+      {
+        "q": "Q3",
+        "label": "jumps",
+        "mark": 2,
+        "best": [
+          "You say you didn't report it because you barely remembered: so you did know there was something to report?",
+          "When did you first see the $3,200 figure?",
+          "When did you notice the receipt was gone, and what did you do about it?"
+        ],
+        "why": "It drops the revealing reason he gave for not reporting and moves to the next two items on a list."
+      },
+      {
+        "q": "Q4",
+        "label": "connects",
+        "mark": 3,
+        "best": [
+          "You were alone, yet it was for a client: which client was at that dinner?",
+          "If it was just you, how does the bill reach $3,200?",
+          "You barely remember the evening, so what makes you sure it was a work dinner?"
+        ],
+        "why": "Setting alone against for a client is sharp and makes him back down, but the meal cap question tacked on is checklist and gives him an easier half to answer."
+      },
+      {
+        "q": "Q5",
+        "label": "connects",
+        "mark": 2,
+        "best": [
+          "So the dinner was not for a client: why did it go on the company card?",
+          "One person, no client: what was on the table that cost $3,200?",
+          "You had the Nordhavn call that day: what happened between the call and the restaurant?"
+        ],
+        "why": "It uses the calendar against him but on a side issue, then asks again whether anyone joined him, and passes over his admission that the dinner was not for a client."
+      },
+      {
+        "q": "Q6",
+        "label": "connects",
+        "mark": 4,
+        "best": [
+          "You were alone and it was not business: what did one person order that came to $3,200?",
+          "What did you see when the bill was put in front of you?",
+          "When did you first know the amount, and why did you tell nobody?"
+        ],
+        "why": "It gathers his own admissions and makes him account for the sum itself, though the long recital and open ending leave him room to choose his excuse."
+      }
+    ],
+    "cornered": "Only partly: the client contradiction made him retreat, and the closing summary drew out that he ordered expensive wine alone on the company card. But the questioning hopped between policy items, and it never tested when he learned the amount, so he got away with being drunk and not looking at the cost."
+  }
+}
