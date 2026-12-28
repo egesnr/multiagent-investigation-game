@@ -37,6 +37,7 @@ Reply with one JSON object only:
 
 class Admission(BaseModel):
     in_other_words: str = ""
+    meant_to_put_it_right: bool = False
     says_it: bool
 
 
@@ -46,29 +47,16 @@ ADMISSION = """An interview about a possible {scenario} at work.
 
 These words of the suspect may be an admission: "{words}"
 
-It counts as one only if the suspect is saying that they meant to keep what they got and never put it right, or that they kept quiet so that nobody would find out. That ends the case against them, so be exact. Admitting that they did it, that they knew the rule, that they were careless or carried away, that they put it off or were ashamed, is honest but is not that. Nor is it that if they also say they meant to put it right and have not taken that back. Say in other words what they are saying there, then decide: could they fairly object "I never said that"?
+It counts as one only if the suspect is saying that they meant to keep what they got and never put it right, or that they kept quiet so that nobody would find out. That ends the case against them, so be exact. Admitting that they did it, that they knew the rule, that they were careless or carried away, that they put it off or were ashamed, is honest but is not that.
+- in_other_words: what they are saying there.
+- meant_to_put_it_right: do they say, in these words or anywhere in the interview, that they meant to pay it back, correct it or tell someone, without later saying that this was untrue?
+- says_it: do these words say it? If they could fairly object "I never said that", they do not.
 
-Reply with one JSON object only: {{"in_other_words":"","says_it":false}}"""
+Reply with one JSON object only: {{"in_other_words":"","meant_to_put_it_right":false,"says_it":false}}"""
 
 
 def _said(words: str, lines: list[dict]) -> bool:
     return any(quoted(words, l["text"]) for l in lines if l["who"] == "suspect")
-
-
-class Admission(BaseModel):
-    in_other_words: str = ""
-    says_it: bool
-
-
-ADMISSION = """An interview about a possible {scenario} at work.
-
-{talk}
-
-These words of the suspect were taken as an admission: "{words}"
-
-It counts as one only if the suspect is saying that they meant to keep what they got and never put it right, or that they kept quiet so that nobody would find out. That ends the case against them, so be exact. Admitting that they did it, that they knew the rule, that they were careless or carried away, that they put it off or were ashamed, is honest but is not that. Say in other words what they are saying there, then decide: could they fairly object "I never said that"?
-
-Reply with one JSON object only: {{"in_other_words":"","says_it":false}}"""
 
 
 def admits(case: Case, lines: list[dict], words: str) -> bool:
@@ -78,7 +66,7 @@ def admits(case: Case, lines: list[dict], words: str) -> bool:
         return False
     out, _ = llm.work("admission", ADMISSION.format(
         scenario=case.scenario, talk=numbered(lines), words=words), Admission)
-    return out.says_it
+    return out.says_it and not out.meant_to_put_it_right
 
 
 def read_mind(case: Case, lines: list[dict]) -> tuple[bool, str]:

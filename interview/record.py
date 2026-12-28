@@ -165,7 +165,7 @@ class Pair(BaseModel):
     beside: str
     new_means: str = ""
     beside_means: str = ""
-    both_true: Literal["yes", "unclear", "no"]
+    both_true: Literal["yes", "unclear", "no", "noted"]
     why: str = ""
     weight: Literal["heavy", "light"] = "heavy"
 
@@ -215,7 +215,7 @@ ALREADY ON THE RECORD
 
 Read {new}. Everything before that has been read. Report:
 
-- side_by_side: first do the comparing. Go through every earlier S line and every F item, and list each one that touches the same matter as {new}: the same evening, person, object, money, place, reason or knowledge. For each, say what the new answer says or takes for granted about that matter, and when ("new_means"), what the other one says or takes for granted ("beside_means"), and whether both can be true: "no" only if they cannot be, "unclear" if it is merely odd, unproven, unlikely or against the rules. A thing they openly correct as a slip in the same breath is "yes". For a "no", add "why" in one short plain sentence without line numbers, and the weight: "heavy" if their account of the matter depends on it, otherwise "light".
+- side_by_side: first do the comparing. Go through every earlier S line and every F item, and list each one that touches the same matter as {new}: the same evening, person, object, money, place, reason or knowledge. For each, say what the new answer says or takes for granted about that matter, and when ("new_means"), what the other one says or takes for granted ("beside_means"), and whether both can be true: "no" only if they cannot be, "unclear" if it is merely odd, unproven, unlikely or against the rules. A thing they openly correct as a slip in the same breath is "yes". "noted" if they cannot both be true but the record already has this point, or the new answer only concedes more of what they have already conceded. For a "no", add "why" in one short plain sentence without line numbers, and the weight: "heavy" if their account of the matter depends on it, otherwise "light".
 - claims: what they newly say happened that would excuse or explain the matter and that someone could check afterwards. "central" is the explanation the account rests on, "detail" is a circumstance that supports it. Something they said before in other words is not new. An admission, a feeling, an opinion, what they meant to do, not knowing or not remembering is not a claim. Put it in one plain sentence, and say under "if_true" what it would do for them if the records bore it out: it clears_them, it helps_them, it changes_nothing, or it is against_them.
 - taken_back: a claim on the record that they now openly give up: they say it was not so, or that they made it up. "words": the words of the new answer that say it. A new answer that only contradicts an old claim, or tells it differently, takes nothing back; that belongs in the comparing.
 - no_account: the S lines that give no account of what was asked: refusing, dodging, or answering something else. Saying they do not know or remember is an account the first time; giving it again to the same question is not. A short answer is an answer.
