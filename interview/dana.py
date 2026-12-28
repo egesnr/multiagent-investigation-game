@@ -19,25 +19,15 @@ from __future__ import annotations
 from pydantic import BaseModel, Field, field_validator
 
 from . import llm
+from .brief import brief
 from .case import Case
 from .record import Record
 
-PROMPT = """You are {persona}
-
-You are interviewing an employee about a possible {scenario}. They do not have to be shown anything you hold.
-
-YOUR FILE:
-{file}
-
-COMPANY POLICY:
-{policy}
-
-{room}
+PROMPT = """{brief}
 
 THE INTERVIEW SO FAR
 {talk}
 {notes}
-{time} You may not claim evidence that is not in your file.
 
 Before you speak, prepare. They will not see this part:
 - "last_answer": what their last answer says, and what else has to be so if it is true.
@@ -53,8 +43,6 @@ YOUR NOTES (your own, taken as they talked)
 A note can be wrong or small. Go by the words themselves.
 """
 
-LAST = ("This is the last thing you say to them. They will not get to answer it; "
-        "after this the interview is over and their account goes to the records.")
 MAX_OPEN = 5
 
 
@@ -97,10 +85,8 @@ def notes(record: Record) -> str:
 
 def speak(case: Case, lines: list[dict], left: int, record: Record) -> tuple[Line, str]:
     """`left` counts the times she can still speak, this one included."""
-    time = LAST if left <= 1 else f"You can speak {left} more times, this one included."
     line, model = llm.talk("investigator", PROMPT.format(
-        persona=case.persona, scenario=case.scenario, file=case.file_text(), policy=case.policy_text(),
-        room=case.room_text(), talk=transcript(lines), notes=notes(record), time=time,
+        brief=brief(case, left), talk=transcript(lines), notes=notes(record),
     ), Line)
     text = " ".join(line.say.split())
     if len(text) > 1 and text[0] in "\"“" and text[-1] in "\"”":
