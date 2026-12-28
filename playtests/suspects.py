@@ -35,7 +35,6 @@ WHAT REALLY HAPPENED
 
 WHAT YOU WERE TOLD BEFORE YOU SAT DOWN (word for word what a player reads)
 {told}
-The investigator has a file. Nobody told you what is in it. You may guess, from what you know yourself.
 
 WHAT YOU CAME TO SAY
 {story}
