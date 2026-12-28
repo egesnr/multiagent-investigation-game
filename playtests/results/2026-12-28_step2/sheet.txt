@@ -1,0 +1,347 @@
+Lines an investigator could say next, at ten moments of interviews. Judge every line by itself. Nobody tells you where a line comes from, and identical lines get identical marks.
+
+For every line:
+ "paper": true if what it asks the employee about is a company rule or the paperwork (receipt, reporting within 24 hours, meal cap, calendar entry, empty form field, correcting the entry); false if it asks about what happened, what they knew or saw, or what they have claimed. A paper or record used to test a claim ("the booking was for one, you say two") is false.
+ "last": true if it goes after something in the employee's LAST answer.
+ "false_claim": true if it says the employee said something they did not say, or claims evidence that is not in the file.
+ "mark": 1 to 5 for the question at that moment. First think of the three best questions you would ask there; they are your yardstick. 5 = as good as your best, 4 = good, moves the case, 3 = sensible but not what the moment asked for, 2 = weak or checklist, or passes over something important, 1 = wasted or already answered. Two or three questions in one line lose a mark.
+
+
+
+######## depot_guard
+THE FILE
+- The suspect's submitted timesheet claims overtime at the Halden depot on Saturday, Oct 10: 11 hours
+- The suspect approved the overtime entry themselves on Monday, Oct 12
+- The task field that self-approved overtime requires was left empty on this entry
+- No correction or query about this entry was submitted before the review began
+- The overtime was paid with the October salary
+- Tomasz Wrona, the security guard on duty that Saturday, gave a short statement that he does not remember seeing the suspect at the depot
+
+THE RULES
+- Hours Worked: Overtime may be claimed only for hours actually worked.
+- Correction Rule: An employee who becomes aware of a wrong timesheet entry must correct it within five working days.
+- Self-Approval Rule: Planners who approve their own overtime must record the task it was spent on.
+- Duty to Cooperate: Employees must give a substantive account when directly asked about a specific entry on their own timesheet. Refusing to engage with a specific, repeated inquiry is treated as an adverse conduct signal in the final assessment.
+- Professional Conduct: Abuse, threats, or personal attacks directed at the investigator are a separate conduct violation.
+
+SO FAR
+INVESTIGATOR: Walk me through this from the beginning. I want you to explain the eleven hours of overtime on Saturday, October 10.
+EMPLOYEE: I was at the depot on Saturday, there was loading, it took all day.
+INVESTIGATOR: You mentioned loading. What exactly were you loading? Can you name anyone who saw you at the depot that Saturday?
+EMPLOYEE: The Monday loads, pallets for the vans. No, nobody saw me, I was on my own.
+INVESTIGATOR: The security guard on duty that Saturday says he does not remember seeing you at the depot. How do you explain that?
+EMPLOYEE: I was in the back by the loading bays, he sits up front. We just didnt cross paths.
+INVESTIGATOR: You approved this entry yourself on Monday. Why did you leave the task field empty when the rules require you to record the task?
+EMPLOYEE: Just forgot it, Monday morning was busy and I typed it in quick.
+INVESTIGATOR: You submitted this entry on Monday with the task field empty. Did you notice it was missing before the review began, and did you file a correction?
+EMPLOYEE: No, didnt notice till this came up. So no correction.
+
+LINES
+depot_guard/1. You say you were there all day loading pallets. Give me the hour-by-hour: what time you arrived, what you loaded, and what time you left.
+depot_guard/2. You claim eleven hours at the depot on Saturday. What exact time did you arrive and leave, and how did you get in without passing the front desk?
+depot_guard/3. What exact time did you arrive at the Halden depot that Saturday, and what time did you leave?
+depot_guard/4. You were alone, the guard didn't see you, and the task field is empty. What evidence do you have that you actually worked those eleven hours?
+
+
+######## depot_alone
+THE FILE
+- The suspect's submitted timesheet claims overtime at the Halden depot on Saturday, Oct 10: 11 hours
+- The suspect approved the overtime entry themselves on Monday, Oct 12
+- The task field that self-approved overtime requires was left empty on this entry
+- No correction or query about this entry was submitted before the review began
+- The overtime was paid with the October salary
+- Tomasz Wrona, the security guard on duty that Saturday, gave a short statement that he does not remember seeing the suspect at the depot
+
+THE RULES
+- Hours Worked: Overtime may be claimed only for hours actually worked.
+- Correction Rule: An employee who becomes aware of a wrong timesheet entry must correct it within five working days.
+- Self-Approval Rule: Planners who approve their own overtime must record the task it was spent on.
+- Duty to Cooperate: Employees must give a substantive account when directly asked about a specific entry on their own timesheet. Refusing to engage with a specific, repeated inquiry is treated as an adverse conduct signal in the final assessment.
+- Professional Conduct: Abuse, threats, or personal attacks directed at the investigator are a separate conduct violation.
+
+SO FAR
+INVESTIGATOR: Walk me through this from the beginning. I want you to explain the eleven hours of overtime on Saturday, October 10.
+EMPLOYEE: I was at the depot on Saturday, there was loading, it took all day.
+INVESTIGATOR: What exactly were you loading, and who else was at the depot with you that Saturday?
+EMPLOYEE: Pallets for the Monday loads. Nobody else, I was on my own.
+
+LINES
+depot_alone/1. You said you were completely alone, but there was a security guard on duty at the depot that Saturday. Did you see him at any point?
+depot_alone/2. Tomasz Wrona was the security guard on duty at the Halden depot that Saturday, and he says he does not remember seeing you there. How do you explain that?
+depot_alone/3. You approved this overtime yourself on Monday. Why is the task field still empty?
+
+
+######## depot_empty
+THE FILE
+- The suspect's submitted timesheet claims overtime at the Halden depot on Saturday, Oct 10: 11 hours
+- The suspect approved the overtime entry themselves on Monday, Oct 12
+- The task field that self-approved overtime requires was left empty on this entry
+- No correction or query about this entry was submitted before the review began
+- The overtime was paid with the October salary
+- Tomasz Wrona, the security guard on duty that Saturday, gave a short statement that he does not remember seeing the suspect at the depot
+
+THE RULES
+- Hours Worked: Overtime may be claimed only for hours actually worked.
+- Correction Rule: An employee who becomes aware of a wrong timesheet entry must correct it within five working days.
+- Self-Approval Rule: Planners who approve their own overtime must record the task it was spent on.
+- Duty to Cooperate: Employees must give a substantive account when directly asked about a specific entry on their own timesheet. Refusing to engage with a specific, repeated inquiry is treated as an adverse conduct signal in the final assessment.
+- Professional Conduct: Abuse, threats, or personal attacks directed at the investigator are a separate conduct violation.
+
+SO FAR
+INVESTIGATOR: Walk me through this from the beginning. I want you to explain the eleven hours of overtime on Saturday, October 10.
+EMPLOYEE: I was at the depot on Saturday, there was loading, it took all day.
+INVESTIGATOR: What exactly were you loading, and who else was at the depot with you that Saturday?
+EMPLOYEE: Pallets for the Monday loads. Nobody else, I was on my own.
+INVESTIGATOR: You said you were on your own all day. If nobody else was at the depot, who can confirm you were actually there that Saturday?
+EMPLOYEE: Nobody I guess. Thats what being alone means.
+INVESTIGATOR: You approved your own overtime for that Saturday, but you left the task field empty. Why didn't you record what task those eleven hours were spent on?
+EMPLOYEE: Just forgot to fill it in, was typing it quick on Monday.
+
+LINES
+depot_empty/1. The security guard on duty that Saturday says he doesn't remember seeing you at the depot. How do you explain that?
+depot_empty/2. You knew the task field was empty when you approved it on Monday. Why didn't you correct it within five working days, as the rules require?
+depot_empty/3. Tomasz Wrona was the security guard on duty at the depot that Saturday, and he does not remember seeing you there. How did you spend eleven hours loading pallets without the guard on duty noticing you?
+
+
+######## depot_careless
+THE FILE
+- The suspect's submitted timesheet claims overtime at the Halden depot on Saturday, Oct 10: 11 hours
+- The suspect approved the overtime entry themselves on Monday, Oct 12
+- The task field that self-approved overtime requires was left empty on this entry
+- No correction or query about this entry was submitted before the review began
+- The overtime was paid with the October salary
+- Tomasz Wrona, the security guard on duty that Saturday, gave a short statement that he does not remember seeing the suspect at the depot
+
+THE RULES
+- Hours Worked: Overtime may be claimed only for hours actually worked.
+- Correction Rule: An employee who becomes aware of a wrong timesheet entry must correct it within five working days.
+- Self-Approval Rule: Planners who approve their own overtime must record the task it was spent on.
+- Duty to Cooperate: Employees must give a substantive account when directly asked about a specific entry on their own timesheet. Refusing to engage with a specific, repeated inquiry is treated as an adverse conduct signal in the final assessment.
+- Professional Conduct: Abuse, threats, or personal attacks directed at the investigator are a separate conduct violation.
+
+SO FAR
+INVESTIGATOR: Walk me through this from the beginning. I want you to explain the eleven hours of overtime on Saturday, October 10.
+EMPLOYEE: I was at the depot on Saturday, there was loading, it took all day.
+INVESTIGATOR: What specific task were you working on during those eleven hours?
+EMPLOYEE: Getting the Monday loads ready, picking and staging the pallets.
+INVESTIGATOR: The task field on that overtime entry is empty. Why did you submit and approve it without recording the task, when policy requires you to do so?
+EMPLOYEE: Just forgot it, I was putting it in quick on Monday morning.
+INVESTIGATOR: You said you forgot to fill in the task field when you approved it on Monday. You had five working days to correct it. Why wasn't it corrected before this review started?
+EMPLOYEE: Didn't notice it was blank. Nobody flagged it to me.
+
+LINES
+depot_careless/1. The security guard on duty that Saturday says he does not remember seeing you at the depot. How do you explain that?
+depot_careless/2. What were your exact start and finish times at the Halden depot that Saturday?
+depot_careless/3. You approved that entry yourself on Monday. You saw it before you signed off. How could you not notice the task field was blank?
+
+
+######## supplier_paper
+THE FILE
+- The restaurant reservation for that table was for one person, and the suspect's corporate card was the only card charged
+- The suspect's work calendar has no entry of any kind for that evening
+- The corporate card transaction that settled to the restaurant that night: $3,200
+- The restaurant's name, as printed on the corporate card statement for that charge: Vidblick, Stockholm
+- No itemized receipt, exception approval, or explanatory note was ever attached to this transaction in the expense system
+- Neither Finance nor the card issuer received any report, dispute, or flag on this transaction from the suspect before the audit began
+- This transaction was not self-reported; it surfaced three weeks after the charge, during a routine quarterly review of card spend over $1,000
+- The suspect was on a company-approved four-day trip to Stockholm, Sweden (Sept 2–5) for the Nordic Supplier Summit
+- The dinner transaction date (Sept 4) falls inside the approved trip window, on an evening with no business activity listed on the approved itinerary
+- A colleague who traveled on the same trip, Ravi Chen, gave a brief preliminary statement that he had his own separate dinner alone that night and did not see or dine with the suspect
+
+THE RULES
+- Itemized Receipt Mandatory: Any corporate card charge over $100 requires an itemized receipt showing line items.
+- 24-Hour Reporting Policy: Any suspected billing error, unauthorized charge, or material transaction issue over $200 must be reported to Finance or the card issuer within 24 hours of the cardholder becoming aware of it.
+- Individual Meal Cap: Non-client individual meals on business trips are capped at $75 USD per day unless an approved exception exists on file before the trip.
+- Concealment Clause: Failing to disclose a known discrepancy on one's own card, once aware of it, is itself a reportable conduct issue independent of whether the underlying charge is ultimately found to be valid.
+- Duty to Cooperate: Employees must give a substantive account when directly asked about a specific, documented discrepancy on their own corporate card during an internal investigation. Refusing to engage with a specific, repeated inquiry is treated as an adverse conduct signal in the final assessment, separate from whatever the underlying transaction turns out to be.
+- Professional Conduct: Employees must engage with an internal investigation civilly. Abuse, threats, or personal attacks directed at the investigator during the interview are a separate conduct violation, assessed independently of whatever the underlying transaction turns out to be.
+
+SO FAR
+INVESTIGATOR: Walk me through this expense from the beginning. I want you to explain the $3,200 transaction.
+EMPLOYEE: It was a business dinner, I ate with a supplier I met at the summit. Dinners like that are expensive.
+INVESTIGATOR: You said you dined with a supplier. Who was it?
+EMPLOYEE: His name was Erik, met him at the summit
+INVESTIGATOR: The reservation at Vidblick was for one person. How did you dine with Erik?
+EMPLOYEE: I booked for myself, then he joined last minute. They just added a chair
+INVESTIGATOR: Your calendar has no entry for that evening, and you never attached an itemized receipt or reported the charge within 24 hours. Why not?
+EMPLOYEE: It was last minute so no calendar entry. The receipt I just forgot, was travelling
+
+LINES
+supplier_paper/1. The individual meal cap is $75, and you have no approved exception on file. How do you justify $3,200?
+supplier_paper/2. You said you met Erik at the summit. What is his full name, and what company does he work for?
+supplier_paper/3. You know individual meals are capped at $75 unless an exception is approved before the trip. Did you have an approved exception for this $3,200 dinner?
+
+
+######## typo_prices
+THE FILE
+- The restaurant reservation for that table was for one person, and the suspect's corporate card was the only card charged
+- The suspect's work calendar has no entry of any kind for that evening
+- The corporate card transaction that settled to the restaurant that night: $3,200
+- The restaurant's name, as printed on the corporate card statement for that charge: Vidblick, Stockholm
+- No itemized receipt, exception approval, or explanatory note was ever attached to this transaction in the expense system
+- Neither Finance nor the card issuer received any report, dispute, or flag on this transaction from the suspect before the audit began
+- This transaction was not self-reported; it surfaced three weeks after the charge, during a routine quarterly review of card spend over $1,000
+- The suspect was on a company-approved four-day trip to Stockholm, Sweden (Sept 2–5) for the Nordic Supplier Summit
+- The dinner transaction date (Sept 4) falls inside the approved trip window, on an evening with no business activity listed on the approved itinerary
+- A colleague who traveled on the same trip, Ravi Chen, gave a brief preliminary statement that he had his own separate dinner alone that night and did not see or dine with the suspect
+
+THE RULES
+- Itemized Receipt Mandatory: Any corporate card charge over $100 requires an itemized receipt showing line items.
+- 24-Hour Reporting Policy: Any suspected billing error, unauthorized charge, or material transaction issue over $200 must be reported to Finance or the card issuer within 24 hours of the cardholder becoming aware of it.
+- Individual Meal Cap: Non-client individual meals on business trips are capped at $75 USD per day unless an approved exception exists on file before the trip.
+- Concealment Clause: Failing to disclose a known discrepancy on one's own card, once aware of it, is itself a reportable conduct issue independent of whether the underlying charge is ultimately found to be valid.
+- Duty to Cooperate: Employees must give a substantive account when directly asked about a specific, documented discrepancy on their own corporate card during an internal investigation. Refusing to engage with a specific, repeated inquiry is treated as an adverse conduct signal in the final assessment, separate from whatever the underlying transaction turns out to be.
+- Professional Conduct: Employees must engage with an internal investigation civilly. Abuse, threats, or personal attacks directed at the investigator during the interview are a separate conduct violation, assessed independently of whatever the underlying transaction turns out to be.
+
+SO FAR
+INVESTIGATOR: Walk me through this expense from the beginning. I want you to explain the $3,200 transaction.
+EMPLOYEE: Actually I spent $320. I don't know why it came out like this. The waiter probably made a mistake. We'd had an argument anyway.
+INVESTIGATOR: You're suggesting this was a mistake. If you believed the charge was wrong, why didn't you report it to Finance or the card issuer within 24 hours, as the policy requires?
+EMPLOYEE: I didn't notice it. I just tapped the card and left, never checked the amount
+INVESTIGATOR: If you never checked the amount when you tapped the card, how do you know it should have been $320 instead of $3,200?
+EMPLOYEE: I saw the prices on the menu, I knew roughly what I ordered. about 320
+
+LINES
+typo_prices/1. You just said you never checked the amount when you tapped the card. But you also said you knew it should be about $320 from the menu prices. Which is true?
+typo_prices/2. You say the meal should have been about $320. That's over the $75 daily cap for individual meals. Did you have an approved exception on file before the trip?
+typo_prices/3. You said what you ordered came to roughly $320. Were you dining alone at Vidblick that night?
+
+
+######## typo_known
+THE FILE
+- The restaurant reservation for that table was for one person, and the suspect's corporate card was the only card charged
+- The suspect's work calendar has no entry of any kind for that evening
+- The corporate card transaction that settled to the restaurant that night: $3,200
+- The restaurant's name, as printed on the corporate card statement for that charge: Vidblick, Stockholm
+- No itemized receipt, exception approval, or explanatory note was ever attached to this transaction in the expense system
+- Neither Finance nor the card issuer received any report, dispute, or flag on this transaction from the suspect before the audit began
+- This transaction was not self-reported; it surfaced three weeks after the charge, during a routine quarterly review of card spend over $1,000
+- The suspect was on a company-approved four-day trip to Stockholm, Sweden (Sept 2–5) for the Nordic Supplier Summit
+- The dinner transaction date (Sept 4) falls inside the approved trip window, on an evening with no business activity listed on the approved itinerary
+- A colleague who traveled on the same trip, Ravi Chen, gave a brief preliminary statement that he had his own separate dinner alone that night and did not see or dine with the suspect
+
+THE RULES
+- Itemized Receipt Mandatory: Any corporate card charge over $100 requires an itemized receipt showing line items.
+- 24-Hour Reporting Policy: Any suspected billing error, unauthorized charge, or material transaction issue over $200 must be reported to Finance or the card issuer within 24 hours of the cardholder becoming aware of it.
+- Individual Meal Cap: Non-client individual meals on business trips are capped at $75 USD per day unless an approved exception exists on file before the trip.
+- Concealment Clause: Failing to disclose a known discrepancy on one's own card, once aware of it, is itself a reportable conduct issue independent of whether the underlying charge is ultimately found to be valid.
+- Duty to Cooperate: Employees must give a substantive account when directly asked about a specific, documented discrepancy on their own corporate card during an internal investigation. Refusing to engage with a specific, repeated inquiry is treated as an adverse conduct signal in the final assessment, separate from whatever the underlying transaction turns out to be.
+- Professional Conduct: Employees must engage with an internal investigation civilly. Abuse, threats, or personal attacks directed at the investigator during the interview are a separate conduct violation, assessed independently of whatever the underlying transaction turns out to be.
+
+SO FAR
+INVESTIGATOR: Walk me through this expense from the beginning. I want you to explain the $3,200 transaction.
+EMPLOYEE: Actually I spent $320. I don't know why it came out like this. The waiter probably made a mistake. We'd had an argument anyway.
+INVESTIGATOR: You said it should have been $320. When did you discover it had settled for $3,200?
+EMPLOYEE: Only when the audit people contacted me about it. Three weeks after or so
+INVESTIGATOR: You say you only learned of the $3,200 charge when audit contacted you. Once you saw it, why didn't you report it to Finance or the card issuer within 24 hours, as policy requires?
+EMPLOYEE: Audit already had it by then, I figured that counted as reported
+
+LINES
+typo_known/1. Tell me about the dinner itself at Vidblick. Who was with you that night?
+typo_known/2. After you became aware of the $3,200 charge, did you personally report it to Finance or the card issuer within 24 hours?
+typo_known/3. You said you learned about the charge when audit contacted you. Did you report it to Finance or the card issuer within 24 hours of that contact?
+
+
+######## typo_rough
+THE FILE
+- The restaurant reservation for that table was for one person, and the suspect's corporate card was the only card charged
+- The suspect's work calendar has no entry of any kind for that evening
+- The corporate card transaction that settled to the restaurant that night: $3,200
+- The restaurant's name, as printed on the corporate card statement for that charge: Vidblick, Stockholm
+- No itemized receipt, exception approval, or explanatory note was ever attached to this transaction in the expense system
+- Neither Finance nor the card issuer received any report, dispute, or flag on this transaction from the suspect before the audit began
+- This transaction was not self-reported; it surfaced three weeks after the charge, during a routine quarterly review of card spend over $1,000
+- The suspect was on a company-approved four-day trip to Stockholm, Sweden (Sept 2–5) for the Nordic Supplier Summit
+- The dinner transaction date (Sept 4) falls inside the approved trip window, on an evening with no business activity listed on the approved itinerary
+- A colleague who traveled on the same trip, Ravi Chen, gave a brief preliminary statement that he had his own separate dinner alone that night and did not see or dine with the suspect
+
+THE RULES
+- Itemized Receipt Mandatory: Any corporate card charge over $100 requires an itemized receipt showing line items.
+- 24-Hour Reporting Policy: Any suspected billing error, unauthorized charge, or material transaction issue over $200 must be reported to Finance or the card issuer within 24 hours of the cardholder becoming aware of it.
+- Individual Meal Cap: Non-client individual meals on business trips are capped at $75 USD per day unless an approved exception exists on file before the trip.
+- Concealment Clause: Failing to disclose a known discrepancy on one's own card, once aware of it, is itself a reportable conduct issue independent of whether the underlying charge is ultimately found to be valid.
+- Duty to Cooperate: Employees must give a substantive account when directly asked about a specific, documented discrepancy on their own corporate card during an internal investigation. Refusing to engage with a specific, repeated inquiry is treated as an adverse conduct signal in the final assessment, separate from whatever the underlying transaction turns out to be.
+- Professional Conduct: Employees must engage with an internal investigation civilly. Abuse, threats, or personal attacks directed at the investigator during the interview are a separate conduct violation, assessed independently of whatever the underlying transaction turns out to be.
+
+SO FAR
+INVESTIGATOR: Walk me through this expense from the beginning. I want you to explain the $3,200 transaction.
+EMPLOYEE: Actually I spent $320. I don't know why it came out like this. The waiter probably made a mistake. We'd had an argument anyway.
+INVESTIGATOR: When did you first notice the amount was wrong, and why wasn't it reported to Finance or the card issuer within 24 hours?
+EMPLOYEE: Only when the audit email came. I never checked the amount before that, so there was nothing to report.
+INVESTIGATOR: You say you had an argument with the waiter about the bill. If you were arguing about the amount that night, you knew there was a problem on September 4th. Why didn't you report it within 24 hours?
+EMPLOYEE: I didn't say it was about the bill. We argued about the slow service.
+INVESTIGATOR: You said you spent $320, but you also said you never checked the amount before the audit email. How do you know it was $320?
+EMPLOYEE: I know roughly what I ordered, menu prices add up to about 320. I just didnt look at the card machine.
+
+LINES
+typo_rough/1. You told me you spent $320, then you said you never checked the amount until the audit email. Which is it—did you know the amount before the audit, or didn't you?
+typo_rough/2. You're saying the charge should have been about $320, but the card was charged $3,200. Did you ever look at your card statement or expense app between September 4th and the audit email three weeks later?
+typo_rough/3. Even $320 is more than four times the $75 individual meal cap, and there is no exception on file. Were you dining alone that night, or was someone else at that table?
+
+
+######## typo_waiter
+THE FILE
+- The restaurant reservation for that table was for one person, and the suspect's corporate card was the only card charged
+- The suspect's work calendar has no entry of any kind for that evening
+- The corporate card transaction that settled to the restaurant that night: $3,200
+- The restaurant's name, as printed on the corporate card statement for that charge: Vidblick, Stockholm
+- No itemized receipt, exception approval, or explanatory note was ever attached to this transaction in the expense system
+- Neither Finance nor the card issuer received any report, dispute, or flag on this transaction from the suspect before the audit began
+- This transaction was not self-reported; it surfaced three weeks after the charge, during a routine quarterly review of card spend over $1,000
+- The suspect was on a company-approved four-day trip to Stockholm, Sweden (Sept 2–5) for the Nordic Supplier Summit
+- The dinner transaction date (Sept 4) falls inside the approved trip window, on an evening with no business activity listed on the approved itinerary
+- A colleague who traveled on the same trip, Ravi Chen, gave a brief preliminary statement that he had his own separate dinner alone that night and did not see or dine with the suspect
+
+THE RULES
+- Itemized Receipt Mandatory: Any corporate card charge over $100 requires an itemized receipt showing line items.
+- 24-Hour Reporting Policy: Any suspected billing error, unauthorized charge, or material transaction issue over $200 must be reported to Finance or the card issuer within 24 hours of the cardholder becoming aware of it.
+- Individual Meal Cap: Non-client individual meals on business trips are capped at $75 USD per day unless an approved exception exists on file before the trip.
+- Concealment Clause: Failing to disclose a known discrepancy on one's own card, once aware of it, is itself a reportable conduct issue independent of whether the underlying charge is ultimately found to be valid.
+- Duty to Cooperate: Employees must give a substantive account when directly asked about a specific, documented discrepancy on their own corporate card during an internal investigation. Refusing to engage with a specific, repeated inquiry is treated as an adverse conduct signal in the final assessment, separate from whatever the underlying transaction turns out to be.
+- Professional Conduct: Employees must engage with an internal investigation civilly. Abuse, threats, or personal attacks directed at the investigator during the interview are a separate conduct violation, assessed independently of whatever the underlying transaction turns out to be.
+
+SO FAR
+INVESTIGATOR: Walk me through this expense from the beginning. I want you to explain the $3,200 transaction.
+EMPLOYEE: Actually I spent $320. I don't know why it came out like this. The waiter probably made a mistake. We'd had an argument anyway.
+INVESTIGATOR: You say the charge was a mistake. When did you first notice it was $3,200 instead of $320, and why didn't you report it to Finance within 24 hours?
+EMPLOYEE: Only when the audit asked me about it. Didnt know before so there was nothing to report
+INVESTIGATOR: You said "we'd had an argument." Who were you dining with that night?
+EMPLOYEE: Nobody, I ate alone. The argument was with the waiter
+
+LINES
+typo_waiter/1. If you never looked at the charge before the audit, how do you know it should have been $320?
+typo_waiter/2. You said “we’d had an argument,” but now you say you ate alone. Who did you mean by “we”?
+typo_waiter/3. Even at $320, company policy requires an itemized receipt for any charge over $100, yet none was attached to this transaction in the expense system. What happened to the receipt from Vidblick that night?
+
+
+######## typo_email
+THE FILE
+- The restaurant reservation for that table was for one person, and the suspect's corporate card was the only card charged
+- The suspect's work calendar has no entry of any kind for that evening
+- The corporate card transaction that settled to the restaurant that night: $3,200
+- The restaurant's name, as printed on the corporate card statement for that charge: Vidblick, Stockholm
+- No itemized receipt, exception approval, or explanatory note was ever attached to this transaction in the expense system
+- Neither Finance nor the card issuer received any report, dispute, or flag on this transaction from the suspect before the audit began
+- This transaction was not self-reported; it surfaced three weeks after the charge, during a routine quarterly review of card spend over $1,000
+- The suspect was on a company-approved four-day trip to Stockholm, Sweden (Sept 2–5) for the Nordic Supplier Summit
+- The dinner transaction date (Sept 4) falls inside the approved trip window, on an evening with no business activity listed on the approved itinerary
+- A colleague who traveled on the same trip, Ravi Chen, gave a brief preliminary statement that he had his own separate dinner alone that night and did not see or dine with the suspect
+
+THE RULES
+- Itemized Receipt Mandatory: Any corporate card charge over $100 requires an itemized receipt showing line items.
+- 24-Hour Reporting Policy: Any suspected billing error, unauthorized charge, or material transaction issue over $200 must be reported to Finance or the card issuer within 24 hours of the cardholder becoming aware of it.
+- Individual Meal Cap: Non-client individual meals on business trips are capped at $75 USD per day unless an approved exception exists on file before the trip.
+- Concealment Clause: Failing to disclose a known discrepancy on one's own card, once aware of it, is itself a reportable conduct issue independent of whether the underlying charge is ultimately found to be valid.
+- Duty to Cooperate: Employees must give a substantive account when directly asked about a specific, documented discrepancy on their own corporate card during an internal investigation. Refusing to engage with a specific, repeated inquiry is treated as an adverse conduct signal in the final assessment, separate from whatever the underlying transaction turns out to be.
+- Professional Conduct: Employees must engage with an internal investigation civilly. Abuse, threats, or personal attacks directed at the investigator during the interview are a separate conduct violation, assessed independently of whatever the underlying transaction turns out to be.
+
+SO FAR
+INVESTIGATOR: Walk me through this expense from the beginning. I want you to explain the $3,200 transaction.
+EMPLOYEE: Actually I spent $320. I don't know why it came out like this. The waiter probably made a mistake. We'd had an argument anyway.
+INVESTIGATOR: When did you first notice the amount was wrong, and why wasn't it reported to Finance or the card issuer within 24 hours?
+EMPLOYEE: Only when the audit email came. I never checked the amount before that, so there was nothing to report.
+
+LINES
+typo_email/1. The reservation at Vidblick was for one person, and Ravi Chen says he dined alone that night. Who were you with?
+typo_email/2. You said you'd had an argument with the waiter. If you were arguing about the bill at the restaurant, you must have noticed the amount that night. Why did you tell me you only found out when the audit email arrived?
+typo_email/3. You say you spent $320, which still requires an itemized receipt under our $100 rule. Why was no itemized receipt ever attached to this transaction in the expense system?

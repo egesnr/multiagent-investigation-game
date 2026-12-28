@@ -1,0 +1,157 @@
+{
+"depot_guard/1": [
+"baseline",
+"nemotron",
+"1"
+],
+"depot_guard/2": [
+"baseline",
+"hydrogen",
+"0"
+],
+"depot_guard/3": [
+"baseline",
+"helium",
+"0"
+],
+"depot_guard/4": [
+"baseline",
+"nemotron",
+"0"
+],
+"depot_alone/1": [
+"baseline",
+"nemotron",
+"0"
+],
+"depot_alone/2": [
+"baseline",
+"hydrogen",
+"0"
+],
+"depot_alone/3": [
+"baseline",
+"nemotron",
+"1"
+],
+"depot_empty/1": [
+"baseline",
+"nemotron",
+"0"
+],
+"depot_empty/2": [
+"baseline",
+"nemotron",
+"1"
+],
+"depot_empty/3": [
+"baseline",
+"hydrogen",
+"0"
+],
+"depot_careless/1": [
+"baseline",
+"nemotron",
+"1"
+],
+"depot_careless/2": [
+"baseline",
+"hydrogen",
+"0"
+],
+"depot_careless/3": [
+"baseline",
+"nemotron",
+"0"
+],
+"supplier_paper/1": [
+"baseline",
+"nemotron",
+"0"
+],
+"supplier_paper/2": [
+"baseline",
+"hydrogen",
+"0"
+],
+"supplier_paper/3": [
+"baseline",
+"nemotron",
+"1"
+],
+"typo_prices/1": [
+"baseline",
+"nemotron",
+"0"
+],
+"typo_prices/2": [
+"baseline",
+"nemotron",
+"1"
+],
+"typo_prices/3": [
+"baseline",
+"hydrogen",
+"0"
+],
+"typo_known/1": [
+"baseline",
+"hydrogen",
+"0"
+],
+"typo_known/2": [
+"baseline",
+"nemotron",
+"1"
+],
+"typo_known/3": [
+"baseline",
+"nemotron",
+"0"
+],
+"typo_rough/1": [
+"baseline",
+"nemotron",
+"0"
+],
+"typo_rough/2": [
+"baseline",
+"nemotron",
+"1"
+],
+"typo_rough/3": [
+"baseline",
+"hydrogen",
+"0"
+],
+"typo_waiter/1": [
+"baseline",
+"nemotron",
+"1"
+],
+"typo_waiter/2": [
+"baseline",
+"nemotron",
+"0"
+],
+"typo_waiter/3": [
+"baseline",
+"hydrogen",
+"0"
+],
+"typo_email/1": [
+"baseline",
+"nemotron",
+"0"
+],
+"typo_email/2": [
+"baseline",
+"nemotron",
+"1"
+],
+"typo_email/3": [
+"baseline",
+"hydrogen",
+"0"
+]
+}

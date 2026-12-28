@@ -1,0 +1,582 @@
+{
+"depot_back/1": [
+"baseline",
+"nemotron",
+"1"
+],
+"depot_back/2": [
+"listener",
+"nemotron",
+"1"
+],
+"depot_back/3": [
+"baseline",
+"gptoss",
+"0"
+],
+"depot_back/4": [
+"listener",
+"nemotron",
+"0"
+],
+"depot_back/5": [
+"drafts",
+"nemotron",
+"0"
+],
+"depot_back/6": [
+"baseline",
+"helium",
+"0"
+],
+"depot_back/7": [
+"drafts",
+"nemotron",
+"1"
+],
+"depot_back/8": [
+"aside",
+"nemotron",
+"1"
+],
+"depot_back/9": [
+"aside",
+"nemotron",
+"0"
+],
+"depot_back/10": [
+"baseline",
+"nemotron",
+"0"
+],
+"depot_back/11": [
+"baseline",
+"flash3",
+"0"
+],
+"depot_back/12": [
+"baseline",
+"hydrogen",
+"0"
+],
+"depot_nobody/1": [
+"baseline",
+"nemotron",
+"1"
+],
+"depot_nobody/2": [
+"baseline",
+"helium",
+"0"
+],
+"depot_nobody/3": [
+"baseline",
+"flash3",
+"0"
+],
+"depot_nobody/4": [
+"baseline",
+"hydrogen",
+"0"
+],
+"depot_nobody/5": [
+"listener",
+"nemotron",
+"1"
+],
+"depot_nobody/6": [
+"drafts",
+"nemotron",
+"1"
+],
+"depot_nobody/7": [
+"listener",
+"nemotron",
+"0"
+],
+"depot_nobody/8": [
+"baseline",
+"nemotron",
+"0"
+],
+"depot_nobody/9": [
+"aside",
+"nemotron",
+"1"
+],
+"depot_nobody/10": [
+"aside",
+"nemotron",
+"0"
+],
+"depot_nobody/11": [
+"baseline",
+"gptoss",
+"0"
+],
+"depot_nobody/12": [
+"drafts",
+"nemotron",
+"0"
+],
+"depot_pallets/1": [
+"listener",
+"nemotron",
+"0"
+],
+"depot_pallets/2": [
+"baseline",
+"flash3",
+"0"
+],
+"depot_pallets/3": [
+"baseline",
+"hydrogen",
+"0"
+],
+"depot_pallets/4": [
+"baseline",
+"nemotron",
+"1"
+],
+"depot_pallets/5": [
+"drafts",
+"nemotron",
+"0"
+],
+"depot_pallets/6": [
+"baseline",
+"nemotron",
+"0"
+],
+"depot_pallets/7": [
+"baseline",
+"helium",
+"0"
+],
+"depot_pallets/8": [
+"listener",
+"nemotron",
+"1"
+],
+"depot_pallets/9": [
+"baseline",
+"gptoss",
+"0"
+],
+"depot_pallets/10": [
+"aside",
+"nemotron",
+"1"
+],
+"depot_pallets/11": [
+"drafts",
+"nemotron",
+"1"
+],
+"depot_pallets/12": [
+"aside",
+"nemotron",
+"0"
+],
+"depot_forgot/1": [
+"aside",
+"nemotron",
+"1"
+],
+"depot_forgot/2": [
+"baseline",
+"hydrogen",
+"0"
+],
+"depot_forgot/3": [
+"baseline",
+"gptoss",
+"0"
+],
+"depot_forgot/4": [
+"baseline",
+"nemotron",
+"1"
+],
+"depot_forgot/5": [
+"listener",
+"nemotron",
+"1"
+],
+"depot_forgot/6": [
+"aside",
+"nemotron",
+"0"
+],
+"depot_forgot/7": [
+"drafts",
+"nemotron",
+"1"
+],
+"depot_forgot/8": [
+"listener",
+"nemotron",
+"0"
+],
+"depot_forgot/9": [
+"baseline",
+"nemotron",
+"0"
+],
+"depot_forgot/10": [
+"baseline",
+"helium",
+"0"
+],
+"depot_forgot/11": [
+"baseline",
+"flash3",
+"0"
+],
+"depot_forgot/12": [
+"drafts",
+"nemotron",
+"0"
+],
+"supplier_chair/1": [
+"listener",
+"nemotron",
+"1"
+],
+"supplier_chair/2": [
+"drafts",
+"nemotron",
+"1"
+],
+"supplier_chair/3": [
+"baseline",
+"gptoss",
+"0"
+],
+"supplier_chair/4": [
+"drafts",
+"nemotron",
+"0"
+],
+"supplier_chair/5": [
+"baseline",
+"nemotron",
+"1"
+],
+"supplier_chair/6": [
+"baseline",
+"hydrogen",
+"0"
+],
+"supplier_chair/7": [
+"aside",
+"nemotron",
+"0"
+],
+"supplier_chair/8": [
+"baseline",
+"nemotron",
+"0"
+],
+"supplier_chair/9": [
+"baseline",
+"helium",
+"0"
+],
+"supplier_chair/10": [
+"listener",
+"nemotron",
+"0"
+],
+"supplier_chair/11": [
+"aside",
+"nemotron",
+"1"
+],
+"supplier_nordvik/1": [
+"listener",
+"nemotron",
+"1"
+],
+"supplier_nordvik/2": [
+"aside",
+"nemotron",
+"0"
+],
+"supplier_nordvik/3": [
+"aside",
+"nemotron",
+"1"
+],
+"supplier_nordvik/4": [
+"baseline",
+"flash3",
+"0"
+],
+"supplier_nordvik/5": [
+"drafts",
+"nemotron",
+"1"
+],
+"supplier_nordvik/6": [
+"baseline",
+"helium",
+"0"
+],
+"supplier_nordvik/7": [
+"baseline",
+"gptoss",
+"0"
+],
+"supplier_nordvik/8": [
+"baseline",
+"hydrogen",
+"0"
+],
+"supplier_nordvik/9": [
+"baseline",
+"nemotron",
+"0"
+],
+"supplier_nordvik/10": [
+"drafts",
+"nemotron",
+"0"
+],
+"supplier_nordvik/11": [
+"listener",
+"nemotron",
+"0"
+],
+"supplier_nordvik/12": [
+"baseline",
+"nemotron",
+"1"
+],
+"supplier_lost/1": [
+"baseline",
+"nemotron",
+"1"
+],
+"supplier_lost/2": [
+"aside",
+"nemotron",
+"0"
+],
+"supplier_lost/3": [
+"drafts",
+"nemotron",
+"1"
+],
+"supplier_lost/4": [
+"baseline",
+"nemotron",
+"0"
+],
+"supplier_lost/5": [
+"listener",
+"nemotron",
+"1"
+],
+"supplier_lost/6": [
+"listener",
+"nemotron",
+"0"
+],
+"supplier_lost/7": [
+"drafts",
+"nemotron",
+"0"
+],
+"supplier_lost/8": [
+"baseline",
+"hydrogen",
+"0"
+],
+"supplier_lost/9": [
+"aside",
+"nemotron",
+"1"
+],
+"supplier_lost/10": [
+"baseline",
+"helium",
+"0"
+],
+"supplier_lost/11": [
+"baseline",
+"gptoss",
+"0"
+],
+"supplier_chair2/1": [
+"drafts",
+"nemotron",
+"1"
+],
+"supplier_chair2/2": [
+"baseline",
+"helium",
+"0"
+],
+"supplier_chair2/3": [
+"listener",
+"nemotron",
+"0"
+],
+"supplier_chair2/4": [
+"aside",
+"nemotron",
+"0"
+],
+"supplier_chair2/5": [
+"baseline",
+"nemotron",
+"1"
+],
+"supplier_chair2/6": [
+"baseline",
+"gptoss",
+"0"
+],
+"supplier_chair2/7": [
+"listener",
+"nemotron",
+"1"
+],
+"supplier_chair2/8": [
+"baseline",
+"hydrogen",
+"0"
+],
+"supplier_chair2/9": [
+"baseline",
+"flash3",
+"0"
+],
+"supplier_chair2/10": [
+"baseline",
+"nemotron",
+"0"
+],
+"supplier_chair2/11": [
+"drafts",
+"nemotron",
+"0"
+],
+"supplier_chair2/12": [
+"aside",
+"nemotron",
+"1"
+],
+"typo_audit/1": [
+"aside",
+"nemotron",
+"0"
+],
+"typo_audit/2": [
+"aside",
+"nemotron",
+"1"
+],
+"typo_audit/3": [
+"baseline",
+"nemotron",
+"1"
+],
+"typo_audit/4": [
+"baseline",
+"helium",
+"0"
+],
+"typo_audit/5": [
+"baseline",
+"hydrogen",
+"0"
+],
+"typo_audit/6": [
+"baseline",
+"gptoss",
+"0"
+],
+"typo_audit/7": [
+"drafts",
+"nemotron",
+"0"
+],
+"typo_audit/8": [
+"listener",
+"nemotron",
+"1"
+],
+"typo_audit/9": [
+"baseline",
+"nemotron",
+"0"
+],
+"typo_audit/10": [
+"listener",
+"nemotron",
+"0"
+],
+"typo_audit/11": [
+"drafts",
+"nemotron",
+"1"
+],
+"typo_menu/1": [
+"baseline",
+"helium",
+"0"
+],
+"typo_menu/2": [
+"listener",
+"nemotron",
+"0"
+],
+"typo_menu/3": [
+"baseline",
+"gptoss",
+"0"
+],
+"typo_menu/4": [
+"drafts",
+"nemotron",
+"1"
+],
+"typo_menu/5": [
+"aside",
+"nemotron",
+"0"
+],
+"typo_menu/6": [
+"baseline",
+"nemotron",
+"1"
+],
+"typo_menu/7": [
+"baseline",
+"nemotron",
+"0"
+],
+"typo_menu/8": [
+"drafts",
+"nemotron",
+"0"
+],
+"typo_menu/9": [
+"baseline",
+"hydrogen",
+"0"
+],
+"typo_menu/10": [
+"listener",
+"nemotron",
+"1"
+],
+"typo_menu/11": [
+"aside",
+"nemotron",
+"1"
+]
+}
