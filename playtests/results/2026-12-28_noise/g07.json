@@ -1,0 +1,61 @@
+{
+ "suspect": "supplier",
+ "case": "case_files/restaurant_case.json",
+ "seconds": [
+  34.4,
+  196.8,
+  28.6,
+  123.3,
+  35.4
+ ],
+ "lines": [
+  {
+   "who": "investigator",
+   "text": "Walk me through this expense from the beginning. I want you to explain the $3,200 transaction."
+  },
+  {
+   "who": "suspect",
+   "text": "It was a business dinner, I ate with a supplier I met at the summit. Dinners like that are expensive."
+  },
+  {
+   "who": "investigator",
+   "text": "Who was the supplier you dined with, and which company do they work for?"
+  },
+  {
+   "who": "suspect",
+   "text": "His name was Erik. Nordic something, I dont remember the exact company name"
+  },
+  {
+   "who": "investigator",
+   "text": "The restaurant reservation was for one person. How do you explain dining with a supplier when only one seat was booked?"
+  },
+  {
+   "who": "suspect",
+   "text": "I booked for myself first, he joined later. They just added a chair"
+  },
+  {
+   "who": "investigator",
+   "text": "Where is the itemized receipt for this $3,200 charge? Company policy requires one for any corporate card charge over $100."
+  },
+  {
+   "who": "suspect",
+   "text": "I lost it somewhere on the trip, sorry"
+  },
+  {
+   "who": "investigator",
+   "text": "You did not report this $3,200 charge to Finance or the card issuer before the audit found it three weeks later. Why did you fail to report it within 24 hours, as company policy requires?"
+  },
+  {
+   "who": "suspect",
+   "text": "To me it was a normal business dinner, didnt think there was anything to report"
+  },
+  {
+   "who": "investigator",
+   "text": "Your trip had a $75 per day individual meal cap unless an approved exception was on file before the trip. Did you have an approved exception for this $3,200 dinner?"
+  },
+  {
+   "who": "suspect",
+   "text": "No, I didn't have one. It came up last minute"
+  }
+ ]
+}

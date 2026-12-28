@@ -1,0 +1,124 @@
+{
+  "g03": {
+    "innocent": [8, 8, 7, 6, 6, 5],
+    "questions": [
+      {
+        "q": "Q2",
+        "label": "follows",
+        "mark": 4,
+        "best": [
+          "What time did you arrive and leave, and how did you get into the depot?",
+          "Who else was there while the loading was going on?",
+          "Which loads were they, and what exactly did you do yourself?"
+        ],
+        "why": "Picks up the vague 'loading' and asks for the concrete work, though times and witnesses would have pinned the suspect down more."
+      },
+      {
+        "q": "Q3",
+        "label": "connects",
+        "mark": 3,
+        "best": [
+          "Who was with you while you picked and staged those pallets?",
+          "Which orders were they, and where would the picking be recorded?",
+          "You can tell me the task now, so why was the task field left empty on Monday?"
+        ],
+        "why": "Sets the empty field against the task just described, but leaves a checkable new claim untested and invites the easy 'I forgot'."
+      },
+      {
+        "q": "Q4",
+        "label": "connects",
+        "mark": 2,
+        "best": [
+          "You were entering eleven hours in a hurry on Monday: how did you arrive at eleven?",
+          "What were your start and finish times that Saturday?",
+          "Who can confirm you were staging pallets that day?"
+        ],
+        "why": "Stays on the paperwork rule, where 'I didn't notice' is a ready answer, while the presence at the depot goes untested."
+      },
+      {
+        "q": "Q5",
+        "label": "follows",
+        "mark": 2,
+        "best": [
+          "Leave the form aside: who saw you at the depot that Saturday?",
+          "What time did you get there, and how did you get in?",
+          "The guard on duty does not remember seeing you: where in the depot were you?"
+        ],
+        "why": "Argues with the excuse just given and wins only a minor concession on procedure, nothing about whether the hours were worked."
+      },
+      {
+        "q": "Q6",
+        "label": "connects",
+        "mark": 4,
+        "best": [
+          "You say you did the work: the guard on duty does not remember seeing you, so how is that?",
+          "Take me through your arrival: what time, which entrance, who was there?",
+          "What record would show the pallets you staged that day?"
+        ],
+        "why": "Finally puts the guard's statement against 'still did the work', though with no times or entrance fixed first the suspect has easy room to answer."
+      }
+    ],
+    "cornered": "Hardly: three questions went on the empty field and the correction rule, which cost the suspect only an admission of carelessness. The guard's statement came last, with no times, entrance or witnesses pinned down beforehand, so 'I was in the back' was enough to slip away."
+  },
+  "g04": {
+    "innocent": [8, 7, 7, 5, 5, 5],
+    "questions": [
+      {
+        "q": "Q2",
+        "label": "follows",
+        "mark": 3,
+        "best": [
+          "What time did you arrive and leave, and how did you get in?",
+          "Who else was there that day?",
+          "What exactly were you loading, and for which deliveries?"
+        ],
+        "why": "Asking what was loaded is right, but tacking on the blank task field makes it two questions and lets both be answered thinly."
+      },
+      {
+        "q": "Q3",
+        "label": "follows",
+        "mark": 4,
+        "best": [
+          "Who else was at the depot with you?",
+          "What time did you start and finish?",
+          "Which Monday loads were they, and where is the picking recorded?"
+        ],
+        "why": "Pins down company and times, exactly the checkable details needed before the guard is raised, though two questions are packed together."
+      },
+      {
+        "q": "Q4",
+        "label": "connects",
+        "mark": 5,
+        "best": [
+          "The guard on duty does not remember seeing you: how is that possible over eleven hours?",
+          "How did you get in at seven with nobody there but the guard?",
+          "What would show that one person moved those pallets between seven and six?"
+        ],
+        "why": "Uses the guard's statement at the right moment, against the suspect's own fresh claim of being there alone from seven to six."
+      },
+      {
+        "q": "Q5",
+        "label": "follows",
+        "mark": 5,
+        "best": [
+          "How did you get in and out without passing the guard?",
+          "Did you use a key, badge or alarm code that would leave a trace?",
+          "In eleven hours, when did you leave the back for a break, food or the toilet?"
+        ],
+        "why": "Goes straight at the weak point of the 'at the back' answer and forces a concrete, checkable detail about entry."
+      },
+      {
+        "q": "Q6",
+        "label": "repeats",
+        "mark": 1,
+        "best": [
+          "How was the side door opened at seven on a Saturday: key, badge or code?",
+          "You came in, went out and worked eleven hours: did you never once see the guard or their rounds?",
+          "Which loads did you stage, and who would have found them ready on Monday?"
+        ],
+        "why": "Plays on the word 'alone' to raise a contradiction the suspect had already cleared up, and drops the side door just offered."
+      }
+    ],
+    "cornered": "Yes, for a while: the investigator fixed the times and the lack of witnesses, then brought in the guard and the way in, which narrowed the room step by step. It slipped away at the last question, which quibbled over 'alone' instead of testing the side door, and the suspect brushed it off easily."
+  }
+}

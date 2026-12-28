@@ -1,0 +1,61 @@
+{
+ "suspect": "depot",
+ "case": "case_files/overtime_case.json",
+ "seconds": [
+  11.9,
+  71.5,
+  53.9,
+  79.2,
+  28.0
+ ],
+ "lines": [
+  {
+   "who": "investigator",
+   "text": "Walk me through this from the beginning. I want you to explain the eleven hours of overtime on Saturday, October 10."
+  },
+  {
+   "who": "suspect",
+   "text": "I was at the depot on Saturday, there was loading, it took all day."
+  },
+  {
+   "who": "investigator",
+   "text": "What exactly were you loading, and who else was at the depot with you that Saturday?"
+  },
+  {
+   "who": "suspect",
+   "text": "Pallets for the Monday loads. Nobody else, I was on my own."
+  },
+  {
+   "who": "investigator",
+   "text": "You said you were on your own all day. If nobody else was at the depot, who can confirm you were actually there that Saturday?"
+  },
+  {
+   "who": "suspect",
+   "text": "Nobody I guess. Thats what being alone means."
+  },
+  {
+   "who": "investigator",
+   "text": "You approved your own overtime for that Saturday, but you left the task field empty. Why didn't you record what task those eleven hours were spent on?"
+  },
+  {
+   "who": "suspect",
+   "text": "Just forgot to fill it in, was typing it quick on Monday."
+  },
+  {
+   "who": "investigator",
+   "text": "You approved that entry on Monday knowing the task field was empty. Why didn't you submit a correction within five working days, as policy requires?"
+  },
+  {
+   "who": "suspect",
+   "text": "Didnt notice it was empty, so nothing to correct as far as I knew."
+  },
+  {
+   "who": "investigator",
+   "text": "The security guard on duty that Saturday says he does not remember seeing you at the depot. How do you explain that?"
+  },
+  {
+   "who": "suspect",
+   "text": "He doesnt remember, thats not the same as I wasnt there. I didnt stop to chat with him."
+  }
+ ]
+}

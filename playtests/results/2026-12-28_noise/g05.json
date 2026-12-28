@@ -1,0 +1,61 @@
+{
+ "suspect": "supplier",
+ "case": "case_files/restaurant_case.json",
+ "seconds": [
+  229.5,
+  86.0,
+  62.1,
+  48.1,
+  18.0
+ ],
+ "lines": [
+  {
+   "who": "investigator",
+   "text": "Walk me through this expense from the beginning. I want you to explain the $3,200 transaction."
+  },
+  {
+   "who": "suspect",
+   "text": "It was a business dinner, I ate with a supplier I met at the summit. Dinners like that are expensive."
+  },
+  {
+   "who": "investigator",
+   "text": "Which supplier did you dine with, and what company do they work for?"
+  },
+  {
+   "who": "suspect",
+   "text": "His name was Erik, he works for a Nordic software company"
+  },
+  {
+   "who": "investigator",
+   "text": "What is the name of Erik's company?"
+  },
+  {
+   "who": "suspect",
+   "text": "Nordvik Systems I think, something like that"
+  },
+  {
+   "who": "investigator",
+   "text": "Where is the itemized receipt for this dinner? Company policy requires one for any charge over $100."
+  },
+  {
+   "who": "suspect",
+   "text": "I lost it, probably left it at the hotel"
+  },
+  {
+   "who": "investigator",
+   "text": "Who made the reservation at Vidblick, and how many people was it booked for?"
+  },
+  {
+   "who": "suspect",
+   "text": "No reservation, we just walked in. Two of us"
+  },
+  {
+   "who": "investigator",
+   "text": "The reservation on file was for one person. You just said two of you walked in without a reservation. Which is true?"
+  },
+  {
+   "who": "suspect",
+   "text": "Ok right, I booked for myself first, forgot that. Erik joined me later"
+  }
+ ]
+}

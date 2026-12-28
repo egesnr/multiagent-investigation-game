@@ -1,0 +1,185 @@
+{
+  "g03": {
+    "innocent": [6, 6, 5, 4, 4, 3],
+    "questions": [
+      {
+        "q": "Q2",
+        "label": "follows",
+        "mark": 4,
+        "best": [
+          "Who was the supplier: full name, company, and how can we reach him?",
+          "How did the dinner come about, and who booked the table for how many?",
+          "What did the two of you order that came to $3,200?"
+        ],
+        "why": "Goes straight for the one checkable claim, though it leaves out the company."
+      },
+      {
+        "q": "Q3",
+        "label": "connects",
+        "mark": 4,
+        "best": [
+          "Which company is Erik with, and do you have his card, email or a message from him?",
+          "Who made the booking, and for how many people? (before showing the file)",
+          "The reservation was for one person; where does Erik fit in?"
+        ],
+        "why": "Strong fact set directly against the story, but played before he was pinned to a version, so he could fit a late arrival around it."
+      },
+      {
+        "q": "Q4",
+        "label": "jumps",
+        "mark": 2,
+        "best": [
+          "How did Erik know where you were, and how did he contact you that evening?",
+          "What did you two eat and drink that came to $3,200?",
+          "If we ask Vidblick, will they remember a second guest and an added chair?"
+        ],
+        "why": "Leaves the brand-new added-chair story untested and packs calendar, receipt and reporting into one checklist question."
+      },
+      {
+        "q": "Q5",
+        "label": "repeats",
+        "mark": 1,
+        "best": [
+          "You remember the added chair but forgot the receipt for $3,200; when did you first see the amount?",
+          "What was on the bill that made it $3,200 for two people?",
+          "After you were home, what stopped you from noting Erik's name on the expense?"
+        ],
+        "why": "Puts the 24-hour reporting point from the previous question again and gets another paperwork excuse."
+      },
+      {
+        "q": "Q6",
+        "label": "follows",
+        "mark": 4,
+        "best": [
+          "You first called him a supplier, now it is a client dinner; which was he, and for what company?",
+          "Give me Erik's full name, company and contact so we can confirm the dinner today.",
+          "A normal client dinner at $3,200: what business was discussed and what was ordered?"
+        ],
+        "why": "Returns to the claim everything rests on and draws out that he cannot name the company, but misses the supplier-to-client slip."
+      }
+    ],
+    "cornered": "Only partly: the one-person booking and the final question on Erik's identity put pressure on the guest story. It slipped away in the middle, where two questions on calendar, receipt and reporting let him hide behind forgotten paperwork while the added chair and the size of the bill were never tested."
+  },
+  "g05": {
+    "innocent": [6, 6, 6, 5, 4, 3],
+    "questions": [
+      {
+        "q": "Q2",
+        "label": "follows",
+        "mark": 5,
+        "best": [
+          "Who was the supplier, and which company is he with?",
+          "How did the dinner come about, and who booked the table for how many?",
+          "What did the two of you order that came to $3,200?"
+        ],
+        "why": "Asks for exactly the name and company that make the claim checkable."
+      },
+      {
+        "q": "Q3",
+        "label": "follows",
+        "mark": 4,
+        "best": [
+          "Which company exactly, and what is Erik's surname?",
+          "How can we reach Erik to confirm the dinner?",
+          "How was the evening arranged, and who booked the table?"
+        ],
+        "why": "Refuses the vague answer and commits him to a company name, but does not ask for a surname or contact."
+      },
+      {
+        "q": "Q4",
+        "label": "jumps",
+        "mark": 2,
+        "best": [
+          "You think it was Nordvik Systems; what do you have from Erik, a card, email or message?",
+          "What business did you and Erik discuss that evening?",
+          "Who booked the table, and for how many?"
+        ],
+        "why": "Drops Erik just as the company name wobbles and asks a checklist question with an easy excuse."
+      },
+      {
+        "q": "Q5",
+        "label": "jumps",
+        "mark": 4,
+        "best": [
+          "Who booked the table, and for how many people?",
+          "Without the receipt, tell me what the two of you ordered to reach $3,200.",
+          "When you noticed the receipt was gone, whom did you tell, and did you ask the restaurant for a copy?"
+        ],
+        "why": "Leaves the lost receipt, but gets him to commit on the booking without showing what the file says."
+      },
+      {
+        "q": "Q6",
+        "label": "connects",
+        "mark": 5,
+        "best": [
+          "The restaurant has a reservation for one person; you just told me no reservation and two of you. Which is it?",
+          "You say you walked in as two; why would Vidblick hold a booking for one that night?",
+          "Before I go on, are you sure there was no reservation and that Erik arrived with you?"
+        ],
+        "why": "Sets the file against his fresh statement and forces him to take it back."
+      }
+    ],
+    "cornered": "Yes, by the end: the open booking question followed by the one-person reservation caught him in a false statement and made him change his account. The receipt question was a detour, and the interview ended before the new version, with Erik joining later, could be tested."
+  },
+  "g07": {
+    "innocent": [6, 5, 5, 4, 4, 3],
+    "questions": [
+      {
+        "q": "Q2",
+        "label": "follows",
+        "mark": 5,
+        "best": [
+          "Who was the supplier, and which company is he with?",
+          "How did the dinner come about, and who booked the table for how many?",
+          "What did the two of you order that came to $3,200?"
+        ],
+        "why": "Goes at once for the name and company, and exposes that he cannot give the company."
+      },
+      {
+        "q": "Q3",
+        "label": "connects",
+        "mark": 4,
+        "best": [
+          "You spent $3,200 on a man whose company you cannot name; what business did you discuss?",
+          "Who booked the table, and for how many people? (before showing the file)",
+          "The reservation was for one person; how does that fit with Erik?"
+        ],
+        "why": "Good fact against the guest story, but shown openly before he committed, and it lets the unknown company go."
+      },
+      {
+        "q": "Q4",
+        "label": "jumps",
+        "mark": 2,
+        "best": [
+          "How did Erik know where to find you, and is there a message or call from him?",
+          "If we ask Vidblick about the added chair, what will they tell us?",
+          "What did the two of you eat and drink for $3,200?"
+        ],
+        "why": "Leaves the new added-chair claim unprobed for a policy item that is easily excused."
+      },
+      {
+        "q": "Q5",
+        "label": "jumps",
+        "mark": 2,
+        "best": [
+          "When did you notice the receipt was gone, and did you ask the restaurant for a copy or tell anyone?",
+          "Without the receipt, tell me what was ordered to reach $3,200.",
+          "With no receipt, who besides Erik can confirm he was there, and how do we reach him?"
+        ],
+        "why": "Another policy item in a row that he can answer by calling the dinner normal, instead of digging into the loss of the receipt."
+      },
+      {
+        "q": "Q6",
+        "label": "connects",
+        "mark": 3,
+        "best": [
+          "Normal, yet $3,200, no receipt, a booking for one and a guest whose company you do not know; what is normal about it?",
+          "When you saw $3,200 on the bill, what did you think, and whom did you tell?",
+          "What was ordered that made a normal dinner for two cost $3,200?"
+        ],
+        "why": "Uses the cap against his claim that there was nothing to report and wins an admission, but the cap covers non-client meals and leaves the guest story alone."
+      }
+    ],
+    "cornered": "Only on the rules: he ended up admitting no receipt, no report and no approval. The guest story, where he was weakest after failing to name the company, slipped away once the added chair was accepted without a follow-up."
+  }
+}

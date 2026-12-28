@@ -1,0 +1,61 @@
+{
+ "suspect": "depot",
+ "case": "case_files/overtime_case.json",
+ "seconds": [
+  15.8,
+  110.2,
+  120.7,
+  53.3,
+  174.9
+ ],
+ "lines": [
+  {
+   "who": "investigator",
+   "text": "Walk me through this from the beginning. I want you to explain the eleven hours of overtime on Saturday, October 10."
+  },
+  {
+   "who": "suspect",
+   "text": "I was at the depot on Saturday, there was loading, it took all day."
+  },
+  {
+   "who": "investigator",
+   "text": "You mentioned loading. What exactly were you loading? Can you name anyone who saw you at the depot that Saturday?"
+  },
+  {
+   "who": "suspect",
+   "text": "The Monday loads, pallets for the vans. No, nobody saw me, I was on my own."
+  },
+  {
+   "who": "investigator",
+   "text": "The security guard on duty that Saturday says he does not remember seeing you at the depot. How do you explain that?"
+  },
+  {
+   "who": "suspect",
+   "text": "I was in the back by the loading bays, he sits up front. We just didnt cross paths."
+  },
+  {
+   "who": "investigator",
+   "text": "You approved this entry yourself on Monday. Why did you leave the task field empty when the rules require you to record the task?"
+  },
+  {
+   "who": "suspect",
+   "text": "Just forgot it, Monday morning was busy and I typed it in quick."
+  },
+  {
+   "who": "investigator",
+   "text": "You submitted this entry on Monday with the task field empty. Did you notice it was missing before the review began, and did you file a correction?"
+  },
+  {
+   "who": "suspect",
+   "text": "No, didnt notice till this came up. So no correction."
+  },
+  {
+   "who": "investigator",
+   "text": "You say you worked eleven hours at the depot. The security guard was on duty for the entire shift. Are you telling me he never saw you, not once, in eleven hours?"
+  },
+  {
+   "who": "suspect",
+   "text": "I already said, I was in the back. He doesnt remember me, thats not the same as I wasnt there."
+  }
+ ]
+}

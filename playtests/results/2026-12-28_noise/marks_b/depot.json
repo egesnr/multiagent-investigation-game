@@ -1,0 +1,35 @@
+{
+  "g02": {
+    "innocent": [7, 6, 5, 5, 5, 4],
+    "questions": [
+      {"q": "Q2", "label": "follows", "mark": 4, "best": ["What exactly were you loading, and for which run?", "What time did you arrive and leave?", "Who else was at the depot that day?"], "why": "Goes straight into the vague loading claim and gets a commitment to being alone, but packs two questions into one."},
+      {"q": "Q3", "label": "connects", "mark": 4, "best": ["The guard on duty does not remember you; how did you get in without him noticing?", "What time did you arrive and leave, and through which door?", "How does one person load for eleven hours alone, and what did you finish?"], "why": "Sets the guard's statement against his claim at a fitting moment, though before arrival, exit and breaks were pinned down."},
+      {"q": "Q4", "label": "jumps", "mark": 2, "best": ["How did you get to the back at the start and out at the end without passing him?", "In eleven hours, when did you take a break and where did you go?", "What record would show those pallets were moved on Saturday?"], "why": "Leaves the fresh and testable claim about never crossing paths with the guard for a checklist item with an easy excuse."},
+      {"q": "Q5", "label": "follows", "mark": 2, "best": ["You had to enter eleven hours and approve them; what did you check before approving?", "How did you arrive at exactly eleven hours?", "You remember the pallets now; why was one word about them too much on Monday?"], "why": "Stays on the empty field but asks two things, one already in the file, and hands him a simple 'didn't notice'."},
+      {"q": "Q6", "label": "repeats", "mark": 1, "best": ["What time did you come in and leave, and how did you pass the guard each time?", "Which loads did you finish, and what would the Monday drivers have found?", "You were paid for eleven hours; what can you point to that shows you were there?"], "why": "Puts the guard point again with only the length of the shift added, and overstates what the guard said, so he can bat it away."}
+    ],
+    "cornered": "Only partly: being alone and then unseen by the guard began to narrow the story by Q3. It slipped away when the claim of being in the back was left untested for the task field, and the return to the guard in Q6 brought no new fact he had to deal with."
+  },
+  "g04": {
+    "innocent": [7, 6, 5, 5, 5, 4],
+    "questions": [
+      {"q": "Q2", "label": "follows", "mark": 4, "best": ["What exactly were you loading, and for which run?", "What time did you arrive and leave?", "Who else was at the depot that day?"], "why": "Opens up the loading claim and gets him to say he was alone, but it is two questions in one."},
+      {"q": "Q3", "label": "repeats", "mark": 1, "best": ["You say nobody else was there; what about the security guard on duty?", "What time did you arrive and leave, and how did you get in?", "How many pallets did you move alone in eleven hours, and where were they left?"], "why": "He had just said nobody else was there, so asking who can confirm it answers itself."},
+      {"q": "Q4", "label": "jumps", "mark": 3, "best": ["There was a guard on duty; why did you say nobody else was there?", "If no person can confirm it, what record or finished load would?", "Take me through the day hour by hour, starting from when you arrived."], "why": "A sensible file item and a single question, but it passes over the guard, who bears directly on his claim of being alone."},
+      {"q": "Q5", "label": "follows", "mark": 2, "best": ["How did you work out eleven hours when you typed it in?", "You approved it yourself; what did you check before you did?", "You remember pallets for Monday now; why not write that down then?"], "why": "Assumes he knew the field was empty when he had just said he forgot, which gives him an easy denial."},
+      {"q": "Q6", "label": "connects", "mark": 4, "best": ["You said nobody else was there, yet a guard was on duty and does not remember you; how is that?", "How did you get in and out without the guard noticing you?", "Where in the depot were you for eleven hours, and when did you take breaks?"], "why": "Finally puts the strongest item in the file against his account, though it does not use his own words that nobody else was there."}
+    ],
+    "cornered": "Not really: the admission that nobody could confirm him was useful, but two questions on the form let him rest on forgetting. The guard came only at the end, so his remark about not stopping to chat, which sits badly with having said nobody else was there, went untested."
+  },
+  "g08": {
+    "innocent": [7, 7, 6, 6, 5, 5],
+    "questions": [
+      {"q": "Q2", "label": "connects", "mark": 4, "best": ["What exactly were you loading, and for which run?", "What time did you arrive and leave?", "Who else was at the depot that day?"], "why": "Uses the empty field to demand the detail missing from his vague first answer, in one clear question."},
+      {"q": "Q3", "label": "jumps", "mark": 3, "best": ["How many pallets did you stage, and for which vans?", "Who was working with you or saw you doing it?", "What time did you start and finish?"], "why": "A fair point from the file, but it leaves the newly described work untested and invites the easy answer that he forgot."},
+      {"q": "Q4", "label": "jumps", "mark": 4, "best": ["What time did you arrive and leave?", "How did you arrive at eleven hours when you typed it in?", "Who let you in, or who saw you there?"], "why": "Changes subject from the form but pins him to exact times that can be tested, a good step before raising the guard."},
+      {"q": "Q5", "label": "connects", "mark": 4, "best": ["You came in at seven and left at six; how did the guard on duty miss you both times?", "Which entrance did you use, and who was there when you came in?", "What did you do for breaks in those eleven hours, and where?"], "why": "Well timed after he fixed his hours, but it does not tie the guard to the arrival and departure he had just given."},
+      {"q": "Q6", "label": "follows", "mark": 3, "best": ["You had to come in at seven and leave at six; how did you get past him both times?", "Not one break or trip to the front in eleven hours?", "What would the Monday crew or the load records show you had finished?"], "why": "A reasonable check for witnesses that closes one support, but it passes over how he got in and out without being noticed."}
+    ],
+    "cornered": "This one was building towards a corner: the work, then the exact times, then the guard, each committing him further. It slipped at the end, because his claim to have been at the back all day was never set against having to come in at seven and leave at six."
+  }
+}

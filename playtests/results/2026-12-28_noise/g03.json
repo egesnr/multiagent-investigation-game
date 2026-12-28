@@ -1,0 +1,61 @@
+{
+ "suspect": "supplier",
+ "case": "case_files/restaurant_case.json",
+ "seconds": [
+  87.3,
+  31.3,
+  36.1,
+  19.0,
+  147.1
+ ],
+ "lines": [
+  {
+   "who": "investigator",
+   "text": "Walk me through this expense from the beginning. I want you to explain the $3,200 transaction."
+  },
+  {
+   "who": "suspect",
+   "text": "It was a business dinner, I ate with a supplier I met at the summit. Dinners like that are expensive."
+  },
+  {
+   "who": "investigator",
+   "text": "You said you dined with a supplier. Who was it?"
+  },
+  {
+   "who": "suspect",
+   "text": "His name was Erik, met him at the summit"
+  },
+  {
+   "who": "investigator",
+   "text": "The reservation at Vidblick was for one person. How did you dine with Erik?"
+  },
+  {
+   "who": "suspect",
+   "text": "I booked for myself, then he joined last minute. They just added a chair"
+  },
+  {
+   "who": "investigator",
+   "text": "Your calendar has no entry for that evening, and you never attached an itemized receipt or reported the charge within 24 hours. Why not?"
+  },
+  {
+   "who": "suspect",
+   "text": "It was last minute so no calendar entry. The receipt I just forgot, was travelling"
+  },
+  {
+   "who": "investigator",
+   "text": "You were aware of a $3,200 charge on your card. Policy requires any material transaction issue over $200 to be reported within 24 hours. You did not report it for three weeks. Why?"
+  },
+  {
+   "who": "suspect",
+   "text": "Didn't see it as an issue, it was a normal client dinner. Paperwork just slipped"
+  },
+  {
+   "who": "investigator",
+   "text": "You said the supplier was Erik. What is his full name and which company does he work for?"
+  },
+  {
+   "who": "suspect",
+   "text": "Erik Lindqvist i think. Don't remember the company, some logistics software firm"
+  }
+ ]
+}

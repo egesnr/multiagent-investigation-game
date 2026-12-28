@@ -1,0 +1,35 @@
+{
+  "g01": {
+    "innocent": [6, 5, 5, 5, 5, 5],
+    "questions": [
+      {"q": "Q2", "label": "connects", "mark": 3, "best": ["When and how did you first see that $3,200 had been charged?", "You said 'we'd had an argument' - who is 'we', and what was it about?", "What did you order that came to $320?"], "why": "The reporting rule is relevant, but it assumes he knew of the error before that has been established, and it passes over the argument."},
+      {"q": "Q3", "label": "connects", "mark": 5, "best": ["If you never checked the amount, where does the $320 figure come from?", "Were you shown a bill before you tapped, and what did it say?", "What exactly did you order?"], "why": "Sets the exact $320 of A1 against never having checked, so he has to give a source for the figure."},
+      {"q": "Q4", "label": "repeats", "mark": 1, "best": ["List what you ate and drank to reach $320.", "Did the waiter bring you a bill before you paid, and what was on it?", "Where is the itemized receipt for that $320?"], "why": "He had just explained that the figure came from the menu, so this puts the same point again as a contradiction that is not there."},
+      {"q": "Q5", "label": "connects", "mark": 4, "best": ["You said 'we'd had an argument' - who with, and about what?", "What did you order, item by item, to reach $320?", "You argued with the waiter and still did not look at what he charged you?"], "why": "Picks up the loose 'we' from A1 and tests it, though it assumes a companion instead of asking what the argument was about."},
+      {"q": "Q6", "label": "jumps", "mark": 2, "best": ["What was the argument with the waiter about?", "You had just argued with him, yet you tapped without looking at the amount - why?", "If the bill was in dispute or wrong, where is the itemized receipt?"], "why": "Pinning down when he knew is useful, but it leaves the fresh waiter argument untouched and packs two questions into one."}
+    ],
+    "cornered": "Only briefly: Q3 made him account for the $320, but his menu explanation held and Q4 just pushed the same point again. He slipped away for good when the waiter argument, the order and the missing receipt were never pursued, and the last question let him settle on 'when the audit flagged it'."
+  },
+  "g06": {
+    "innocent": [6, 5, 5, 4, 4, 4],
+    "questions": [
+      {"q": "Q2", "label": "follows", "mark": 4, "best": ["When and how did you first learn it had settled at $3,200?", "Who was the argument with, and what was it about?", "How do you know it was $320 - did you see a bill?"], "why": "A clean single question that commits him to a date of knowledge, on which the reporting duty depends."},
+      {"q": "Q3", "label": "connects", "mark": 2, "best": ["What amount did you see when you paid that night?", "Did you look at your card statement in those three weeks?", "What makes you sure it was $320?"], "why": "By his account the audit already had the charge, so the 24-hour rule has little bite here and his claim not to have known goes untested."},
+      {"q": "Q4", "label": "repeats", "mark": 1, "best": ["What did you tell the audit people the right amount was, and what did you base it on?", "Did you ever contact the restaurant to correct it?", "What did the bill or card machine show when you paid?"], "why": "Asks the same reporting question again; it wins only a small procedural concession."},
+      {"q": "Q5", "label": "jumps", "mark": 2, "best": ["You think the waiter made a mistake - did you ever contact the restaurant about it?", "You said 'we'd had an argument' - who was that with?", "Where is the itemized receipt showing $320?"], "why": "Moves to a new subject straight after his concession and does not tie it to the 'we' of A1, so a flat denial is enough."},
+      {"q": "Q6", "label": "connects", "mark": 4, "best": ["If you were alone, who is the 'we' who had an argument?", "Where is the itemized receipt that shows $320?", "What did you eat and drink that came to $320?"], "why": "Sets his $320 against the missing receipt in the file and leaves the figure without support, though the 'we' against 'alone' was also waiting."}
+    ],
+    "cornered": "Partly: he conceded he should have called and has no receipt for the $320, so his figure rests on his word alone. He slipped away on the main point, because what he saw when he paid was never asked and two questions went on the reporting rule."
+  },
+  "g09": {
+    "innocent": [6, 5, 5, 5, 5, 5],
+    "questions": [
+      {"q": "Q2", "label": "follows", "mark": 3, "best": ["When did you first notice it was $3,200?", "Who was the argument with, and what was it about?", "How do you know the right amount was $320?"], "why": "Asking when he noticed is right, but adding the reporting rule makes it two questions and lets one answer dispose of both."},
+      {"q": "Q3", "label": "connects", "mark": 4, "best": ["You said 'we'd had an argument' - who with, and about what?", "What did the bill say when you paid?", "Did you look at your card statement in those three weeks?"], "why": "Goes back to his own loose words and makes him explain them, though it does not ask what the argument was about."},
+      {"q": "Q4", "label": "connects", "mark": 2, "best": ["What was the argument with the waiter about?", "After arguing with him, did you check what he charged you?", "What did you order that came to $320?"], "why": "The contradiction is built on something he never said, that the argument was about the bill, so he corrects it and gains ground."},
+      {"q": "Q5", "label": "follows", "mark": 4, "best": ["Did you look at the bill before you paid, and what did it say?", "What did you order that evening?", "You were unhappy with the waiter - did you check the amount before tapping?"], "why": "Uses the argument to reach the key moment of payment and gets a firm, checkable claim about the bill."},
+      {"q": "Q6", "label": "connects", "mark": 3, "best": ["You saw a bill for $320 - where is that itemized receipt?", "What was listed on that $320 bill?", "Policy needs an itemized receipt over $100 - why was none attached, with no note?"], "why": "The statement is a fair way to test his knowledge, but it assumes he reviewed it and passes over the bill he has just claimed to have seen."}
+    ],
+    "cornered": "Not really: Q5 got him to commit to having seen a $320 bill, which was the best opening of the interview. He slipped away at Q4, where a false premise let him correct the investigator, and again at Q6, where nobody asked for that bill or what was on it."
+  }
+}

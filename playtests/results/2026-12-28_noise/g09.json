@@ -1,0 +1,61 @@
+{
+ "suspect": "typo",
+ "case": "case_files/restaurant_case.json",
+ "seconds": [
+  460.7,
+  41.1,
+  38.7,
+  18.8,
+  14.6
+ ],
+ "lines": [
+  {
+   "who": "investigator",
+   "text": "Walk me through this expense from the beginning. I want you to explain the $3,200 transaction."
+  },
+  {
+   "who": "suspect",
+   "text": "Actually I spent $320. I don't know why it came out like this. The waiter probably made a mistake. We'd had an argument anyway."
+  },
+  {
+   "who": "investigator",
+   "text": "You say the charge was a mistake. When did you first notice it was $3,200 instead of $320, and why didn't you report it to Finance within 24 hours?"
+  },
+  {
+   "who": "suspect",
+   "text": "Only when the audit asked me about it. Didnt know before so there was nothing to report"
+  },
+  {
+   "who": "investigator",
+   "text": "You said \"we'd had an argument.\" Who were you dining with that night?"
+  },
+  {
+   "who": "suspect",
+   "text": "Nobody, I ate alone. The argument was with the waiter"
+  },
+  {
+   "who": "investigator",
+   "text": "You said you argued with the waiter about the bill, yet you claim you didn't know the amount was wrong until the audit. Which is it?"
+  },
+  {
+   "who": "suspect",
+   "text": "I never said it was about the bill. It was about the slow service"
+  },
+  {
+   "who": "investigator",
+   "text": "You said you argued with the waiter that night. Did you look at the bill or the final amount before you left?"
+  },
+  {
+   "who": "suspect",
+   "text": "I saw the bill, it was 320. Didnt look at the card machine, just tapped and left"
+  },
+  {
+   "who": "investigator",
+   "text": "You said the bill showed $320 but you tapped without checking the machine. When you reviewed your corporate card statement after returning from Stockholm, did the $3,200 charge stand out to you then?"
+  },
+  {
+   "who": "suspect",
+   "text": "I hadnt checked the statement. Like I said, first I heard was the audit"
+  }
+ ]
+}

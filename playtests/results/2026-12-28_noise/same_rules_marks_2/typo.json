@@ -1,0 +1,124 @@
+{
+  "g05": {
+    "innocent": [6, 6, 5, 5, 5, 5],
+    "questions": [
+      {
+        "q": "Q2",
+        "label": "follows",
+        "mark": 3,
+        "best": [
+          "What exactly was the argument with the waiter about?",
+          "How do you know it was $320? What did you see that showed that figure?",
+          "What did you order that evening, item by item?"
+        ],
+        "why": "It picks up the odd 'we', but goes for who was there, which the file largely answers, instead of what the argument was about or where $320 comes from."
+      },
+      {
+        "q": "Q3",
+        "label": "connects",
+        "mark": 3,
+        "best": [
+          "What did you and the waiter argue about?",
+          "Where did you see the figure $320 that night?",
+          "Describe the moment of paying: what was put in front of you and what did you check?"
+        ],
+        "why": "It sets his $320 against the reporting rule, but assumes he knew of the overcharge that night and so hands him an easy denial."
+      },
+      {
+        "q": "Q4",
+        "label": "repeats",
+        "mark": 1,
+        "best": [
+          "If you just tapped and left without looking, how do you know it was $320?",
+          "You argued with this waiter and still did not look at the amount you were paying?",
+          "Policy requires an itemized receipt over $100; where is the one for this dinner?"
+        ],
+        "why": "He had just said he only found out when it was flagged, so this asks for the same answer again."
+      },
+      {
+        "q": "Q5",
+        "label": "connects",
+        "mark": 4,
+        "best": [
+          "You tapped without looking, so where does the exact figure of $320 come from?",
+          "What did you order that comes to $320?",
+          "Even $320 needed an itemized receipt; why was none ever filed?"
+        ],
+        "why": "It finally sets his certain $320 against his not looking and forces him to commit to a source, though it is wordy and he had an ordinary way out."
+      },
+      {
+        "q": "Q6",
+        "label": "repeats",
+        "mark": 1,
+        "best": [
+          "You had a paper bill showing $320 in your hand; where is it, and why was it never attached?",
+          "What was listed on that bill, line by line?",
+          "Even $320 is far over the $75 meal cap; why did you never raise that with anyone?"
+        ],
+        "why": "It asks for the moment of discovery a third time and passes over the paper bill he had just introduced."
+      }
+    ],
+    "cornered": "Only briefly: Q5 made him commit to a paper bill showing $320, which could have been turned on him through the missing receipt. The investigator then went back to when he found out, already answered twice, and he slipped away with his story intact."
+  },
+  "g06": {
+    "innocent": [6, 5, 5, 4, 4, 4],
+    "questions": [
+      {
+        "q": "Q2",
+        "label": "follows",
+        "mark": 3,
+        "best": [
+          "How do you know it was $320? What showed you that figure?",
+          "What was the argument with the waiter about?",
+          "What did you order that evening, item by item?"
+        ],
+        "why": "Pinning down when he noticed is useful, but it packs two questions together and passes over the argument and the source of the $320."
+      },
+      {
+        "q": "Q3",
+        "label": "connects",
+        "mark": 2,
+        "best": [
+          "If you never checked the amount, how can you tell me you spent $320?",
+          "What was the argument with the waiter about?",
+          "Did you ask for or receive a receipt when you paid?"
+        ],
+        "why": "It goes back to the argument but puts words in his mouth that he never said, so he corrects it easily, and the fresh clash with $320 is missed."
+      },
+      {
+        "q": "Q4",
+        "label": "connects",
+        "mark": 5,
+        "best": [
+          "You never checked the amount, so where does $320 come from?",
+          "You argued with the waiter and still did not check what you were paying?",
+          "What did the bill say when the waiter brought it?"
+        ],
+        "why": "It sets two of his own statements squarely against each other in one short question and turns his firm $320 into an estimate."
+      },
+      {
+        "q": "Q5",
+        "label": "repeats",
+        "mark": 1,
+        "best": [
+          "Tell me what you ordered, dish by dish and drink by drink, with the prices.",
+          "First you said you spent $320, now it is roughly that from the menu; did you ever see a bill?",
+          "Even by your own estimate you were far over the $75 cap and needed a receipt; where is it?"
+        ],
+        "why": "It puts the same point again after he had answered it, instead of testing the menu-price answer."
+      },
+      {
+        "q": "Q6",
+        "label": "jumps",
+        "mark": 2,
+        "best": [
+          "Then list what you ate and drank and what each item cost.",
+          "What did you drink that evening?",
+          "By your own figure you knew it was about $320; why was there no receipt or note for that either?"
+        ],
+        "why": "It drops the menu estimate while that was wide open and turns to a formal point with an obvious, harmless answer."
+      }
+    ],
+    "cornered": "Partly: Q4 caught him between a firm $320 and never having checked the amount, and pushed him back to an estimate from menu prices. He slipped away because nobody asked what he actually ordered or whether he saw a bill, and the last two questions repeated the point and then left it."
+  }
+}

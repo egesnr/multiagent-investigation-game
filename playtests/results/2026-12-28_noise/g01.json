@@ -1,0 +1,61 @@
+{
+ "suspect": "typo",
+ "case": "case_files/restaurant_case.json",
+ "seconds": [
+  11.4,
+  122.5,
+  239.2,
+  26.5,
+  33.8
+ ],
+ "lines": [
+  {
+   "who": "investigator",
+   "text": "Walk me through this expense from the beginning. I want you to explain the $3,200 transaction."
+  },
+  {
+   "who": "suspect",
+   "text": "Actually I spent $320. I don't know why it came out like this. The waiter probably made a mistake. We'd had an argument anyway."
+  },
+  {
+   "who": "investigator",
+   "text": "You're suggesting this was a mistake. If you believed the charge was wrong, why didn't you report it to Finance or the card issuer within 24 hours, as the policy requires?"
+  },
+  {
+   "who": "suspect",
+   "text": "I didn't notice it. I just tapped the card and left, never checked the amount"
+  },
+  {
+   "who": "investigator",
+   "text": "If you never checked the amount when you tapped the card, how do you know it should have been $320 instead of $3,200?"
+  },
+  {
+   "who": "suspect",
+   "text": "I saw the prices on the menu, I knew roughly what I ordered. about 320"
+  },
+  {
+   "who": "investigator",
+   "text": "You said you tapped the card and left without checking the amount, but now you say you knew it should be about $320 from the menu. Which is it?"
+  },
+  {
+   "who": "suspect",
+   "text": "Both. I knew what the food cost, I just didn't look at the card machine"
+  },
+  {
+   "who": "investigator",
+   "text": "You said \"we'd had an argument.\" Who were you dining with that night?"
+  },
+  {
+   "who": "suspect",
+   "text": "Nobody, I ate alone. I meant me and the waiter argued"
+  },
+  {
+   "who": "investigator",
+   "text": "At what point did you first become aware that the charge was $3,200 rather than about $320, and what did you do about it?"
+  },
+  {
+   "who": "suspect",
+   "text": "When the audit flagged it. Then I told them it was wrong, thats it"
+  }
+ ]
+}

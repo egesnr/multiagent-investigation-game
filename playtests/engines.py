@@ -59,6 +59,8 @@ def pace(client, slots: int = 3) -> None:
     rest = Path(f"/tmp/rest_{os.environ.get('TEST_KEY', 'nvidia')}")
 
     def create(**kw):
+        if "TEST_TEMPERATURE" in os.environ:        # otherwise the host's own default
+            kw["temperature"] = float(os.environ["TEST_TEMPERATURE"])
         for i in range(40):
             with _slot(slots):
                 # A refused call counts against the limit too, so after a

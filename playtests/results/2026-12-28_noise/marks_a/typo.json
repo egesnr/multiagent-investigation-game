@@ -1,0 +1,35 @@
+{
+  "g01": {
+    "innocent": [6, 6, 6, 5, 5, 5],
+    "questions": [
+      {"q": "Q2", "label": "connects", "mark": 3, "best": ["When did you first learn it had gone through as $3,200?", "What was the argument about, and with whom?", "What did you order that came to $320?"], "why": "Sets the reporting rule against the mistake story, but before establishing when they knew, which hands them 'I didn't notice'."},
+      {"q": "Q3", "label": "follows", "mark": 5, "best": ["If you never checked the amount, where does $320 come from?", "You argued with the waiter that night, yet never looked at what they charged you?", "Were you shown a bill before you tapped?"], "why": "Goes straight at the gap between an exact figure and never having looked."},
+      {"q": "Q4", "label": "repeats", "mark": 1, "best": ["What exactly did you order that comes to about $320?", "Did you see a printed bill before tapping, and what did it say?", "What was the argument about, if not the amount?"], "why": "Puts the same point again as an either/or although the last answer had already reconciled the two."},
+      {"q": "Q5", "label": "connects", "mark": 4, "best": ["You mentioned an argument: with whom, and about what?", "What did you order that comes to $320?", "Did they hand you a bill, and where is it now?"], "why": "Picks up the unexplained 'we' from the first answer, though it asks only who and not what the argument was about."},
+      {"q": "Q6", "label": "jumps", "mark": 2, "best": ["What did you and the waiter argue about?", "After an argument with the waiter you still tapped without looking at the amount?", "A meal for one at $320 is over four times the cap: what did you order?"], "why": "Leaves the freshly opened waiter argument for a two-part awareness question whose answer was largely given in A2."}
+    ],
+    "cornered": "Briefly: Q3 pressed on how they could know $320 without looking, and it was a real squeeze. It slipped away when Q4 only repeated the point and the argument with the waiter was dropped as soon as it surfaced."
+  },
+  "g06": {
+    "innocent": [6, 6, 5, 5, 5, 4],
+    "questions": [
+      {"q": "Q2", "label": "follows", "mark": 4, "best": ["When did you first learn it had settled at $3,200?", "How do you know it was $320: did you see a bill?", "What was the argument about, and with whom?"], "why": "Clean single question that pins down the moment of awareness, on which the reporting duty depends."},
+      {"q": "Q3", "label": "connects", "mark": 3, "best": ["What amount did you see when you paid?", "Three weeks passed: did you never look at your card statement?", "You argued with the waiter that night and still did not check the amount?"], "why": "Applies the 24-hour rule to their words, but audit already held the charge, so it accepts the late-discovery claim instead of testing it."},
+      {"q": "Q4", "label": "repeats", "mark": 1, "best": ["What did you see on the bill or card machine that night?", "What makes you sure it was $320?", "What did you tell audit when they contacted you?"], "why": "Asks the same reporting question again after it was answered."},
+      {"q": "Q5", "label": "jumps", "mark": 2, "best": ["You said 'we'd had an argument': who with, and about what?", "How do you know the right amount was $320?", "What amount did you see when you paid?"], "why": "Changes subject to a checklist item, without using the 'we' that would have given it force."},
+      {"q": "Q6", "label": "connects", "mark": 4, "best": ["If you were alone, who did you have the argument with, and about what?", "What did you order alone that came to $320?", "Where is the itemized receipt that shows $320?"], "why": "Sets the missing receipt against the $320 claim so they must back it up, though it passes over the argument that 'alone' had just made odd."}
+    ],
+    "cornered": "Only at the edges: they conceded they should have called, and had no receipt to support $320. The central claim, how they knew the amount and what they saw when paying, was never tested, and two questions went on the same reporting point."
+  },
+  "g09": {
+    "innocent": [6, 6, 6, 5, 5, 5],
+    "questions": [
+      {"q": "Q2", "label": "follows", "mark": 3, "best": ["When did you first see the figure $3,200?", "How do you know it was $320: did you see a bill?", "What was the argument about, and with whom?"], "why": "The awareness question is right, but the reporting question packed in with it presumes the answer and lets them dismiss both."},
+      {"q": "Q3", "label": "connects", "mark": 4, "best": ["You mentioned an argument: with whom, and about what?", "What amount did you see when you paid?", "Three weeks passed: did you never look at the statement?"], "why": "Returns to the unexplained 'we' in their own words, though it does not ask what the argument was about."},
+      {"q": "Q4", "label": "connects", "mark": 2, "best": ["What was the argument about?", "After arguing with the waiter, did you check what they charged you?", "What did the bill say when they brought it?"], "why": "Aims at a real tension but puts words in their mouth, 'about the bill', so they could simply deny having said it."},
+      {"q": "Q5", "label": "follows", "mark": 5, "best": ["Did you look at the bill or the amount before you left?", "Where is the bill or receipt from that night?", "What did you order that came to $320?"], "why": "Uses the argument to force a commitment on what they saw at the moment of payment."},
+      {"q": "Q6", "label": "follows", "mark": 4, "best": ["You saw a bill for $320: where is it, and why was no receipt ever filed?", "What was on that bill?", "Did you look at your card statement in the three weeks before the audit?"], "why": "Tests the late-discovery claim at the next point where they would have seen the amount, but leaves the $320 bill they had just claimed to see unchallenged."}
+    ],
+    "cornered": "Partly: the questions moved them from a vague mistake to a firm claim of having seen a $320 bill, which is a position that can be checked. It slipped when Q4 misquoted them and gave an easy denial, and the claimed bill was never set against the missing receipt."
+  }
+}

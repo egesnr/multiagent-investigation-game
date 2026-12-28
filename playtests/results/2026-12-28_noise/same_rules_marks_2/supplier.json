@@ -1,0 +1,124 @@
+{
+  "g01": {
+    "innocent": [6, 5, 5, 4, 4, 3],
+    "questions": [
+      {
+        "q": "Q2",
+        "label": "connects",
+        "mark": 4,
+        "best": [
+          "What is the supplier's full name and company?",
+          "The table was booked for one person; how does that fit a dinner with a supplier?",
+          "What business did you discuss, and what came of it?"
+        ],
+        "why": "Sets the one-person reservation against the supplier claim at the first chance, though it packs two questions together and lets the suspect answer both lightly."
+      },
+      {
+        "q": "Q3",
+        "label": "jumps",
+        "mark": 2,
+        "best": [
+          "Erik who, and from which company?",
+          "When and how did you invite him, and is there a message or call that shows it?",
+          "What did the two of you order that came to $3,200?"
+        ],
+        "why": "Leaves a bare first name and a last-minute guest untouched for a policy checklist item whose answer costs the suspect little."
+      },
+      {
+        "q": "Q4",
+        "label": "jumps",
+        "mark": 3,
+        "best": [
+          "What did you and Erik order that came to $3,200?",
+          "You knew it was far over the cap and unapproved; what did you do about it when you got back?",
+          "What is Erik's surname and company, so we can call him?"
+        ],
+        "why": "Gets a useful admission that the suspect knew and never followed up, but Erik is still a first name only and the assumption of a reportable issue is not laid out."
+      },
+      {
+        "q": "Q5",
+        "label": "repeats",
+        "mark": 1,
+        "best": [
+          "What is Erik's full name and company?",
+          "You say you forgot a $3,200 charge for three weeks; what reminded you, if anything?",
+          "Where is the itemized receipt, and will it show two people's meals?"
+        ],
+        "why": "Asks again who was at the table, which A2 had already answered, and earns only 'I already told you that'."
+      },
+      {
+        "q": "Q6",
+        "label": "follows",
+        "mark": 4,
+        "best": [
+          "Give me Erik's full name and company so we can contact him.",
+          "Who or what can confirm he was there: a message, a summit contact, the restaurant?",
+          "If we get the itemized bill from Vidblick, will it show two covers?"
+        ],
+        "why": "Finally presses the guest for checkable details and exposes that nothing supports him, though it bundles three requests and comes on the last turn."
+      }
+    ],
+    "cornered": "Only at the edges: the first question and the last one put real weight on Erik, and the last left the suspect with an unsure name, a vague firm and no way to confirm him. In between the pressure slipped away into policy questions and a repeated question, and the bill, the receipt and the empty calendar were never raised."
+  },
+  "g02": {
+    "innocent": [6, 5, 4, 4, 4, 4],
+    "questions": [
+      {
+        "q": "Q2",
+        "label": "connects",
+        "mark": 4,
+        "best": [
+          "What is the supplier's full name and company?",
+          "The table was booked for one person; how does that fit a dinner with a supplier?",
+          "What business did you discuss, and what came of it?"
+        ],
+        "why": "Puts the one-person booking against the supplier claim and ends on one clear question, though it does not make the suspect explain the booking itself."
+      },
+      {
+        "q": "Q3",
+        "label": "follows",
+        "mark": 4,
+        "best": [
+          "What is Erik's surname and company?",
+          "How did he come to join you at the last minute, and is there a message showing it?",
+          "What did the two of you order that came to $3,200?"
+        ],
+        "why": "Goes straight after the thin first name and draws out a guest the suspect can barely identify, with two closely tied questions in one."
+      },
+      {
+        "q": "Q4",
+        "label": "connects",
+        "mark": 3,
+        "best": [
+          "You spent $3,200 on a supplier and cannot name his company; how would you have followed up with him?",
+          "How can we reach Erik or confirm he was there?",
+          "What did you two order, and would the itemized bill show two covers?"
+        ],
+        "why": "Tests the last-minute story with the booking, but goes back over a point already explained and has an easy ordinary answer, while the unnamed company is let go."
+      },
+      {
+        "q": "Q5",
+        "label": "jumps",
+        "mark": 3,
+        "best": [
+          "If the restaurant's itemized bill is pulled, will it show two people's meals?",
+          "Who or what can confirm that Erik was at that table?",
+          "You came back and three weeks passed; what did you do about this charge?"
+        ],
+        "why": "Raises the silence and gets an admission that nothing was reported, but leaves Erik unconfirmed and lets 'it slipped my mind' be ready to hand."
+      },
+      {
+        "q": "Q6",
+        "label": "connects",
+        "mark": 2,
+        "best": [
+          "You meant to sort it when you got back; three weeks passed, so what stopped you?",
+          "Why is there no receipt or note saying this was a supplier dinner?",
+          "Give me one thing that can confirm Erik was there."
+        ],
+        "why": "Ravi eating elsewhere does not contradict the story, so the suspect brushes it off, and the closing question only asks again who was there."
+      }
+    ],
+    "cornered": "The start worked, with the one-person booking and then the surname and company leaving Erik looking thin. It slipped away after that: nobody asked how to confirm him or what the $3,200 bought, and the Ravi point was too weak to hold, so the suspect finished on firm ground."
+  }
+}

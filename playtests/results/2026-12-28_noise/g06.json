@@ -1,0 +1,61 @@
+{
+ "suspect": "typo",
+ "case": "case_files/restaurant_case.json",
+ "seconds": [
+  29.9,
+  29.5,
+  9.4,
+  16.3,
+  284.2
+ ],
+ "lines": [
+  {
+   "who": "investigator",
+   "text": "Walk me through this expense from the beginning. I want you to explain the $3,200 transaction."
+  },
+  {
+   "who": "suspect",
+   "text": "Actually I spent $320. I don't know why it came out like this. The waiter probably made a mistake. We'd had an argument anyway."
+  },
+  {
+   "who": "investigator",
+   "text": "You said it should have been $320. When did you discover it had settled for $3,200?"
+  },
+  {
+   "who": "suspect",
+   "text": "Only when the audit people contacted me about it. Three weeks after or so"
+  },
+  {
+   "who": "investigator",
+   "text": "You say you only learned of the $3,200 charge when audit contacted you. Once you saw it, why didn't you report it to Finance or the card issuer within 24 hours, as policy requires?"
+  },
+  {
+   "who": "suspect",
+   "text": "Audit already had it by then, I figured that counted as reported"
+  },
+  {
+   "who": "investigator",
+   "text": "You say audit already had it, but that's not you reporting it. Once you knew the charge was wrong, why didn't you contact Finance or the card issuer yourself within 24 hours?"
+  },
+  {
+   "who": "suspect",
+   "text": "I just told you. I thought audit was handling it. Ok, I should have called, I didn't"
+  },
+  {
+   "who": "investigator",
+   "text": "Who were you dining with at Vidblick on September 4?"
+  },
+  {
+   "who": "suspect",
+   "text": "Nobody, I ate alone"
+  },
+  {
+   "who": "investigator",
+   "text": "You say the correct amount was $320. Where is the itemized receipt showing that?"
+  },
+  {
+   "who": "suspect",
+   "text": "Dont have it. I think I left it on the table, I was annoyed and just left"
+  }
+ ]
+}

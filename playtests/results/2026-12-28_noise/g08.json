@@ -1,0 +1,61 @@
+{
+ "suspect": "depot",
+ "case": "case_files/overtime_case.json",
+ "seconds": [
+  83.1,
+  19.9,
+  187.1,
+  47.0,
+  51.0
+ ],
+ "lines": [
+  {
+   "who": "investigator",
+   "text": "Walk me through this from the beginning. I want you to explain the eleven hours of overtime on Saturday, October 10."
+  },
+  {
+   "who": "suspect",
+   "text": "I was at the depot on Saturday, there was loading, it took all day."
+  },
+  {
+   "who": "investigator",
+   "text": "The task field on that overtime entry is empty. What specific work were you doing at the depot?"
+  },
+  {
+   "who": "suspect",
+   "text": "Getting the Monday loads ready, picking pallets and staging them by the doors."
+  },
+  {
+   "who": "investigator",
+   "text": "You self-approved this entry on Monday, October 12. Why was the task field left blank when policy requires you to record the task?"
+  },
+  {
+   "who": "suspect",
+   "text": "Just forgot, I was rushing on Monday morning."
+  },
+  {
+   "who": "investigator",
+   "text": "What time did you arrive at the Halden depot and what time did you leave on Saturday, October 10?"
+  },
+  {
+   "who": "suspect",
+   "text": "Got in about 7, left around 6 in the evening."
+  },
+  {
+   "who": "investigator",
+   "text": "Tomasz Wrona was the security guard on duty that Saturday. He says he does not remember seeing you at the depot. How do you explain that?"
+  },
+  {
+   "who": "suspect",
+   "text": "I was inside at the back all day, didnt stop to chat with him. Not remembering isnt the same as me not being there"
+  },
+  {
+   "who": "investigator",
+   "text": "You say you were at the back all day. Can you name anyone else who saw you working at the Halden depot that Saturday?"
+  },
+  {
+   "who": "suspect",
+   "text": "No, I was on my own in there."
+  }
+ ]
+}

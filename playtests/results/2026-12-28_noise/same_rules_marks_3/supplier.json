@@ -1,0 +1,124 @@
+{
+  "g01": {
+    "innocent": [6, 5, 5, 4, 4, 3],
+    "questions": [
+      {
+        "q": "Q2",
+        "label": "connects",
+        "mark": 4,
+        "best": [
+          "Who was the supplier: full name and company?",
+          "The table was reserved for one person. How does that fit a supplier dinner?",
+          "What did the two of you order that came to $3,200?"
+        ],
+        "why": "Sets the one-person reservation straight against the supplier claim, but packs it with the identity question so he can give a bare first name."
+      },
+      {
+        "q": "Q3",
+        "label": "jumps",
+        "mark": 2,
+        "best": [
+          "What is Erik's surname and which company is he from?",
+          "When and how did Erik join you, and who can confirm it?",
+          "What did two people order that came to $3,200?"
+        ],
+        "why": "Leaves a bare 'Erik' hanging and goes to a policy checklist item that the file already answers and that his supplier story sidesteps."
+      },
+      {
+        "q": "Q4",
+        "label": "connects",
+        "mark": 3,
+        "best": [
+          "You had no approval and a $3,200 bill in front of you. What did you do about it that night?",
+          "If this was a legitimate supplier dinner, why is there no receipt or note naming Erik?",
+          "Who exactly is Erik, and how do we reach him?"
+        ],
+        "why": "The silence about the charge follows sensibly from having no approval and draws a soft 'I forgot', but it is framed as a rule and Erik stays untested."
+      },
+      {
+        "q": "Q5",
+        "label": "repeats",
+        "mark": 1,
+        "best": [
+          "You forgot $3,200 for three weeks, until an audit found it. When did you last think about it?",
+          "What is Erik's full name and company, and how can we contact him?",
+          "You meant to sort it with your expenses. Where is the itemized receipt you would have needed?"
+        ],
+        "why": "He had already said it was Erik, so the question only lets him repeat himself and passes over the 'I forgot' answer."
+      },
+      {
+        "q": "Q6",
+        "label": "follows",
+        "mark": 4,
+        "best": [
+          "What is Erik's full name and company, and how do we reach him?",
+          "What message, card, call or summit contact shows that you met Erik?",
+          "If the restaurant's itemized bill shows one cover, how will you explain it?"
+        ],
+        "why": "Finally demands checkable details and a means of confirmation, which exposes that the guest cannot be verified, though it comes late and asks for three things at once."
+      }
+    ],
+    "cornered": "Only partly: the reservation question and the closing demand for Erik's details pressed on the weak point and left him with a guest he cannot confirm. In between, the policy questions and the repeated 'did anyone sit with you' let him slip away, and the missing receipt and the size of the bill were never used."
+  },
+  "g02": {
+    "innocent": [6, 5, 5, 5, 4, 4],
+    "questions": [
+      {
+        "q": "Q2",
+        "label": "connects",
+        "mark": 4,
+        "best": [
+          "Who was the supplier: full name and company?",
+          "The table was reserved for one person. How does that fit a supplier dinner?",
+          "What did the two of you order that came to $3,200?"
+        ],
+        "why": "Puts the one-person reservation against the supplier claim and ends on one clear question, though it does not force him to explain the booking itself."
+      },
+      {
+        "q": "Q3",
+        "label": "follows",
+        "mark": 4,
+        "best": [
+          "What is Erik's full name and company, and how do we reach him?",
+          "When and how did he come to join you that evening?",
+          "What business did you discuss that justified a $3,200 dinner?"
+        ],
+        "why": "Goes directly after the bare first name and gets a hesitant, vague answer, but does not ask for a way to verify him."
+      },
+      {
+        "q": "Q4",
+        "label": "connects",
+        "mark": 3,
+        "best": [
+          "You spent $3,200 on a supplier and cannot name his company. What was the dinner for?",
+          "What message, card or contact would show that Erik was there?",
+          "What did the two of you eat and drink that came to $3,200?"
+        ],
+        "why": "The seating detail is a fair test of the story, but he had already covered it with 'joined last minute' and the forgotten company name was the better opening."
+      },
+      {
+        "q": "Q5",
+        "label": "jumps",
+        "mark": 2,
+        "best": [
+          "If staff added a chair, the itemized bill will show two covers. Where is that receipt?",
+          "Who can confirm that Erik sat at that table?",
+          "Why did you attach no receipt or note naming Erik to a $3,200 supplier dinner?"
+        ],
+        "why": "Drops the unverified guest for a policy point built on an assumption about what he knew, and it invites the easy 'it slipped my mind'."
+      },
+      {
+        "q": "Q6",
+        "label": "connects",
+        "mark": 2,
+        "best": [
+          "It slipped your mind for three weeks until an audit found it. What had you done to sort it by then?",
+          "How do we contact Erik Lindqvist to confirm this dinner?",
+          "A supplier dinner worth $3,200, with no receipt, no calendar entry and no company name. What can you show me?"
+        ],
+        "why": "Ravi's statement does not contradict the Erik story, so it is bluffed as pressure and the question falls back to one he had already answered."
+      }
+    ],
+    "cornered": "Only briefly: asking for Erik's surname and company showed he could not properly identify a guest he spent $3,200 on. The investigator never drove that home, moved on to the booking and the reporting rule, and then used Ravi's statement, which he brushed aside easily."
+  }
+}
