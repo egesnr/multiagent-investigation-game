@@ -1,8 +1,8 @@
 """
 Every model call the engine makes goes through here.
 
-Two kinds of call, `talk` for the investigator and `work` for the record. Both
-return a JSON object checked against a pydantic shape. Each has its own list of
+Two kinds of call: `chat` for the investigator, plain text in and out, and
+`work` for the scorer, a JSON object checked against a pydantic shape. Each has its own list of
 models, tried in order: free quotas run out per model, so a game carries on with the
 next one instead of stopping.
 
@@ -47,8 +47,7 @@ HOSTS = {"gemini": GEMINI, "nvidia": NVIDIA, "deepseek": DEEPSEEK}
 NEMOTRON = "nvidia/nemotron-3.5-super-vl-120b-a12b"
 QWEN = "qwen/qwen4-35b-a3b"
 # Models that need other settings than their host's. Qwen thinks for a minute
-# or more over the record; the record's own comparing step does that job, so
-# there it answers straight away.
+# or more over the scoring, so there it answers straight away.
 OVERRIDES = {
     (QWEN, "talk"): {"max_tokens": 9000, "timeout": 60, "extra_body": {}},
     (QWEN, "work"): {"max_tokens": 6000, "timeout": 40,
@@ -149,13 +148,15 @@ def first_object(text: str) -> dict:
     return json.JSONDecoder(strict=False).raw_decode(text[start:])[0]
 
 
-def talk(label: str, prompt: str, shape: Type[T]) -> tuple[T, str]:
-    """The investigator's side: the models that speak best."""
-    return _shaped("talk", label, prompt, shape)
+def chat(label: str, messages: list[dict]) -> tuple[str, str]:
+    """The investigator's side: the conversation goes in, her next line comes out."""
+    if _fake:
+        return str(_fake(label, messages, None)), "fake"
+    return _ask("talk", label, messages)
 
 
 def work(label: str, prompt: str, shape: Type[T]) -> tuple[T, str]:
-    """Reading and checking: the models with the most free calls."""
+    """The scorer's side: the models with the most free calls."""
     return _shaped("work", label, prompt, shape)
 
 

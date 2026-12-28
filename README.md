@@ -2,47 +2,52 @@
 
 An open-world suspect interview. You are the suspect; the investigator, Dana Whitfield, is a model.
 
-> This is the `baseline` branch. The room is run by the `interview/` package. The original pipeline is still here, untouched: `ENGINE=v1 python server.py`.
+> This is the `baseline` branch: the plainest version that plays. Its only job is to be the line that cleverer versions have to beat. The engine that used to have this name, with a record keeper and notes, is on the `challenger` branch. The original pipeline is still here, untouched: `ENGINE=v1 python server.py`.
 
 ## How a turn works
 
 ```
-your answer ──┬──> Dana           file + policy + the whole conversation + her notes so far
-              │                   she prepares (sets your answer beside everything before it), then speaks
-              │
-              └──> record keeper  sets the new answer beside each earlier answer and each item
-                     │            in the file; what cannot both be true becomes a note
-                     ├─> second look   does the note read the words correctly?
-                     ├─> raised?       did Dana put an open point to you, did you explain it?
-                     └─> points, decided in code → board, meter, and Dana's notes for the next turn
-
-after the last question ──> the records are opened → yellow turns red or comes off → ending
+your answer ──┬──> Dana     case file + policy + goal + the interview as a chat ──> her next question
+              └──> scorer   what did this answer do? ──> points, decided in code
 ```
 
-The two sides run at the same time, so you wait for the slower one, not for both. Dana sees the notes but never the points; you see the points.
+Two model calls, side by side. Dana's prompt says what she holds and that she should ask her next question. It has no advice on how to think or what to ask, and she sees no notes and no points.
 
 | File | What it does |
 |---|---|
-| `interview/dana.py` | her one prompt: prepare, then speak |
-| `interview/record.py` | the record keeper, its checks, and every point value |
-| `interview/verdict.py` | admissions, the records check, the ending |
+| `interview/dana.py` | the investigator, one plain prompt |
+| `interview/score.py` | the scorer, every point value, the ending |
 | `interview/engine.py` | the game loop |
 | `interview/case.py` | reads any case file |
 | `interview/llm.py` | which models are asked, in which order |
-
-Whatever costs you a lot is a question of its own to the model, never one more item on a list: whether a point was really raised, whether you really took a claim back, whether you really admitted intent, whether a record really proves you wrong.
 
 ## Points
 
 | | yellow (suspicion) | red (settled, stays) |
 |---|---|---|
-| an explanation the records can check | 24 or 12 | 60 or 30 if they prove it false |
-| something that does not fit | 12 or 6 | 30 or 15 once she raised it and you could not explain it |
-| giving no account when asked | | 0, 15, 25, 40 |
-| admitting you meant to keep it, or kept quiet so nobody would find out | | 80 |
+| an explanation the records can check | 20 | 60 if they prove it false |
+| two things that cannot both be true | 10 | 25 once she raised it and it stayed unexplained |
+| admitting the act or a broken rule | | 20, then 10 for each one more |
+| admitting you meant to keep it or hide it | | 80 |
+| refusing to answer | | 15 |
 | abuse or threats | | 15 |
 
-80 red ends it as fraud, never before your third answer. Yellow never convicts: at the end it turns red or comes off. Below 80 the ending is a broken rule, or nothing at all if your account held.
+80 red ends it as fraud, never before your third answer.
+
+## Comparing detectives
+
+`playtests/` puts `baseline`, `challenger` and `main` through the same thing, on the same model.
+
+- `moments.py`, `run_moments.py`: moments from games Ege played. Everything up to the moment stays as it was, she only gets to say the next line again, three times.
+- `table.py`: live games, dealt as A, B and C so the player does not know who is who. The player holds facts, not lines, so a different order of questions does not break the game.
+
+The other two engines are read from worktrees next to this folder:
+
+```bash
+git worktree add ../challenger challenger
+git worktree add --detach ../main_engine main
+python playtests/run_moments.py challenger out 3
+```
 
 ## Run
 
@@ -62,7 +67,7 @@ A `.env` with `GOOGLE_API_KEY` is enough. `NVIDIA_API_KEY` adds a free backup (Q
 | `CASE_FILE` | `case_files/restaurant_case.json` | |
 | `ENGINE` | `baseline` | `v1` runs the original pipeline |
 
-Every interview is saved to `interview_logs/`, with what was put on the record and what was dropped, turn by turn.
+Every interview is saved to `interview_logs/`, turn by turn.
 
 ## Deploy (Render)
 

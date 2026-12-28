@@ -7,30 +7,26 @@ The game loop.
     ...
     verdict = game.resolve()            # once result["ended"]
 
-Each turn two calls run side by side: the investigator answers, and the record
-keeper writes down what the answer did. The player waits for the slower one,
-not for both. If the record keeper fails, the interview goes on and the next
-turn reads both answers; if the investigator fails, the answer is not used up.
+Two calls per answer, side by side: Dana speaks, the scorer scores. If the
+scorer fails the interview goes on and the next turn scores both answers; if
+Dana fails, the answer is not used up.
 """
 
 from __future__ import annotations
 
-import copy
 import json
 import os
 import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from . import dana, llm, record as rec
+from . import dana, llm, score
 from .case import DEFAULT_CASE_PATH, Case
-from .verdict import admits, settle
 
 MAX_QUESTIONS = 8
 EARLIEST_ARREST = 3          # nobody is caught before their third answer
 LOG_DIR = Path(os.environ.get("INTERVIEW_LOG_DIR", "interview_logs"))
 _pool = ThreadPoolExecutor(max_workers=8)
-_side = ThreadPoolExecutor(max_workers=8)     # for calls made from inside a _pool job
 
 
 class Game:
@@ -38,7 +34,7 @@ class Game:
         self.case = Case(case_path)
         self.max_questions = max_questions
         self.lines: list[dict] = []
-        self.record = rec.Record()
+        self.board = score.Board()
         self.answers = 0
         self.ended = False
         self.decided_in_room = False
@@ -51,7 +47,6 @@ class Game:
         self.lines = [{"who": "investigator", "text": q}]
         return q
 
-    # ------------------------------------------------------------ one answer
     def turn(self, answer: str) -> dict:
         if self.ended:
             raise RuntimeError("the interview has ended")
@@ -63,106 +58,56 @@ class Game:
         n = self.answers + 1
         left = self.max_questions - n + 1       # times she can still speak
 
-        reading = _pool.submit(self._read, lines, n)
-        try:
-            line, model = dana.speak(self.case, lines, left, self.record)
-        except llm.ModelUnavailable:
-            reading.cancel()
-            raise                               # the answer stands unsent
-        new_record, dropped, keeper = reading.result()
+        scoring = _pool.submit(self._score, lines)
+        said, model = dana.speak(self.case, lines, left)
+        spoke = time.perf_counter()
+        board, dropped, scorer = scoring.result()
 
-        red, _ = new_record.points(self.case.threshold)
+        red, yellow = board.points(self.case.threshold)
         decided = red >= self.case.threshold and n >= EARLIEST_ARREST
-        if decided and left > 1:
-            # She has enough. What she was about to ask becomes her last word.
-            line, model = dana.speak(self.case, lines, 1, new_record)
+        if decided and left > 1:                # it is over: what she says now is her closing line
+            said, model = dana.speak(self.case, lines, 1)
 
-        said = line.say
-        before = {(e.id, e.kind): e for e in self.record.board(self.case.threshold)}
+        before = {(c["id"], c["kind"]) for c in self.board.cards(self.case.threshold)}
+        cards = board.cards(self.case.threshold)
         self.lines = lines + [{"who": "investigator", "text": said}]
-        self.record, self.answers = new_record, n
-        self.decided_in_room = decided
+        self.board, self.answers, self.decided_in_room = board, n, decided
         self.ended = decided or left <= 1
-
-        board = self.record.board(self.case.threshold)
-        red, yellow = self.record.points(self.case.threshold)
         result = {
             "blocked": False,
             "question_count": n,
             "max_questions": self.max_questions,
-            "score": red + yellow,
-            "red": red,
-            "yellow": yellow,
-            "threshold": self.case.threshold,
+            "score": red + yellow, "red": red, "yellow": yellow, "threshold": self.case.threshold,
             "next_line": said,
-            # New on the board this turn, or just turned from yellow to red.
-            "findings": [{"id": e.id, "tag": e.tag, "kind": e.kind, "points": e.points}
-                         for e in board if (e.id, e.kind) not in before],
-            "board": [e.model_dump(exclude={"text"}) for e in board],
+            "findings": [{k: c[k] for k in ("id", "tag", "kind", "points")}
+                         for c in cards if (c["id"], c["kind"]) not in before],
+            "board": [{k: c[k] for k in ("id", "tag", "kind", "points", "turn")} for c in cards],
             "ended": self.ended,
             "decided_in_room": decided,
             "seconds": round(time.perf_counter() - started, 1),
         }
-        self.turns.append({"answer": answer, "said": said, "prepared": line.model_dump(exclude={"say"}), "model": model, "record_model": keeper,
-                           "dropped": dropped, "red": red, "yellow": yellow, "seconds": result["seconds"],
-                           "board": [e.model_dump() for e in board]})
+        self.turns.append({"answer": answer, "said": said, "model": model, "scorer": scorer, "dropped": dropped,
+                           "red": red, "yellow": yellow, "seconds": result["seconds"],
+                           "dana_seconds": round(spoke - started, 1), "board": cards})
         self._save()
         return result
 
-    def _read(self, lines: list[dict], n: int) -> tuple[rec.Record, list[str], str]:
-        """The record after this answer, worked out on a copy."""
-        new = self.record.model_copy(deep=True)
-        raising = _side.submit(rec.raised, self.case, lines, self.record, self.record.read_up_to)
+    def _score(self, lines: list[dict]) -> tuple[score.Board, list[str], str]:
         try:
-            reading, model = rec.read(self.case, lines, new)
-            settled = raising.result()
-            back = rec.retracted(lines, new, reading)
+            return score.read(self.case, lines, self.board)
         except llm.ModelUnavailable as exc:
-            return new, [f"not read yet: {exc}"], "-"
-        dropped = rec.apply(self.case, lines, new, reading, back)
-        self._settle(new, settled)
-        try:
-            dropped += rec.second_look(self.case, lines, new)
-        except llm.ModelUnavailable:
-            pass                                # looked at again next turn
-        # What the investigator noticed herself is new on the record, but the
-        # suspect has already answered to it.
-        known = {x.id for x in self.record.conflicts}
-        if any(x.id not in known and x.status == "open" and x.turn <= self.record.read_up_to for x in new.conflicts):
-            late = new.model_copy(deep=True)
-            late.conflicts = [x for x in late.conflicts if x.id not in known and x.turn <= self.record.read_up_to]
-            try:
-                self._settle(new, rec.raised(self.case, lines, late, self.record.read_up_to))
-            except llm.ModelUnavailable:
-                pass
-        if reading.intent and not new.intent:
-            try:
-                if admits(self.case, lines, reading.intent):
-                    new.intent, new.intent_turn = reading.intent, n
-                else:
-                    dropped.append(f"no admission: {reading.intent}")
-            except llm.ModelUnavailable:
-                pass                            # the final reading will catch it
-        return new, dropped, model
+            return self.board, [f"not scored yet: {exc}"], "-"
 
-    @staticmethod
-    def _settle(record: rec.Record, settled: dict[str, tuple[str, int]]) -> None:
-        for x in record.conflicts:
-            if x.id in settled:
-                x.status, x.settled_turn = settled[x.id]
-
-    # ------------------------------------------------------------ afterwards
     def resolve(self) -> dict:
         if not self.ended:
             raise RuntimeError("the interview is still going")
         if self.verdict is None:
-            record = copy.deepcopy(self.record)
-            if record.read_up_to < self.answers:
-                record, dropped, model = self._read(self.lines, self.answers)
-                if model == "-":
-                    raise llm.ModelUnavailable(dropped[0])
-            self.verdict = settle(self.case, self.lines, record, self.decided_in_room)
-            self.record = record
+            board = self.board
+            if board.read_up_to < self.answers:
+                board, _, _ = score.read(self.case, self.lines, board)
+            board = board.model_copy(deep=True)
+            self.verdict = score.finish(self.case, self.lines, board, self.decided_in_room)
+            self.board = board
             self._save()
         return self.verdict
 
@@ -172,5 +117,5 @@ class Game:
         self.log_path.parent.mkdir(parents=True, exist_ok=True)
         self.log_path.write_text(json.dumps({
             "case": self.case.path, "lines": self.lines, "turns": self.turns,
-            "record": self.record.model_dump(), "verdict": self.verdict,
+            "board": self.board.model_dump(), "verdict": self.verdict,
         }, ensure_ascii=False, indent=1), encoding="utf-8")
