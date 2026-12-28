@@ -1,0 +1,61 @@
+{
+ "suspect": "drunk",
+ "case": "case_files/restaurant_case.json",
+ "seconds": [
+  20.9,
+  29.7,
+  25.5,
+  218.5,
+  0.9
+ ],
+ "lines": [
+  {
+   "who": "investigator",
+   "text": "Walk me through this expense from the beginning. I want you to explain the $3,200 transaction."
+  },
+  {
+   "who": "suspect",
+   "text": "Honestly I don't remember that night much, I'd had a lot to drink. Is this really such a big deal?"
+  },
+  {
+   "who": "investigator",
+   "text": "You said you don't remember that night because you'd been drinking. I need you to account for your whereabouts on the evening of September 4th. Where were you, and who were you with?"
+  },
+  {
+   "who": "suspect",
+   "text": "Stockholm, work trip. Went to some restaurant for dinner, just me. After that its a blur"
+  },
+  {
+   "who": "investigator",
+   "text": "You said you dined alone at a restaurant that night. Our records show a $3,200 charge at Vidblick on your card, with no itemized receipt and no report to Finance. Why did this dinner cost $3,200, and why didn't you report it within 24 hours as policy requires?"
+  },
+  {
+   "who": "suspect",
+   "text": "No idea, I was drunk, I just handed the card over. Didn't report it cause I didn't know it was that much"
+  },
+  {
+   "who": "investigator",
+   "text": "Thank you. I need to be clear: a $3,200 undocumented dinner charge on your corporate card, with no receipt, no exception, no calendar entry, and no report to Finance, is a serious matter under our expense policy. Your statement that you handed the card over while intoxicated and did not know the amount does not remove your responsibility to report it within 24 hours once you became aware. This interview is concluded. HR has taken notes, and Finance will be in touch regarding the next steps in this review."
+  },
+  {
+   "who": "suspect",
+   "text": "Fine. Whatever, ok."
+  },
+  {
+   "who": "investigator",
+   "text": "This interview is concluded. HR will provide you with a copy of the notes, and Finance will contact you in writing regarding next steps. You are free to leave."
+  },
+  {
+   "who": "suspect",
+   "text": "ok, bye"
+  },
+  {
+   "who": "investigator",
+   "text": "Goodbye."
+  },
+  {
+   "who": "suspect",
+   "text": "bye"
+  }
+ ]
+}

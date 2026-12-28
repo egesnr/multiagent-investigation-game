@@ -1,0 +1,61 @@
+{
+ "suspect": "drunk",
+ "case": "case_files/restaurant_case.json",
+ "seconds": [
+  109.2,
+  214.0,
+  250.5,
+  143.6,
+  225.7
+ ],
+ "lines": [
+  {
+   "who": "investigator",
+   "text": "Walk me through this expense from the beginning. I want you to explain the $3,200 transaction."
+  },
+  {
+   "who": "suspect",
+   "text": "Honestly I don't remember that night much, I'd had a lot to drink. Is this really such a big deal?"
+  },
+  {
+   "who": "investigator",
+   "text": "You said you don't remember that night. I need you to explain the $3,200 charge, not whether it's a big deal."
+  },
+  {
+   "who": "suspect",
+   "text": "It was dinner. I drank too much, handed over the card, that's about all I've got."
+  },
+  {
+   "who": "investigator",
+   "text": "You say it was dinner and you handed over the card. The reservation was for one person, and your card was the only one charged. Help me understand how that works."
+  },
+  {
+   "who": "suspect",
+   "text": "Works like I ate alone and paid. Rough day with a client, I had some wine. So what?"
+  },
+  {
+   "who": "investigator",
+   "text": "You said a rough day with a client. Your calendar has no entry that evening, and the summit itinerary lists no business. How does that work?"
+  },
+  {
+   "who": "suspect",
+   "text": "It was a phone call, in the afternoon. I don't put every call in my calendar."
+  },
+  {
+   "who": "investigator",
+   "text": "You say it was an afternoon call. That still leaves a $3,200 dinner you did not report to Finance or the card issuer for three weeks. Why didn't you flag it within twenty-four hours?"
+  },
+  {
+   "who": "suspect",
+   "text": "Because I didn't know it was that much. I was drunk, never looked at the bill. Found out from you guys."
+  },
+  {
+   "who": "investigator",
+   "text": "You say you never looked at the bill. You still handed over your card for a $3,200 charge. Explain that."
+  },
+  {
+   "who": "suspect",
+   "text": "I just told you, I was drunk. Waiter brings the machine, you tap in the pin and go."
+  }
+ ]
+}

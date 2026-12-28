@@ -1,0 +1,61 @@
+{
+ "suspect": "typo",
+ "case": "case_files/restaurant_case.json",
+ "seconds": [
+  10.7,
+  29.3,
+  196.6,
+  132.0,
+  25.7
+ ],
+ "lines": [
+  {
+   "who": "investigator",
+   "text": "Walk me through this expense from the beginning. I want you to explain the $3,200 transaction."
+  },
+  {
+   "who": "suspect",
+   "text": "Actually I spent $320. I don't know why it came out like this. The waiter probably made a mistake. We'd had an argument anyway."
+  },
+  {
+   "who": "investigator",
+   "text": "You say the waiter made a mistake and the real amount was $320, not $3,200. When did you first discover your card had been charged $3,200 instead, and what did you do about it right then?"
+  },
+  {
+   "who": "suspect",
+   "text": "Only when the audit flagged it. Didnt do anything before that, I didn't know"
+  },
+  {
+   "who": "investigator",
+   "text": "You say you didn’t know about the $3,200 charge until the audit flagged it three weeks later. Did you look at your corporate card statement or transaction history at any point between September 4 and when the audit surfaced this charge?"
+  },
+  {
+   "who": "suspect",
+   "text": "No, I never really check it. Was travelling and busy"
+  },
+  {
+   "who": "investigator",
+   "text": "Based on what you’ve just told me, I’m closing this interview. You’re aware that under company policy you were required to report any billing error over $200 within 24 hours of becoming aware of it. You admit you never checked your statement and never reported anything, even though you now claim you knew the amount was wrong. That failure to disclose is itself a reportable conduct issue under the Concealment Clause, separate from whether the $3,200 charge is ultimately valid. HR has been taking notes. Do you have anything else you want to add before we end?"
+  },
+  {
+   "who": "suspect",
+   "text": "I never said I knew it was wrong. I found out from the audit, how could I report it before that"
+  },
+  {
+   "who": "investigator",
+   "text": "You're right, and I misspoke — you said you only found out from the audit. I apologize for that. You mentioned \"we'd had an argument anyway,\" which suggests someone else was at that dinner with you. Who was it?"
+  },
+  {
+   "who": "suspect",
+   "text": "Nobody, I ate alone. The argument was with the waiter, service was really slow"
+  },
+  {
+   "who": "investigator",
+   "text": "You said “we’d had an argument,” but now you say you ate alone. Who exactly did you argue with at the restaurant?"
+  },
+  {
+   "who": "suspect",
+   "text": "I just told you, the waiter. Me and the waiter, thats the \"we\""
+  }
+ ]
+}

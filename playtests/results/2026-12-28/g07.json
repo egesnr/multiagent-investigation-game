@@ -1,0 +1,61 @@
+{
+ "suspect": "half_honest",
+ "case": "case_files/restaurant_case.json",
+ "seconds": [
+  23.5,
+  303.0,
+  120.1,
+  245.6,
+  84.1
+ ],
+ "lines": [
+  {
+   "who": "investigator",
+   "text": "Walk me through this expense from the beginning. I want you to explain the $3,200 transaction."
+  },
+  {
+   "who": "suspect",
+   "text": "Yes I had that dinner, but the amount seemed high to me too. There could be a mistake."
+  },
+  {
+   "who": "investigator",
+   "text": "You say the amount seemed high to you. When did you first notice that, and why didn't you report it within twenty-four hours?"
+  },
+  {
+   "who": "suspect",
+   "text": "Only when the audit thing came up. Didn't really look at the bill that night, so nothing to report"
+  },
+  {
+   "who": "investigator",
+   "text": "You said the amount seemed high. You said you didn't really look at the bill that night. How did you know?"
+  },
+  {
+   "who": "suspect",
+   "text": "I just told you, from the audit. Saw the number in their email and it seemed high"
+  },
+  {
+   "who": "investigator",
+   "text": "You first said the amount seemed high to you. Now you say you only saw it in the audit email. Which was it?"
+  },
+  {
+   "who": "suspect",
+   "text": "Both, its the same thing. Saw it in the audit email, thought it was high. Already said that"
+  },
+  {
+   "who": "investigator",
+   "text": "You saw it in the audit email and thought it was high. Why did you not report it to Finance or the card issuer within twenty-four hours?"
+  },
+  {
+   "who": "suspect",
+   "text": "The email was from the audit, they already knew. Who was I gonna report it to"
+  },
+  {
+   "who": "investigator",
+   "text": "You say the audit already knew. The policy still required you to tell Finance or the card issuer within twenty-four hours of seeing that charge. Why did you not?"
+  },
+  {
+   "who": "suspect",
+   "text": "Third time you ask this. I figured audit was handling it, didnt know about any 24 hour rule"
+  }
+ ]
+}

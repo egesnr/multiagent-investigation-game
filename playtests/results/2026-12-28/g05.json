@@ -1,0 +1,61 @@
+{
+ "suspect": "half_honest",
+ "case": "case_files/restaurant_case.json",
+ "seconds": [
+  6.3,
+  31.3,
+  23.8,
+  177.3,
+  130.2
+ ],
+ "lines": [
+  {
+   "who": "investigator",
+   "text": "Walk me through this expense from the beginning. I want you to explain the $3,200 transaction."
+  },
+  {
+   "who": "suspect",
+   "text": "Yes I had that dinner, but the amount seemed high to me too. There could be a mistake."
+  },
+  {
+   "who": "investigator",
+   "text": "Who was at this dinner with you?"
+  },
+  {
+   "who": "suspect",
+   "text": "Nobody, I was on my own that night."
+  },
+  {
+   "who": "investigator",
+   "text": "You said the amount seemed high. When did you first notice this $3,200 charge, and why wasn't it reported to Finance or the card issuer within 24 hours as policy requires?"
+  },
+  {
+   "who": "suspect",
+   "text": "Only when the audit thing came up. I didnt really look at the total that night, so nothing to report."
+  },
+  {
+   "who": "investigator",
+   "text": "Thank you. I’ll be documenting your account. Based on what you’ve described, there are several policy concerns I need to note—including the failure to report this charge within 24 hours of becoming aware of it, the missing itemized receipt, and the absence of any approved meal exception. I have no further questions for now."
+  },
+  {
+   "who": "suspect",
+   "text": "Ok, noted."
+  },
+  {
+   "who": "investigator",
+   "text": "Thank you. This interview is concluded. You are reminded of your duty to cooperate fully with the investigation."
+  },
+  {
+   "who": "suspect",
+   "text": "Sure, ok."
+  },
+  {
+   "who": "investigator",
+   "text": "This interview is now concluded. Please remain available for follow-up, and do not discuss this matter with your colleagues. You may go."
+  },
+  {
+   "who": "suspect",
+   "text": "Ok, bye."
+  }
+ ]
+}

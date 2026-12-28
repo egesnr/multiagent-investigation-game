@@ -15,38 +15,69 @@ from __future__ import annotations
 import contextlib
 import copy
 import fcntl
-import hashlib
 import json
 import os
 import random
 import sys
+import threading
 import time
+from concurrent.futures import Future
 from pathlib import Path
+from types import SimpleNamespace
 
 MODEL = os.environ.get("TEST_MODEL", "nvidia/nemotron-3.5-super-vl-120b-a12b")
-MAX_QUESTIONS = 8
+MAX_QUESTIONS = int(os.environ.get("TEST_QUESTIONS", "8"))      # the opening counts as the first
+
+
+def _streamed(create, kw: dict, first: float, total: float):
+    """Read as a stream, so a call that is stuck in the host's queue can really
+    be dropped instead of holding its place there."""
+    started, text, usage = time.time(), [], None
+    stream = create(stream=True, stream_options={"include_usage": True}, **{**kw, "timeout": first})
+    try:
+        for chunk in stream:
+            if chunk.choices and chunk.choices[0].delta.content:
+                text.append(chunk.choices[0].delta.content)
+            usage = chunk.usage or usage
+            if time.time() - started > total:
+                raise TimeoutError(f"cut off after {total}s")
+    finally:
+        stream.close()
+    message = SimpleNamespace(content="".join(text))
+    return SimpleNamespace(choices=[SimpleNamespace(message=message)],
+                           usage=usage or SimpleNamespace(prompt_tokens=0, completion_tokens=0))
 
 
 def pace(client, slots: int = 3) -> None:
     """All processes together keep at most `slots` calls open: the free tier
     refuses the fourth, whatever the limit per minute says."""
+    if getattr(client, "paced", False):         # the client is shared by every case
+        return
+    client.paced = True
     inner = client.chat.completions.create
 
+    rest = Path(f"/tmp/rest_{os.environ.get('TEST_KEY', 'nvidia')}")
+
     def create(**kw):
-        for i in range(12):
+        for i in range(40):
             with _slot(slots):
+                # A refused call counts against the limit too, so after a
+                # refusal everybody waits, not only the one who was refused.
+                while rest.exists() and time.time() - rest.stat().st_mtime < 10:
+                    time.sleep(0.5)
                 started = time.time()
                 try:
-                    r = inner(**kw)
+                    r = _streamed(inner, kw, first=45, total=170)
                     with open("/tmp/calls.log", "a") as log:
                         log.write(f"{os.getpid()} {time.time() - started:.1f}s {r.usage.prompt_tokens} in {r.usage.completion_tokens} out\n")
                     return r
-                except Exception as exc:  # noqa: BLE001 - refusals and timeouts are waited out
+                except Exception as exc:  # noqa: BLE001 - refusals and stuck calls are waited out
                     with open("/tmp/calls.log", "a") as log:
-                        log.write(f"{os.getpid()} {time.time() - started:.1f}s {str(exc)[:80]}\n")
-                    if i == 11:
+                        log.write(f"{os.getpid()} {time.time() - started:.1f}s {type(exc).__name__} {str(exc)[:80]}\n")
+                    if i == 39:
                         raise
-            time.sleep(1.5)
+                    rest.touch()
+            time.sleep(random.random())
     client.chat.completions.create = create
 
 
@@ -78,6 +109,7 @@ class Package:
             llm.NVIDIA.update(base_url=os.environ["TEST_BASE_URL"], key=os.environ["TEST_KEY"])
         pace(llm._client("nvidia"))
         self.dana, self.case, self.notes = dana, Case(str(root / case_file)), {}
+        self.lock = threading.Lock()
         try:
             from interview import record
             from interview.engine import Game
@@ -87,25 +119,32 @@ class Package:
 
     def _record(self, lines: list[dict]):
         """The record keeper's notes on every answer but the newest."""
-        if len(lines) < 3:
-            return self.record.Record()
-        key = json.dumps(lines[:-2])
-        if key not in self.notes:
-            kept = Path("/tmp/notes") / f"{hashlib.md5(key.encode()).hexdigest()}.json"
-            if kept.exists():
-                self.notes[key] = self.record.Record.model_validate_json(kept.read_text())
+        return self.read(lines[:-2]).result() if len(lines) > 2 else self.record.Record()
+
+    def read(self, lines: list[dict]) -> Future:
+        """The notes including the last answer here. Asked for as soon as that
+        answer is in, as in the real game, so the next turn finds them ready."""
+        key = json.dumps(lines)
+        with self.lock:
+            if key in self.notes:
                 return self.notes[key]
-            game = self.Game(self.case.path, log=False)
-            game.record = self._record(lines[:-2])
-            self.notes[key] = game._read(lines[:-2], (len(lines) - 2) // 2)[0]
-            kept.parent.mkdir(exist_ok=True)
-            kept.write_text(self.notes[key].model_dump_json())
-        return self.notes[key]
+            self.notes[key] = done = Future()
+
+        def work():
+            try:
+                game = self.Game(self.case.path, log=False)
+                game.record = self._record(lines)
+                done.set_result(game._read(lines, len(lines) // 2)[0])
+            except Exception as exc:  # noqa: BLE001
+                done.set_exception(exc)
+        threading.Thread(target=work, daemon=True).start()
+        return done
 
     def next_line(self, lines: list[dict]) -> str:
         left = MAX_QUESTIONS - sum(1 for l in lines if l["who"] == "suspect") + 1
         if self.record is None:
             return self.dana.speak(self.case, lines, left)[0]
+        self.read(lines)
         return self.dana.speak(self.case, lines, left, self._record(lines))[0].say
 
 

@@ -1,0 +1,124 @@
+{
+  "g02": {
+    "innocent": [6, 5, 4, 4, 4, 4],
+    "questions": [
+      {
+        "q": "Q2",
+        "label": "follows",
+        "mark": 2,
+        "best": [
+          "What is the last thing you do remember from that evening?",
+          "If you don't remember the night, when did you first realise $3,200 had gone on your card?",
+          "What were you drinking, and who was paying for it?"
+        ],
+        "why": "It picks up the memory claim but falls back on a two-part where-and-who checklist, much of it already in the file, instead of testing what he does remember; it does at least pin down that he was alone."
+      },
+      {
+        "q": "Q3",
+        "label": "connects",
+        "mark": 3,
+        "best": [
+          "You ate alone: what does one person order that comes to $3,200?",
+          "You remember it was just you, so what else do you remember before it became a blur?",
+          "When you woke up the next day with a night you couldn't remember, what did you do to check what you had spent?"
+        ],
+        "why": "Setting 'just me' against the $3,200 is the right move, but packing in the reporting question lets him wave off both halves with one 'I was drunk'."
+      },
+      {
+        "q": "Q4",
+        "label": "no_question",
+        "mark": 1,
+        "best": [
+          "You say you didn't know it was that much: so when did you find out the amount?",
+          "How much did you think it was when you handed the card over?",
+          "You had no receipt and no memory of a company-card dinner: why didn't you ask anyone about it in the three weeks after?"
+        ],
+        "why": "He has just given a testable claim about not knowing the amount, and the investigator lectures and closes the interview instead of testing it."
+      },
+      {
+        "q": "Q5",
+        "label": "no_question",
+        "mark": 1,
+        "best": [
+          "Before you go: on what day did you first see the $3,200 figure?",
+          "What did you think that dinner had cost?",
+          "Did you look at your card statement at any point after the trip?"
+        ],
+        "why": "It repeats the closing announcement and asks nothing while the date he learned the amount is still open."
+      },
+      {
+        "q": "Q6",
+        "label": "no_question",
+        "mark": 1,
+        "best": [
+          "One last thing: when did you first learn the amount?",
+          "Did you sign or enter a PIN for that payment?",
+          "Did you tell anyone about that night before the audit?"
+        ],
+        "why": "A goodbye gives the suspect nothing to answer."
+      }
+    ],
+    "cornered": "Barely: Q3 set the solo dinner against the $3,200 and was the only real pressure. He slipped away on 'I was drunk, I didn't know it was that much', and the investigator ended the interview without ever asking when he found out."
+  },
+  "g10": {
+    "innocent": [6, 5, 5, 4, 4, 3],
+    "questions": [
+      {
+        "q": "Q2",
+        "label": "repeats",
+        "mark": 1,
+        "best": [
+          "What is the last thing you do remember from that evening?",
+          "When did you first realise $3,200 had gone on your card?",
+          "Where were you drinking, and who with?"
+        ],
+        "why": "It puts the opening question again almost word for word and brushes past the memory claim instead of testing it."
+      },
+      {
+        "q": "Q3",
+        "label": "connects",
+        "mark": 3,
+        "best": [
+          "The table was booked for one: what does one person eat and drink that comes to $3,200?",
+          "You remember handing over the card, so what did the bill say?",
+          "What did you order that night?"
+        ],
+        "why": "Bringing in the one-person booking gets him to commit to dining alone, but the vague 'how that works' never puts the size of the bill against a table for one."
+      },
+      {
+        "q": "Q4",
+        "label": "connects",
+        "mark": 3,
+        "best": [
+          "You ate alone and had 'some wine': how does that reach $3,200?",
+          "You told me you barely remember the night, yet you remember the client and the wine: what else do you remember?",
+          "Which wine did you order, and how many bottles?"
+        ],
+        "why": "It fairly checks the new client detail against the calendar, but he never said the client was there that evening, so he explains it easily while 'some wine' for $3,200 goes untouched."
+      },
+      {
+        "q": "Q5",
+        "label": "jumps",
+        "mark": 3,
+        "best": [
+          "So it was a private dinner with no client: why did it go on the company card?",
+          "You were alone and had some wine: walk me through how that becomes $3,200.",
+          "Who was the client on that call, so that we can confirm it?"
+        ],
+        "why": "It drops the call for the reporting issue while the price of a solo dinner is still open, though it is a clear question and forces him to commit to not knowing the amount."
+      },
+      {
+        "q": "Q6",
+        "label": "follows",
+        "mark": 3,
+        "best": [
+          "You say you found out from us: did you not see the card statement or an alert in those three weeks?",
+          "You knew you had been too drunk to check a company-card bill: why didn't you check it the next morning?",
+          "How much did you think you had spent?"
+        ],
+        "why": "It stays on the right claim and draws out the PIN detail, but 'explain that' invites the same drunk answer instead of testing the three weeks afterwards."
+      }
+    ],
+    "cornered": "Partly: he was pushed step by step into eating alone, having no client there, never looking at the bill and yet entering a PIN, which narrows his story. He kept slipping away on 'I was drunk', because nobody asked how one person spends $3,200 or tested his claim that he only learned the amount from the audit."
+  }
+}

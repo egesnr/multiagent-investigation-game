@@ -1,0 +1,61 @@
+{
+ "suspect": "depot",
+ "case": "case_files/overtime_case.json",
+ "seconds": [
+  52.5,
+  312.8,
+  54.6,
+  258.9,
+  260.1
+ ],
+ "lines": [
+  {
+   "who": "investigator",
+   "text": "Walk me through this from the beginning. I want you to explain the eleven hours of overtime on Saturday, October 10."
+  },
+  {
+   "who": "suspect",
+   "text": "I was at the depot on Saturday, there was loading, it took all day."
+  },
+  {
+   "who": "investigator",
+   "text": "You said there was loading. The entry you approved yourself has no task recorded. Why was that field left empty?"
+  },
+  {
+   "who": "suspect",
+   "text": "I was in a rush on monday, just forgot to fill it in"
+  },
+  {
+   "who": "investigator",
+   "text": "You said it took all day. The security guard on duty that Saturday says he does not remember seeing you at the depot. How do you square those two things?"
+  },
+  {
+   "who": "suspect",
+   "text": "I let myself in the side door and was at the back all day, he just didnt see me"
+  },
+  {
+   "who": "investigator",
+   "text": "You said you forgot the task field because you were in a rush. The entry was never corrected before the review began. Why was it not fixed?"
+  },
+  {
+   "who": "suspect",
+   "text": "Didnt notice it was blank, nobody flagged it so I never went back to it"
+  },
+  {
+   "who": "investigator",
+   "text": "You said you forgot to fill it in. Now you say you did not notice it was blank. Which one is true?"
+  },
+  {
+   "who": "suspect",
+   "text": "Both, its the same thing. I forgot it and didnt notice id forgotten it"
+  },
+  {
+   "who": "investigator",
+   "text": "You approved this entry yourself on Monday. How did you approve it without seeing the task field was empty?"
+  },
+  {
+   "who": "suspect",
+   "text": "I only looked at the hours and clicked approve, didnt check the rest"
+  }
+ ]
+}

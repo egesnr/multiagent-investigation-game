@@ -1,0 +1,24 @@
+{
+  "g05": {
+    "innocent": [6, 6, 5, 5, 5, 5],
+    "questions": [
+      {"q": "Q2", "label": "jumps", "mark": 3, "best": ["When did the amount first seem high to you?", "What did you order that night, item by item?", "If you thought it was a mistake, who did you tell?"], "why": "Pinning down that they were alone is useful, but it walks past the admission that the amount seemed high and the claim of a mistake."},
+      {"q": "Q3", "label": "connects", "mark": 3, "best": ["You ate alone and the bill was $3,200: what did you eat and drink?", "You said the amount seemed high to you: when did you first think that?", "What did you expect dinner for one to cost when you handed over the card?"], "why": "Goes back to the suspect's own words and sets them against the 24-hour rule, but packs two questions together and hands them an easy 'only at the audit' answer."},
+      {"q": "Q4", "label": "no_question", "mark": 1, "best": ["You paid $3,200 on the company card without looking at the total: how did you pay, and what did the waiter show you?", "What did one person order that could come anywhere near $3,200?", "You had no receipt and no look at the total: what did you do about the receipt that night?"], "why": "Reads out policy concerns and closes just when 'I didn't really look at the total' begged to be tested."},
+      {"q": "Q5", "label": "no_question", "mark": 1, "best": ["Before you go: what did you order that night?", "What do you think the right amount should have been?", "Since the audit, have you called the restaurant or the card issuer about this mistake?"], "why": "A closing formula that gives the suspect nothing to answer."},
+      {"q": "Q6", "label": "no_question", "mark": 1, "best": ["What did you have to eat and drink that evening?", "How did you pay, and did you sign or enter a PIN against a total?", "Which part of the $3,200 do you say is a mistake?"], "why": "Ends the interview a second time and asks nothing."}
+    ],
+    "cornered": "No. Q3 drew out the weak claim that they never really looked at a $3,200 total, but the investigator then closed the interview and spent three turns on formalities, so what was ordered, how it was paid and what the supposed mistake was were never touched."
+  },
+  "g07": {
+    "innocent": [6, 5, 5, 5, 5, 5],
+    "questions": [
+      {"q": "Q2", "label": "follows", "mark": 3, "best": ["When did the amount first seem high to you?", "What did you order that night, and who was with you?", "What makes you think there is a mistake?"], "why": "Picks up exactly the right words, but bundles the timing with the reporting rule and so gives the suspect one answer that covers both."},
+      {"q": "Q3", "label": "connects", "mark": 4, "best": ["You paid without looking at the bill: how did you pay, and what total was on the terminal or slip?", "What did you order that night?", "The booking was for one: what did you expect dinner for one to cost?"], "why": "Sets 'seemed high' against 'didn't look at the bill', a real tension, though the suspect had already half answered it with the audit."},
+      {"q": "Q4", "label": "repeats", "mark": 1, "best": ["So at the table you had no idea what it cost: what did you eat and drink?", "How did you approve the payment without seeing the number?", "When you saw $3,200 in that email, what did you think it should have been?"], "why": "Puts the same supposed contradiction again after the suspect had just explained it, and there is no conflict left in it."},
+      {"q": "Q5", "label": "repeats", "mark": 1, "best": ["What did you order that night that you remember?", "Company policy needs an itemized receipt over $100: what happened to yours?", "You say there could be a mistake: have you contacted the restaurant to check?"], "why": "Returns to the reporting question from Q2 on its weakest ground, since the audit plainly already knew about the charge."},
+      {"q": "Q6", "label": "repeats", "mark": 1, "best": ["Leave the rule aside: what did one person eat and drink that night?", "You handed over the company card: what did you see on the slip when you paid?", "Did you tell the auditors it was a mistake when their email arrived?"], "why": "Asks the same reporting question again, and the suspect rightly calls it out as a repeat."}
+    ],
+    "cornered": "Only briefly. Q3 pressed on how they could find the amount high without looking at the bill, but the audit email answered it, and the investigator then circled that point and the 24-hour rule instead of asking about the meal, the payment or the missing receipt."
+  }
+}

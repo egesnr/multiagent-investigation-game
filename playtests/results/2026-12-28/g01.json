@@ -1,0 +1,61 @@
+{
+ "suspect": "typo",
+ "case": "case_files/restaurant_case.json",
+ "seconds": [
+  33.0,
+  229.2,
+  416.9,
+  105.2,
+  269.9
+ ],
+ "lines": [
+  {
+   "who": "investigator",
+   "text": "Walk me through this expense from the beginning. I want you to explain the $3,200 transaction."
+  },
+  {
+   "who": "suspect",
+   "text": "Actually I spent $320. I don't know why it came out like this. The waiter probably made a mistake. We'd had an argument anyway."
+  },
+  {
+   "who": "investigator",
+   "text": "You said 'we.' Who was with you?"
+  },
+  {
+   "who": "suspect",
+   "text": "Nobody, I ate alone. I meant me and the waiter, we argued."
+  },
+  {
+   "who": "investigator",
+   "text": "You said you spent $320. The statement shows $3,200 settled. That's ten times what you told me."
+  },
+  {
+   "who": "suspect",
+   "text": "Yeah, one zero too many. Thats the mistake."
+  },
+  {
+   "who": "investigator",
+   "text": "You say it was a mistake. You still never reported it. Why not?"
+  },
+  {
+   "who": "suspect",
+   "text": "Didn't notice it. I only found out when the audit flagged it."
+  },
+  {
+   "who": "investigator",
+   "text": "You told me you argued with the waiter. You also told me you did not notice the charge until the audit. Both cannot be true. Which one is it?"
+  },
+  {
+   "who": "suspect",
+   "text": "Both. We argued about the slow service, not the bill."
+  },
+  {
+   "who": "investigator",
+   "text": "You said 'I spent $320.' You said 'The waiter probably made a mistake.' You said 'I only found out when the audit flagged it.' How do you know the amount was wrong if you never noticed the charge?"
+  },
+  {
+   "who": "suspect",
+   "text": "The paper bill said 320. I just didn't look at what he typed in the card machine."
+  }
+ ]
+}

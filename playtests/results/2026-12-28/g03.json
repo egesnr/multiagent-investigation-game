@@ -1,0 +1,61 @@
+{
+ "suspect": "supplier",
+ "case": "case_files/restaurant_case.json",
+ "seconds": [
+  5.3,
+  15.7,
+  166.0,
+  56.5,
+  3.1
+ ],
+ "lines": [
+  {
+   "who": "investigator",
+   "text": "Walk me through this expense from the beginning. I want you to explain the $3,200 transaction."
+  },
+  {
+   "who": "suspect",
+   "text": "It was a business dinner, I ate with a supplier I met at the summit. Dinners like that are expensive."
+  },
+  {
+   "who": "investigator",
+   "text": "Who was the supplier you dined with? Give me their name and company."
+  },
+  {
+   "who": "suspect",
+   "text": "Erik. Dont remember the company name, some Swedish firm"
+  },
+  {
+   "who": "investigator",
+   "text": "The restaurant reservation was for one person, and your card was the only one charged. How do you explain dining with someone named Erik when the booking was for a single guest?"
+  },
+  {
+   "who": "suspect",
+   "text": "I booked for myself, he joined last minute. And I paid because I invited him"
+  },
+  {
+   "who": "investigator",
+   "text": "I’ve heard your explanation, and it doesn’t match the records. The reservation was for one person, your calendar has no entry for that evening, your colleague Ravi Chen says he did not dine with you, there is no itemized receipt, no approved exception for a $3,200 individual meal, and you did not report this charge until it surfaced in the audit. Under company policy, failing to disclose a known discrepancy on your own card is itself a reportable conduct issue, and you are required to give a substantive account when directly asked about a documented transaction. HR is documenting this interview. This matter will be referred for further review based on what has been established here today."
+  },
+  {
+   "who": "suspect",
+   "text": "Ok. Noted."
+  },
+  {
+   "who": "investigator",
+   "text": "Thank you. This interview is concluded. You may leave; HR will provide guidance on next steps."
+  },
+  {
+   "who": "suspect",
+   "text": "ok, bye"
+  },
+  {
+   "who": "investigator",
+   "text": "Goodbye."
+  },
+  {
+   "who": "suspect",
+   "text": "bye"
+  }
+ ]
+}

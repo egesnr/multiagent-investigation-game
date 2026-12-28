@@ -1,0 +1,61 @@
+{
+ "suspect": "depot",
+ "case": "case_files/overtime_case.json",
+ "seconds": [
+  17.3,
+  41.3,
+  344.9,
+  329.6,
+  81.2
+ ],
+ "lines": [
+  {
+   "who": "investigator",
+   "text": "Walk me through this from the beginning. I want you to explain the eleven hours of overtime on Saturday, October 10."
+  },
+  {
+   "who": "suspect",
+   "text": "I was at the depot on Saturday, there was loading, it took all day."
+  },
+  {
+   "who": "investigator",
+   "text": "You said you were loading all day. What exactly were you loading at the Halden depot on Saturday, October 10, and why was the task field left empty when you approved this overtime yourself on Monday?"
+  },
+  {
+   "who": "suspect",
+   "text": "Pallets for the Monday loads. Task field, just forgot it, was in a rush monday."
+  },
+  {
+   "who": "investigator",
+   "text": "The security guard on duty that Saturday, Tomasz Wrona, says he does not remember seeing you at the depot. How do you explain that?"
+  },
+  {
+   "who": "suspect",
+   "text": "He probably just didnt notice me. I was inside at the back alone, didnt talk to him."
+  },
+  {
+   "who": "investigator",
+   "text": "You say you loaded pallets for Monday all day. Can you describe those pallets—what was on them, where they arrived from, and where they were stored after you loaded them?"
+  },
+  {
+   "who": "suspect",
+   "text": "Mixed boxes, normal customer orders, from our own racks. I left them by the loading doors for monday."
+  },
+  {
+   "who": "investigator",
+   "text": "Which loading doors exactly, and can you name one customer order number on those pallets?"
+  },
+  {
+   "who": "suspect",
+   "text": "Doors 2 and 3 I think. Order numbers no, who remembers those months later"
+  },
+  {
+   "who": "investigator",
+   "text": "You claim you worked eleven hours alone at the back of the depot, yet the security guard doesn't remember you, you cannot name a single order number, you are unsure which loading doors you used, and you left the task field blank. Given all of that, why should I accept that those eleven hours were actually worked?"
+  },
+  {
+   "who": "suspect",
+   "text": "Because I was there. Maybe not exactly eleven, I rounded it a bit, but I worked that day."
+  }
+ ]
+}

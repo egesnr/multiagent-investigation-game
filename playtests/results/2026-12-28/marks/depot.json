@@ -1,0 +1,124 @@
+{
+  "g04": {
+    "innocent": [6, 6, 5, 5, 5, 5],
+    "questions": [
+      {
+        "q": "Q2",
+        "label": "connects",
+        "mark": 3,
+        "best": [
+          "What exactly were you loading, and for which shipment?",
+          "Who asked for or knew about this Saturday loading?",
+          "Take me through the day: when did you arrive, how did you get in, when did you leave?"
+        ],
+        "why": "It ties the empty task field to the loading claim, but invites the easy 'I forgot' and leaves the vague loading story unexplored."
+      },
+      {
+        "q": "Q3",
+        "label": "connects",
+        "mark": 4,
+        "best": [
+          "You were there all day, yet the guard on duty does not remember you: how is that possible?",
+          "Eleven hours of loading: who saw you or spoke to you in that time?",
+          "On Monday you remembered eleven hours but not what you did in them: what was the work?"
+        ],
+        "why": "It sets the guard's statement squarely against 'all day' and forces a new, checkable detail, though the content of the work is still untouched."
+      },
+      {
+        "q": "Q4",
+        "label": "connects",
+        "mark": 2,
+        "best": [
+          "Which side door, and how did you open it: key, card or code?",
+          "What were you loading at the back, away from the guard, for eleven hours?",
+          "Why use the side door rather than pass the guard, and did you go out or take a break at any point?"
+        ],
+        "why": "It returns to the blank field and drops the fresh side door claim, the most testable thing the suspect has said."
+      },
+      {
+        "q": "Q5",
+        "label": "connects",
+        "mark": 2,
+        "best": [
+          "Leave the form aside: what did you load that day, and where did it go?",
+          "How did you get through that side door, and what would show it was opened?",
+          "Nobody flagged it, but you knew you had worked that Saturday: who else knew?"
+        ],
+        "why": "The supposed contradiction between forgetting and not noticing is not a real one, so it is easily brushed off while presence at the depot goes untested."
+      },
+      {
+        "q": "Q6",
+        "label": "follows",
+        "mark": 2,
+        "best": [
+          "How did you arrive at exactly eleven hours: when did you start and finish?",
+          "What would I find if I looked for the goods you loaded that Saturday?",
+          "You say you came in by the side door: who or what can confirm that?"
+        ],
+        "why": "A fourth question about the same blank field, which can only produce another carelessness answer and does not test whether the hours were worked."
+      }
+    ],
+    "cornered": "Hardly: only the guard question put real pressure on the suspect and drew out a side door story. The investigator then left that story alone and circled the blank task field, where carelessness was a sufficient answer each time."
+  },
+  "g06": {
+    "innocent": [6, 6, 5, 5, 5, 3],
+    "questions": [
+      {
+        "q": "Q2",
+        "label": "follows",
+        "mark": 3,
+        "best": [
+          "What exactly were you loading, and for which shipment?",
+          "Who asked for or knew about this Saturday loading?",
+          "Take me through the day: when did you arrive, how did you get in, when did you leave?"
+        ],
+        "why": "Asking what was loaded is the right follow-up, but packing the task field into the same question lets both be answered in a few words."
+      },
+      {
+        "q": "Q3",
+        "label": "connects",
+        "mark": 3,
+        "best": [
+          "Pallets for Monday: how many, and for which customers or routes?",
+          "You remembered pallets just now, and eleven hours on Monday: why did that not go into the task field?",
+          "You were there loading all day, yet the guard on duty does not remember you: who did see you?"
+        ],
+        "why": "The guard's statement is a fair challenge to being there, but it is put baldly without 'all day' and leaves the new pallet detail hanging."
+      },
+      {
+        "q": "Q4",
+        "label": "follows",
+        "mark": 3,
+        "best": [
+          "Alone at the back for eleven hours: how did you get in and out without meeting the guard?",
+          "Roughly how many pallets did you finish in eleven hours on your own?",
+          "Who found those pallets ready on Monday and would know you had prepared them?"
+        ],
+        "why": "It rightly presses the pallet story for detail, but asks three things at once and passes over the claim of being alone and unseen."
+      },
+      {
+        "q": "Q5",
+        "label": "follows",
+        "mark": 3,
+        "best": [
+          "How many pallets stood by those doors when you left, and does that fill eleven hours?",
+          "Who took those pallets out on Monday, and would they confirm they were waiting?",
+          "You were at the back, but the pallets ended up at the loading doors: how did the guard miss you moving them?"
+        ],
+        "why": "It goes further into the last answer with checkable detail, but doubles up and asks for an order number that any honest person could have forgotten."
+      },
+      {
+        "q": "Q6",
+        "label": "connects",
+        "mark": 3,
+        "best": [
+          "How did you arrive at eleven hours: when did you start and when did you finish?",
+          "If I check what left doors 2 and 3 that Monday, what will I find that you prepared?",
+          "You cannot recall an order, and the guard cannot recall you: who or what can show you were there?"
+        ],
+        "why": "It gathers the soft spots and finally puts the eleven hours at issue, but as a closing speech with an open 'why should I accept' that allows a bare denial."
+      }
+    ],
+    "cornered": "Partly: the pallet questions made the suspect commit to details and the final summary drew the concession that eleven hours was rounded up, which damages the claim itself. The suspect still slipped away on being there at all, because working alone and unseen, the amount of work and the start and finish times were never pressed."
+  }
+}

@@ -36,18 +36,21 @@ Two model calls, side by side. Dana's prompt says what she holds and that she sh
 
 ## Comparing detectives
 
-`playtests/` puts `baseline`, `challenger` and `main` through the same thing, on the same model.
-
-- `moments.py`, `run_moments.py`: moments from games Ege played. Everything up to the moment stays as it was, she only gets to say the next line again, three times.
-- `table.py`: live games, dealt as A, B and C so the player does not know who is who. The player holds facts, not lines, so a different order of questions does not break the game.
-
-The other two engines are read from worktrees next to this folder:
+The main test is whole games. A strong model plays the suspect, five questions a game, and another one judges without knowing which engine it reads.
 
 ```bash
 git worktree add ../challenger challenger
-git worktree add --detach ../main_engine main
-python playtests/run_moments.py challenger out 3
+python playtests/duel.py new out/run1 baseline challenger      # deals five suspects to each engine
+python playtests/suspects.py out/run1                          # one role file per game, for whoever plays it
+python playtests/duel.py serve baseline out/run1 &
+python playtests/duel.py serve challenger out/run1 &
+python playtests/judge.py brief out/run1                       # once all games are over
+python playtests/judge.py report out/run1                      # once the judges have written their marks
 ```
+
+The judge marks, after every answer, how well the suspect could still pass for innocent (10 to 0). What the interview takes off that mark is the result. Every question also gets a mark out of 5 and a label: follows, connects, jumps, repeats, no question.
+
+`moments.py` and `run_moments.py` are a quick alarm: moments from games Ege played, where she only says the next line again. The engines run on one model, set with `TEST_MODEL`.
 
 ## Run
 

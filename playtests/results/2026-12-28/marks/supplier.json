@@ -1,0 +1,24 @@
+{
+  "g03": {
+    "innocent": [7, 5, 5, 3, 3, 3],
+    "questions": [
+      {"q": "Q2", "label": "follows", "mark": 4, "best": ["Who was the supplier, and which company?", "The table was booked for one. Where does the supplier fit in?", "What did you two order that came to $3,200?"], "why": "Goes straight for the one checkable fact in the story, and the vague answer already costs the suspect."},
+      {"q": "Q3", "label": "connects", "mark": 4, "best": ["The booking was for one guest. How was Erik at that table?", "You spent $3,200 on a man whose company you can't name. What was the business?", "How would I reach Erik today to confirm he was there?"], "why": "Sets the single booking squarely against the claimed guest, though it hands over a second item at once and leaves an easy 'he joined late' exit."},
+      {"q": "Q4", "label": "no_question", "mark": 1, "best": ["When and how did you invite him, if he only joined at the last minute?", "What did the two of you order that came to $3,200?", "You hosted a supplier for $3,200. Why is there no receipt or note with his name on it?"], "why": "Reads out the whole file as a closing speech and asks nothing, so all the evidence is spent without the suspect having to explain any of it."},
+      {"q": "Q5", "label": "no_question", "mark": 1, "best": ["You say 'noted', but which part of that do you dispute?", "When did you first see that the bill was $3,200, and whom did you tell?", "What was on that bill?"], "why": "Ends the interview while the supplier story, the bill and the silence are all still open."},
+      {"q": "Q6", "label": "no_question", "mark": 1, "best": ["Before you go: what was on that bill?", "Is there anyone at all who can confirm Erik was at that table?", "Why did you tell nobody about a $3,200 dinner for three weeks?"], "why": "Only a goodbye."}
+    ],
+    "cornered": "For two questions, yes: the nameless company and the booking for one were starting to squeeze the supplier story. Then the investigator read out the rest of the file as a speech and closed the interview, so the suspect got away with 'Noted' and never had to explain the bill, the missing receipt or the silence."
+  },
+  "g09": {
+    "innocent": [7, 5, 5, 5, 4, 4],
+    "questions": [
+      {"q": "Q2", "label": "connects", "mark": 4, "best": ["The table was booked for one. Where does the supplier fit in?", "Who was the supplier, and which company?", "What did you two order that came to $3,200?"], "why": "One clean contradiction set against the suspect's own words, though it is left as a statement that can be sidestepped."},
+      {"q": "Q3", "label": "repeats", "mark": 1, "best": ["You just gave me the same sentence again. Why was the table booked for one if you were hosting a supplier?", "What is the supplier's name?", "When did you decide to have dinner with him: before or after you booked?"], "why": "Word for word the same line again; it does draw an answer, but it neither calls out the dodge nor adds any pressure."},
+      {"q": "Q4", "label": "follows", "mark": 3, "best": ["Who was he, and which company was he from?", "How did he come to join: who contacted whom, and when?", "He joined by chance and it still came to $3,200. What did you order?"], "why": "Asking who he was is right, but it is packed together with an arrival time that cannot be checked against anything in hand."},
+      {"q": "Q5", "label": "follows", "mark": 4, "best": ["What is his full name and company, so we can confirm with him?", "What business did you discuss that justified $3,200?", "How did he know where to find you that evening?"], "why": "Presses for the details that would make Erik checkable, and the suspect cannot supply them."},
+      {"q": "Q6", "label": "follows", "mark": 3, "best": ["You spent $3,200 on a man whose surname and company you don't know. What was the business purpose?", "With no card and no surname, how did you plan to follow up with him?", "Your expense entry has no receipt and no guest name. Why did you not record him?"], "why": "It builds on the suspect's own gaps but aims at the weakest point: 'he told me' answers it, while the absurd price for a stranger goes untouched."}
+    ],
+    "cornered": "Only partly: the questions stayed on the supplier and drew out a guest with no surname, company or card, which makes the story thin. It slipped away through the verbatim repeat and the soft last question, and the $3,200, the missing receipt and the silence were never put to the suspect."
+  }
+}
