@@ -305,5 +305,74 @@
     "caught": "The loss. Intentional fraud is established: a material lie exposed in the room or disproved by the records afterwards, an explicit admission of meaning the company to carry a personal cost or to hide it, or refusing to give an account (Duty to Cooperate).",
     "policy_violation_only": "Better than being caught, not a win. The charge is shown to be a personal expense the suspect knowingly made: they admitted it, the records disproved their explanation, or a material contradiction stood after it was put to them. But intent to defraud is not established. Honest cooperation with good intent ends here.",
     "not_proven": "The player's win, and the hardest ending. The suspect answered every question, never conceded a knowing personal expense, and their explanation survived both the interview and the records check. The charge stays an unexplained billing matter with procedural lapses noted, and no misconduct finding."
+  },
+  "v2": {
+    "opening": "Tell me about the evening of September 4th. What happened at Vidblick?",
+    "accusation": "They spent $3,200 of the company's money on a dinner for themselves, and hid it on purpose.",
+    "charges": [
+      {
+        "id": "spent",
+        "kind": "act",
+        "short": "Spent it",
+        "states": "They spent the $3,200 themselves.",
+        "facts": [
+          "actual_amount",
+          "merchant_name",
+          "trip_approved"
+        ],
+        "start": "medium",
+        "why": "The charge is on their own card, in the city they were in. Somebody else, or a mistake with the bill, could still account for it."
+      },
+      {
+        "id": "personal",
+        "kind": "act",
+        "short": "It was personal",
+        "states": "The dinner was for themselves, not for work.",
+        "facts": [
+          "solo_dinner",
+          "no_calendar_entry",
+          "dinner_within_trip_window",
+          "colleague_on_trip"
+        ],
+        "start": "medium",
+        "why": "A table for one on an evening with no work planned. Somebody from work who was expected, or joined them, could still account for it."
+      },
+      {
+        "id": "knew",
+        "kind": "mind",
+        "short": "Knew and hid it",
+        "states": "They knew the company was paying for something it should not, and kept quiet about it on purpose.",
+        "facts": [
+          "no_supporting_documentation",
+          "no_prior_issue_report",
+          "flagged_by_routine_audit"
+        ],
+        "start": "weak",
+        "why": "They reported nothing for three weeks. Forgetting, or not noticing, is enough to account for it."
+      }
+    ],
+    "places": [
+      {
+        "id": "restaurant",
+        "name": "Vidblick, the restaurant",
+        "knows": "One person sat at the table. The bill was $3,200: the chef's tasting menu $385, a 2005 Bordeaux $1,150, a second bottle of wine $1,480, two glasses of cognac $185. The guest paid it with the card that was charged. No refund, correction, void, complaint or argument was recorded that night, and nobody else's order was on the bill."
+      },
+      {
+        "id": "company",
+        "name": "the company's own records and people",
+        "knows": "The trip to Stockholm was approved. Nothing was planned for the evening of September 4. Nobody approved this dinner, before or after. No client, prospect or supplier meeting took place that evening. There was a difficult phone call with a client that afternoon. No receipt, note or report about the charge was ever filed, and the suspect told nobody about it."
+      },
+      {
+        "id": "card",
+        "name": "the company card's issuer",
+        "knows": "One charge of $3,200 from Vidblick, Stockholm, on September 4, made with the suspect's own card. It was never disputed, and the card was never reported lost or stolen."
+      },
+      {
+        "id": "ravi",
+        "name": "Ravi Chen, the colleague on the same trip",
+        "knows": "He had dinner alone somewhere else that evening. He did not see the suspect, they had no plan to eat together, and the suspect never mentioned the dinner to him."
+      }
+    ],
+    "closing": "There is no explanation for this charge other than what is written here."
   }
 }

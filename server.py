@@ -12,8 +12,9 @@ Replaces app.py's Gradio UI, which couldn't reliably run the room's typing
 animation, dactilo sound, and continuous camera effects (Gradio's HTML
 component doesn't re-run injected <script> tags on update).
 
-Two engines can serve the room (ENGINE env var): "baseline", the interview
-package, is the default on this branch; "v1" is the original pipeline, read
+Three engines can serve the room (ENGINE env var): "v2", the v2 package, is
+the default on this branch; "baseline" is the interview package; "v1" is the
+original pipeline, read
 through GameState/CaseLog exactly as before, with no changes to
 main.py/models.py/agents.py/game_logic.py. CASE_FILE picks the case. The tactic/demeanor
 label systems the UI was originally built against were removed from the
@@ -38,9 +39,12 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 from interview.case import DEFAULT_CASE_PATH
-from interview.engine import Game
 
-ENGINE = os.environ.get("ENGINE", "baseline").strip().lower()
+ENGINE = os.environ.get("ENGINE", "v2").strip().lower()
+if ENGINE == "v2":
+    from v2.page import PageGame as Game
+else:
+    from interview.engine import Game
 CASE_FILE = os.environ.get("CASE_FILE") or DEFAULT_CASE_PATH
 
 if ENGINE == "v1":

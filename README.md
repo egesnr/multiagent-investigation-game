@@ -2,38 +2,72 @@
 
 An open-world suspect interview. You are the suspect; the investigator, Dana Whitfield, is a model.
 
-> This is the `baseline` branch: the plainest version that plays. Its only job is to be the line that cleverer versions have to beat. The engine that used to have this name, with a record keeper and notes, is on the `challenger` branch. The original pipeline is still here, untouched: `ENGINE=v1 python server.py`.
+> This is the `v2-judge` branch: V2 of the game. V1, the original pipeline, is on `main`; the plain version that V2 has to beat is on `baseline`. Both are still in here and still play: `ENGINE=v1` or `ENGINE=baseline`.
 
-## How a turn works
+## How V2 works
 
 ```
-your answer ──┬──> Dana     case file + policy + goal + the interview as a chat ──> her next question
-              └──> scorer   what did this answer do? ──> points, decided in code
+your answer ──> JUDGE ──> code ──> DANA ──> her next question            2 calls, 8 times
+                a form    points,    picks a direction,
+                          potential,  writes the question
+                          directions
+
+the last answer ──> THE PLACES ANSWER ──> JUDGE ──> code ──> ending      2 calls, once
+                    restaurant, Ravi...    reads them
 ```
 
-Two model calls, side by side. Dana gets the brief in `interview/brief.py`: what she holds, the rules of the game and its goal. The same file is on the `challenger` branch, so engines differ in how they work and never in what they know. Then she is told to ask her next question. It has no advice on how to think or what to ask, and she sees no notes and no points.
+An accusation is split into the things that have to be shown. In the restaurant case: they **spent** it, it was **personal**, they **knew** and hid it. Each starts weak, medium or strong, depending on how much somebody innocent would have to explain.
+
+| Who | Sees | Does |
+|---|---|---|
+| Judge | the file, the charges, the interview, what is on record | fills in one form per answer. No points, no advice |
+| Code | the form | checks every quote, counts, works out which directions are open |
+| Dana | what the judge reads, where each charge stands in words, her directions | picks one and writes the question |
+| The places | only what each of them knows | answer once, after the interview |
+
+Nobody in the room sees what the places know.
+
+| Strength | Points | What an innocent person would need | What answers it |
+|---|---|---|---|
+| weak | 30 | to have forgotten, or not looked | an ordinary reason |
+| medium | 60 | something particular to have happened | telling what happened |
+| strong | 85 | several odd things at once | something that can be checked |
+| certain | 100 | nothing is left | |
+
+80 is enough. An account that holds takes a charge down a step; words that close an innocent explanation take it up one. It is worked out from the start every time, so a story that collapses gives back what it won.
+
+**Now** is where it would end this minute. **Potential** is where it ends if everything they disputed is a lie. Between them they tell Dana where to ask: what the records will settle does not need a question.
+
+Lies, dodged questions and nonsense cost 5, 10, 15, then 20, on every charge. A lie proves nothing by itself: it costs the story it held up, and the penalty. What raises a charge is the new evidence that broke it.
+
+| Shown | Ending |
+|---|---|
+| not both of the acts (spent, personal) | walks free |
+| both acts, not the knowing | policy violation |
+| all three | arrested |
 
 | File | What it does |
 |---|---|
-| `interview/brief.py` | what every investigator is told, the same in all engines |
-| `interview/dana.py` | the investigator, one plain prompt |
-| `interview/score.py` | the scorer, every point value, the ending |
-| `interview/engine.py` | the game loop |
-| `interview/case.py` | reads any case file |
-| `interview/llm.py` | which models are asked, in which order |
+| `v2/case.py` | reads the `"v2"` block of a case file |
+| `v2/brief.py` | the one text the judge and Dana share |
+| `v2/judge.py` | the form, and what the code accepts from it |
+| `v2/board.py` | points, potential, penalty, endings, her directions |
+| `v2/dana.py` | the investigator |
+| `v2/records.py` | the places, the last reading, the report |
+| `v2/engine.py` | the game loop |
+| `v2/page.py` | V2 behind the page that is there now |
 
-## Points
+### Writing a case
 
-| | yellow (suspicion) | red (settled, stays) |
-|---|---|---|
-| an explanation the records can check | 20 | 60 if they prove it false |
-| two things that cannot both be true | 10 | 25 once she raised it and it stayed unexplained |
-| admitting the act or a broken rule | | 20, then 10 for each one more |
-| admitting you meant to keep it or hide it | | 80 |
-| refusing to answer | | 15 |
-| abuse or threats | | 15 |
+Add a `"v2"` block: the accusation in one sentence, the charges with the facts behind them and their starting strength, and for each place a few sentences on what it knows. End with a closing sentence such as "There is no explanation for this charge other than what is written here": it answers everything you did not think of. `restaurant_case.json` has one; `overtime_case.json` does not yet.
 
-80 red ends it as fraud, never before your third answer.
+```bash
+python play_v2.py            # in the terminal, with the judge, the points and her directions on show
+python play_v2.py --quiet    # as a player sees it
+python tests/test_v2.py      # offline, no key needed
+```
+
+Not measured yet: no game has been played on V2 with a real model.
 
 ## Comparing detectives
 
@@ -58,8 +92,8 @@ The judge marks, after every answer, how well the suspect could still pass for i
 ```bash
 pip install -r requirements.txt
 python server.py        # http://127.0.0.1:8000
-python play.py          # or in the terminal
-python tests/test_interview.py   # offline, no key needed
+python play_v2.py       # V2 in the terminal; play.py is the baseline
+python tests/test_v2.py          # offline, no key needed
 ```
 
 A `.env` with `GOOGLE_API_KEY` is enough. `NVIDIA_API_KEY` adds a free backup (Qwen 4, then Nemotron) for when Gemini's daily quota is gone.
@@ -69,7 +103,7 @@ A `.env` with `GOOGLE_API_KEY` is enough. `NVIDIA_API_KEY` adds a free backup (Q
 | `GAME_PROVIDER` | `gemini` | `nvidia` is free too; `deepseek` is paid and only used if you set it |
 | `GAME_TALK_MODELS`, `GAME_WORK_MODELS` | see `interview/llm.py` | comma-separated, best first |
 | `CASE_FILE` | `case_files/restaurant_case.json` | |
-| `ENGINE` | `baseline` | `v1` runs the original pipeline |
+| `ENGINE` | `v2` | `baseline` or `v1` run the older ones |
 
 Every interview is saved to `interview_logs/`, turn by turn.
 

@@ -160,6 +160,11 @@ def work(label: str, prompt: str, shape: Type[T]) -> tuple[T, str]:
     return _shaped("work", label, prompt, shape)
 
 
+def talk_work(label: str, prompt: str, shape: Type[T]) -> tuple[T, str]:
+    """A JSON answer from the models that do the talking (V2's Dana)."""
+    return _shaped("talk", label, prompt, shape)
+
+
 def _shaped(kind: str, label: str, prompt: str, shape: Type[T]) -> tuple[T, str]:
     """A JSON answer in the given shape. A malformed one is sent back once
     with the error, then asked for afresh."""
