@@ -20,7 +20,7 @@ def charges_text(case: Case) -> str:
     out = []
     for c in case.charges:
         evidence = "\n".join(f"  - {e}" for e in c.evidence)
-        out.append(f"{c.id}: {c.states}\n{evidence}\n  Before the interview: {c.start}. {c.why} {NEEDS[c.start]}")
+        out.append(f"{c.id}: {c.states} The question here: {c.question}\n{evidence}\n  Before the interview: {c.start}. {c.why} {NEEDS[c.start]}")
     return "\n\n".join(out)
 
 

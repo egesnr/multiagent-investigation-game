@@ -207,6 +207,9 @@ def test_dodging():
     # An answer to another question is kept, and is not a dodge.
     _, r, _ = play([("I was alone that evening.", dict(dodge, said=[said("personal", "I was alone that evening", "supports")]))])
     assert r[0]["now"]["penalty"] == 0 and numbers(r[0])[1] == 85
+    # So is something about that evening that has no place yet.
+    _, r, _ = play([("I had a meal, a pricey one.", dict(dodge, loose=["I had a meal, a pricey one"]))])
+    assert r[0]["now"]["penalty"] == 0
     # It grows with every new thing they will not talk about, not with the same one again.
     b = Board(slips=[Slip(kind="evasion", turn=i, target=t) for i, t in enumerate(["spent", "spent", "knew"])])
     assert b.penalty(CASE) == 5 + 5 + 10
@@ -277,6 +280,24 @@ def test_a_slip_brings_the_excuse_down_with_it():
                                               "accounts": [dict(charge="knew", told=True)]})]
     _, r, _ = play(script)
     assert numbers(r[0])[2] == 30 and numbers(r[1])[2] == 60
+
+
+def test_giving_something_away_never_lowers_a_charge():
+    fine = dict(charge="knew", told=True)
+    _, r, _ = play([
+        ("It was my card.", {"said": [said("knew", "It was my card", "disputes")], "accounts": [dict(fine, told=False)]}),
+        ("I saw it days later.", {"said": [said("knew", "I saw it days later", "supports")], "accounts": [fine]}),
+        ("I was scared to say so.", {"said": [dict(said("knew", "I was scared to say so", "supports", new=False), left="x")],
+                                     "accounts": [fine]})])
+    assert [x["now"]["points"]["knew"] for x in r] == [30, 60, 60]
+
+
+def test_an_account_that_never_stood_does_not_keep_a_confession_out():
+    _, r, _ = play([
+        ("It was my card.", {"said": [said("personal", "It was my card", "disputes")], "accounts": [dict(charge="personal", told=False)]}),
+        ("I was alone, it was for me.", {"said": [dict(said("personal", "I was alone, it was for me", "supports"), left="none")],
+                                         "accounts": [dict(charge="personal", told=True)]})])
+    assert [x["now"]["points"]["personal"] for x in r] == [60, 85]
 
 
 def test_she_cannot_ask_for_the_same_gap_for_ever():

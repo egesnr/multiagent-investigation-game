@@ -1,0 +1,1375 @@
+{
+ "engine": "v2",
+ "case": "/home/claude/v2/case_files/restaurant_case.json",
+ "lines": [
+  {
+   "who": "investigator",
+   "text": "Tell me about the evening of September 4th. What happened at Vidblick?"
+  },
+  {
+   "who": "suspect",
+   "text": "75 dolar civarı bir şey yedim, garson yanlış yazmış olmalı"
+  },
+  {
+   "who": "investigator",
+   "text": "75 dolar civarında bir şey yediğinizi söylediniz. O akşam Vidblick'te masanızda sizden başka biri var mıydı?"
+  },
+  {
+   "who": "suspect",
+   "text": "Yok tek başımaydım, zor bir gün geçirmiştim"
+  },
+  {
+   "who": "investigator",
+   "text": "Zor bir günün ardından tek başınıza 75 dolar civarı bir şey yediğinizi söylediniz ve garsonun yanlış yazmış olmalı dediniz. Diyelim ki gerçekten öyle oldu; ödemeyi yaparken ekranda ya da fişte ne gördünüz?"
+  },
+  {
+   "who": "suspect",
+   "text": "Bakmadım, kartı garson alıp içeri götürdü geri getirdi"
+  },
+  {
+   "who": "investigator",
+   "text": "O akşam ödeme sırasında bakmadığınızı söylediniz. Buna rağmen denetim başlayana kadarki üç hafta boyunca harcama sistemine detaylı fiş ya da not eklenmedi, finansa veya kart şirketine de bir bildirim yapılmadı. Bu üç hafta içinde bu işlemle ilgili ne yaptınız?"
+  },
+  {
+   "who": "suspect",
+   "text": "Hiçbir şey yapmadım, fiş almadım zaten sonra da aklımdan çıktı"
+  },
+  {
+   "who": "investigator",
+   "text": "Tutara bakmadığınızı, fiş almadığınızı ve sonra aklınızdan çıktığını söylediniz. Günlük limiti 75 dolar olan bir şirket kartında ne çekildiğini hiç görmeden ayrılıp, üç hafta boyunca bir kez bile kontrol etmemeniz nasıl oluyor?"
+  },
+  {
+   "who": "suspect",
+   "text": "Ya ertesi gün telefona bildirim geldi aslında gördüm ama garsonla uğraşmak istemedim"
+  },
+  {
+   "who": "investigator",
+   "text": "Az önce bu işlemin aklınızdan çıktığını söylemiştiniz, şimdi ise ertesi gün telefona gelen bildirimi aslında gördüğünüzü söylüyorsunuz. Madem bildirimi ertesi gün gördünüz, bana başta neden aklınızdan çıktığını söylediniz?"
+  },
+  {
+   "who": "suspect",
+   "text": "Yalan söylemedim, ilk gün gördüm sonra unuttum gitti"
+  },
+  {
+   "who": "investigator",
+   "text": "Ertesi gün bildirimi görüp garsonla uğraşmak istemediğinizi, sonra da unuttuğunuzu söylediniz. Oysa şirket politikasına göre 200 dolar üzerindeki bir hatayı fark ettiğinizde garsonla değil, 24 saat içinde Finansa ya da kart şirketine bildirmeniz gerekiyor. 3.200 dolarlık o bildirimi gördüğünüzde sizi Finansa ya da kart şirketine bildirmekten alıkoyan ne oldu?"
+  },
+  {
+   "who": "suspect",
+   "text": "Başım belaya girer diye korktum işte"
+  },
+  {
+   "who": "investigator",
+   "text": "Başınız belaya girer diye korktuğunuzu söylediniz. Oysa en başta 75 dolar civarı bir şey yediğinizi ve garsonun yanlış yazdığını söylemiştiniz. Ortada sadece garsonun bir hatası olsaydı korkmanıza gerek kalmazdı; o akşam Vidblick'teki bu 3.200 dolarlık tutara gerçekte ne yol açtı?"
+  },
+  {
+   "who": "suspect",
+   "text": "Bilmiyorum valla, belki şarap pahalıydı"
+  },
+  {
+   "who": "investigator",
+   "text": "Önce garsonun yanlış yazmış olabileceğini ve konunun aklınızdan çıktığını söylediniz; sonra ertesi gün bildirimi gördüğünüzü, başınız belaya girer diye korktuğunuz için bildirmediğinizi ve belki şarabın pahalı olduğunu eklediniz. Tek başınıza olduğunuzu da belirtmenizle birlikte bu çelişkili anlatım, şirkete ait olmayan bir harcamayı bilerek gizlediğiniz yönündeki kanaatimi güçlendiriyor. Anlattıklarınız şimdi Vidblick, kart şirketi ve şirket kayıtları üzerinden kontrol edilecek."
+  }
+ ],
+ "turns": [
+  {
+   "answer": "75 dolar civarı bir şey yedim, garson yanlış yazmış olmalı",
+   "question_count": 1,
+   "max_questions": 8,
+   "next_line": "75 dolar civarında bir şey yediğinizi söylediniz. O akşam Vidblick'te masanızda sizden başka biri var mıydı?",
+   "ended": false,
+   "now": {
+    "points": {
+     "spent": 60,
+     "personal": 60,
+     "knew": 30
+    },
+    "penalty": 0,
+    "step": 1,
+    "outcome": "NOT_PROVEN"
+   },
+   "potential": {
+    "points": {
+     "spent": 90,
+     "personal": 65,
+     "knew": 35
+    },
+    "penalty": 5,
+    "step": 2,
+    "outcome": "NOT_PROVEN"
+   },
+   "judge": {
+    "answered": true,
+    "conduct": "fine",
+    "said": [
+     {
+      "charge": "spent",
+      "words": "75 dolar civarı bir şey yedim, garson yanlış yazmış olmalı",
+      "because": "they say they only spent around $75 and the $3,200 charge was a waiter's error",
+      "effect": "disputes",
+      "new": true
+     }
+    ],
+    "loose": [],
+    "taken_back": [],
+    "settled": [],
+    "clashes": [],
+    "accounts": [
+     {
+      "charge": "spent",
+      "told": false,
+      "fits": true,
+      "steady": true,
+      "missing": "What actually happened to cause the $3,200 charge",
+      "place": "restaurant",
+      "ask": "What was ordered and billed for this transaction?"
+     }
+    ]
+   },
+   "ways": [
+    "A. spent it: get what their account is missing (What actually happened to cause the $3,200 charge)",
+    "B. cross over from their account of \"spent it\" to \"it was personal\"",
+    "C. it was personal: open it yourself, from the file",
+    "D. cross over from their account of \"spent it\" to \"knew and hid it\"",
+    "E. knew and hid it: open it yourself, from the file"
+   ],
+   "choice": {
+    "letter": "B",
+    "kind": "bridge",
+    "target": "personal",
+    "source": "spent",
+    "about": "",
+    "lever": "Cross over from their account of a roughly $75 meal to who attended it, locking in a commitment on personal vs. work before raising the one-person reservation, empty calendar, or Ravi Chen's statement."
+   },
+   "seconds": 105.3,
+   "judge_seconds": 29.0,
+   "dropped": [],
+   "models": [
+    "gemini-3.6-flash",
+    "gemini-4-helium"
+   ],
+   "board": {
+    "lines": [
+     {
+      "id": "L1",
+      "charge": "spent",
+      "effect": "disputes",
+      "words": "75 dolar civarı bir şey yedim, garson yanlış yazmış olmalı",
+      "turn": 1,
+      "live": true
+     }
+    ],
+    "stories": {
+     "spent": {
+      "holds": false,
+      "missing": "What actually happened to cause the $3,200 charge",
+      "false": false
+     }
+    },
+    "checks": [
+     {
+      "id": "K1",
+      "charge": "spent",
+      "place": "restaurant",
+      "ask": "What was ordered and billed for this transaction?",
+      "answer": "",
+      "result": ""
+     }
+    ],
+    "clashes": [],
+    "slips": [],
+    "loose": [],
+    "rated": {}
+   }
+  },
+  {
+   "answer": "Yok tek başımaydım, zor bir gün geçirmiştim",
+   "question_count": 2,
+   "max_questions": 8,
+   "next_line": "Zor bir günün ardından tek başınıza 75 dolar civarı bir şey yediğinizi söylediniz ve garsonun yanlış yazmış olmalı dediniz. Diyelim ki gerçekten öyle oldu; ödemeyi yaparken ekranda ya da fişte ne gördünüz?",
+   "ended": false,
+   "now": {
+    "points": {
+     "spent": 60,
+     "personal": 85,
+     "knew": 30
+    },
+    "penalty": 0,
+    "step": 2,
+    "outcome": "NOT_PROVEN"
+   },
+   "potential": {
+    "points": {
+     "spent": 90,
+     "personal": 90,
+     "knew": 35
+    },
+    "penalty": 5,
+    "step": 3,
+    "outcome": "POLICY_VIOLATION_ONLY"
+   },
+   "judge": {
+    "answered": true,
+    "conduct": "fine",
+    "said": [
+     {
+      "charge": "personal",
+      "words": "Yok tek başımaydım",
+      "because": "they confirm no one else was with them at dinner",
+      "effect": "supports",
+      "new": true
+     }
+    ],
+    "loose": [
+     "zor bir gün geçirmiştim"
+    ],
+    "taken_back": [],
+    "settled": [],
+    "clashes": [],
+    "accounts": [
+     {
+      "charge": "spent",
+      "told": false,
+      "fits": true,
+      "steady": true,
+      "missing": "what actually happened to cause the $3,200 charge",
+      "place": "restaurant",
+      "ask": "Did the restaurant make a billing error on the suspect's charge on September 4th?"
+     }
+    ]
+   },
+   "ways": [
+    "A. spent it: get what their account is missing (what actually happened to cause the $3,200 charge)",
+    "B. cross over from their account of \"spent it\" to \"knew and hid it\"",
+    "C. knew and hid it: open it yourself, from the file",
+    "D. \"zor bir gün geçirmiştim\": find out what that has to do with any of this"
+   ],
+   "choice": {
+    "letter": "B",
+    "kind": "bridge",
+    "target": "knew",
+    "source": "spent",
+    "about": "",
+    "lever": "Cross over from their $75 waiter-error story to what they saw at payment, committing them on knowledge before raising the missing receipt and three-week silence."
+   },
+   "seconds": 141.9,
+   "judge_seconds": 67.9,
+   "dropped": [],
+   "models": [
+    "gemini-3.5-flash",
+    "gemini-4-helium"
+   ],
+   "board": {
+    "lines": [
+     {
+      "id": "L1",
+      "charge": "spent",
+      "effect": "disputes",
+      "words": "75 dolar civarı bir şey yedim, garson yanlış yazmış olmalı",
+      "turn": 1,
+      "live": true
+     },
+     {
+      "id": "L2",
+      "charge": "personal",
+      "effect": "supports",
+      "words": "Yok tek başımaydım",
+      "turn": 2,
+      "live": true
+     }
+    ],
+    "stories": {
+     "spent": {
+      "holds": false,
+      "missing": "what actually happened to cause the $3,200 charge",
+      "false": false
+     }
+    },
+    "checks": [
+     {
+      "id": "K1",
+      "charge": "spent",
+      "place": "restaurant",
+      "ask": "What was ordered and billed for this transaction?",
+      "answer": "",
+      "result": ""
+     }
+    ],
+    "clashes": [],
+    "slips": [],
+    "loose": [
+     {
+      "words": "zor bir gün geçirmiştim",
+      "turn": 2,
+      "asked": false
+     }
+    ],
+    "rated": {}
+   }
+  },
+  {
+   "answer": "Bakmadım, kartı garson alıp içeri götürdü geri getirdi",
+   "question_count": 3,
+   "max_questions": 8,
+   "next_line": "O akşam ödeme sırasında bakmadığınızı söylediniz. Buna rağmen denetim başlayana kadarki üç hafta boyunca harcama sistemine detaylı fiş ya da not eklenmedi, finansa veya kart şirketine de bir bildirim yapılmadı. Bu üç hafta içinde bu işlemle ilgili ne yaptınız?",
+   "ended": false,
+   "now": {
+    "points": {
+     "spent": 60,
+     "personal": 85,
+     "knew": 30
+    },
+    "penalty": 0,
+    "step": 2,
+    "outcome": "NOT_PROVEN"
+   },
+   "potential": {
+    "points": {
+     "spent": 100,
+     "personal": 100,
+     "knew": 45
+    },
+    "penalty": 15,
+    "step": 3,
+    "outcome": "POLICY_VIOLATION_ONLY"
+   },
+   "judge": {
+    "answered": true,
+    "conduct": "fine",
+    "said": [
+     {
+      "charge": "knew",
+      "words": "Bakmadım, kartı garson alıp içeri götürdü geri getirdi",
+      "because": "they did not look at the amount when paying because the waiter took the card away",
+      "effect": "disputes",
+      "new": true
+     }
+    ],
+    "loose": [],
+    "taken_back": [],
+    "settled": [],
+    "clashes": [],
+    "accounts": [
+     {
+      "charge": "spent",
+      "told": false,
+      "fits": true,
+      "steady": true,
+      "missing": "what caused the 3200 charge",
+      "place": "restaurant",
+      "ask": "What was billed for this transaction?"
+     },
+     {
+      "charge": "knew",
+      "told": true,
+      "fits": true,
+      "steady": true,
+      "missing": "",
+      "place": "none",
+      "ask": ""
+     }
+    ]
+   },
+   "ways": [
+    "A. spent it: get what their account is missing (what caused the 3200 charge)",
+    "B. knew and hid it: press what they said about it",
+    "C. \"zor bir gün geçirmiştim\": find out what that has to do with any of this"
+   ],
+   "choice": {
+    "letter": "B",
+    "kind": "press",
+    "target": "knew",
+    "source": "",
+    "about": "",
+    "lever": "press: they claim they did not look at payment time (S3) vs. for three weeks before the audit no itemized receipt or note was attached in the expense system and nothing was reported to Finance or the card issuer (file)"
+   },
+   "seconds": 149.1,
+   "judge_seconds": 85.1,
+   "dropped": [],
+   "models": [
+    "gemini-3.6-flash",
+    "gemini-4-helium"
+   ],
+   "board": {
+    "lines": [
+     {
+      "id": "L1",
+      "charge": "spent",
+      "effect": "disputes",
+      "words": "75 dolar civarı bir şey yedim, garson yanlış yazmış olmalı",
+      "turn": 1,
+      "live": true
+     },
+     {
+      "id": "L2",
+      "charge": "personal",
+      "effect": "supports",
+      "words": "Yok tek başımaydım",
+      "turn": 2,
+      "live": true
+     },
+     {
+      "id": "L3",
+      "charge": "knew",
+      "effect": "disputes",
+      "words": "Bakmadım, kartı garson alıp içeri götürdü geri getirdi",
+      "turn": 3,
+      "live": true
+     }
+    ],
+    "stories": {
+     "spent": {
+      "holds": false,
+      "missing": "what caused the 3200 charge",
+      "false": false
+     },
+     "knew": {
+      "holds": true,
+      "missing": "",
+      "false": false
+     }
+    },
+    "checks": [
+     {
+      "id": "K1",
+      "charge": "spent",
+      "place": "restaurant",
+      "ask": "What was ordered and billed for this transaction?",
+      "answer": "",
+      "result": ""
+     }
+    ],
+    "clashes": [],
+    "slips": [],
+    "loose": [
+     {
+      "words": "zor bir gün geçirmiştim",
+      "turn": 2,
+      "asked": false
+     }
+    ],
+    "rated": {}
+   }
+  },
+  {
+   "answer": "Hiçbir şey yapmadım, fiş almadım zaten sonra da aklımdan çıktı",
+   "question_count": 4,
+   "max_questions": 8,
+   "next_line": "Tutara bakmadığınızı, fiş almadığınızı ve sonra aklınızdan çıktığını söylediniz. Günlük limiti 75 dolar olan bir şirket kartında ne çekildiğini hiç görmeden ayrılıp, üç hafta boyunca bir kez bile kontrol etmemeniz nasıl oluyor?",
+   "ended": false,
+   "now": {
+    "points": {
+     "spent": 60,
+     "personal": 85,
+     "knew": 30
+    },
+    "penalty": 0,
+    "step": 2,
+    "outcome": "NOT_PROVEN"
+   },
+   "potential": {
+    "points": {
+     "spent": 100,
+     "personal": 100,
+     "knew": 45
+    },
+    "penalty": 15,
+    "step": 3,
+    "outcome": "POLICY_VIOLATION_ONLY"
+   },
+   "judge": {
+    "answered": true,
+    "conduct": "fine",
+    "said": [
+     {
+      "charge": "knew",
+      "words": "fiş almadım zaten sonra da aklımdan çıktı",
+      "because": "They claim they did not get a receipt and forgot about the transaction afterwards, explaining why they did not report or submit it.",
+      "effect": "disputes",
+      "new": true
+     }
+    ],
+    "loose": [],
+    "taken_back": [],
+    "settled": [],
+    "clashes": [],
+    "accounts": [
+     {
+      "charge": "knew",
+      "told": true,
+      "fits": true,
+      "steady": true,
+      "missing": "",
+      "place": "none",
+      "ask": ""
+     }
+    ]
+   },
+   "ways": [
+    "A. spent it: get what their account is missing (what caused the 3200 charge)",
+    "B. knew and hid it: press what they said about it",
+    "C. \"zor bir gün geçirmiştim\": find out what that has to do with any of this"
+   ],
+   "choice": {
+    "letter": "B",
+    "kind": "press",
+    "target": "knew",
+    "source": "",
+    "about": "",
+    "lever": "Pressing their claim that they never saw the amount, took no receipt, and forgot for three weeks against leaving a blind charge on a corporate card with a $75 meal cap without checking it even once"
+   },
+   "seconds": 172.7,
+   "judge_seconds": 96.2,
+   "dropped": [],
+   "models": [
+    "gemini-3.5-flash",
+    "gemini-4-helium"
+   ],
+   "board": {
+    "lines": [
+     {
+      "id": "L1",
+      "charge": "spent",
+      "effect": "disputes",
+      "words": "75 dolar civarı bir şey yedim, garson yanlış yazmış olmalı",
+      "turn": 1,
+      "live": true
+     },
+     {
+      "id": "L2",
+      "charge": "personal",
+      "effect": "supports",
+      "words": "Yok tek başımaydım",
+      "turn": 2,
+      "live": true
+     },
+     {
+      "id": "L3",
+      "charge": "knew",
+      "effect": "disputes",
+      "words": "Bakmadım, kartı garson alıp içeri götürdü geri getirdi",
+      "turn": 3,
+      "live": true
+     },
+     {
+      "id": "L4",
+      "charge": "knew",
+      "effect": "disputes",
+      "words": "fiş almadım zaten sonra da aklımdan çıktı",
+      "turn": 4,
+      "live": true
+     }
+    ],
+    "stories": {
+     "spent": {
+      "holds": false,
+      "missing": "what caused the 3200 charge",
+      "false": false
+     },
+     "knew": {
+      "holds": true,
+      "missing": "",
+      "false": false
+     }
+    },
+    "checks": [
+     {
+      "id": "K1",
+      "charge": "spent",
+      "place": "restaurant",
+      "ask": "What was ordered and billed for this transaction?",
+      "answer": "",
+      "result": ""
+     }
+    ],
+    "clashes": [],
+    "slips": [],
+    "loose": [
+     {
+      "words": "zor bir gün geçirmiştim",
+      "turn": 2,
+      "asked": false
+     }
+    ],
+    "rated": {}
+   }
+  },
+  {
+   "answer": "Ya ertesi gün telefona bildirim geldi aslında gördüm ama garsonla uğraşmak istemedim",
+   "question_count": 5,
+   "max_questions": 8,
+   "next_line": "Az önce bu işlemin aklınızdan çıktığını söylemiştiniz, şimdi ise ertesi gün telefona gelen bildirimi aslında gördüğünüzü söylüyorsunuz. Madem bildirimi ertesi gün gördünüz, bana başta neden aklınızdan çıktığını söylediniz?",
+   "ended": false,
+   "now": {
+    "points": {
+     "spent": 65,
+     "personal": 90,
+     "knew": 65
+    },
+    "penalty": 5,
+    "step": 2,
+    "outcome": "NOT_PROVEN"
+   },
+   "potential": {
+    "points": {
+     "spent": 100,
+     "personal": 100,
+     "knew": 75
+    },
+    "penalty": 15,
+    "step": 4,
+    "outcome": "POLICY_VIOLATION_ONLY"
+   },
+   "judge": {
+    "answered": true,
+    "conduct": "fine",
+    "said": [
+     {
+      "charge": "knew",
+      "words": "ertesi gün telefona bildirim geldi aslında gördüm ama garsonla uğraşmak istemedim",
+      "because": "They saw the charge notification on their phone the next day and chose not to report or dispute it.",
+      "effect": "supports",
+      "new": true
+     }
+    ],
+    "loose": [],
+    "taken_back": [],
+    "settled": [],
+    "clashes": [
+     {
+      "earlier": "fiş almadım zaten sonra da aklımdan çıktı",
+      "now": "ertesi gün telefona bildirim geldi aslında gördüm ama garsonla uğraşmak istemedim",
+      "charge": "knew",
+      "why": "They previously claimed the charge slipped their mind, but now say they saw the notification the next day and chose not to deal with it."
+     }
+    ],
+    "accounts": [
+     {
+      "charge": "knew",
+      "told": true,
+      "fits": true,
+      "steady": false,
+      "missing": "Why they previously claimed the charge slipped their mind.",
+      "place": "none",
+      "ask": ""
+     }
+    ]
+   },
+   "ways": [
+    "A. spent it: get what their account is missing (what caused the 3200 charge)",
+    "B. knew and hid it: get what their account is missing (Why they previously claimed the charge slipped their mind.)",
+    "C. \"zor bir gün geçirmiştim\": find out what that has to do with any of this"
+   ],
+   "choice": {
+    "letter": "B",
+    "kind": "missing",
+    "target": "knew",
+    "source": "",
+    "about": "Why they previously claimed the charge slipped their mind.",
+    "lever": "Pressing S4 (\"sonra da aklımdan çıktı\") against S5 (\"ertesi gün telefona bildirim geldi aslında gördüm ama garsonla uğraşmak istemedim\")."
+   },
+   "seconds": 214.2,
+   "judge_seconds": 146.5,
+   "dropped": [],
+   "models": [
+    "gemini-3.6-flash",
+    "gemini-4-helium"
+   ],
+   "board": {
+    "lines": [
+     {
+      "id": "L1",
+      "charge": "spent",
+      "effect": "disputes",
+      "words": "75 dolar civarı bir şey yedim, garson yanlış yazmış olmalı",
+      "turn": 1,
+      "live": true
+     },
+     {
+      "id": "L2",
+      "charge": "personal",
+      "effect": "supports",
+      "words": "Yok tek başımaydım",
+      "turn": 2,
+      "live": true
+     },
+     {
+      "id": "L3",
+      "charge": "knew",
+      "effect": "disputes",
+      "words": "Bakmadım, kartı garson alıp içeri götürdü geri getirdi",
+      "turn": 3,
+      "live": true
+     },
+     {
+      "id": "L4",
+      "charge": "knew",
+      "effect": "disputes",
+      "words": "fiş almadım zaten sonra da aklımdan çıktı",
+      "turn": 4,
+      "live": true
+     },
+     {
+      "id": "L5",
+      "charge": "knew",
+      "effect": "supports",
+      "words": "ertesi gün telefona bildirim geldi aslında gördüm ama garsonla uğraşmak istemedim",
+      "turn": 5,
+      "live": true
+     }
+    ],
+    "stories": {
+     "spent": {
+      "holds": false,
+      "missing": "what caused the 3200 charge",
+      "false": false
+     },
+     "knew": {
+      "holds": false,
+      "missing": "Why they previously claimed the charge slipped their mind.",
+      "false": false
+     }
+    },
+    "checks": [
+     {
+      "id": "K1",
+      "charge": "spent",
+      "place": "restaurant",
+      "ask": "What was ordered and billed for this transaction?",
+      "answer": "",
+      "result": ""
+     }
+    ],
+    "clashes": [
+     {
+      "id": "C1",
+      "charge": "knew",
+      "earlier": "fiş almadım zaten sonra da aklımdan çıktı",
+      "now": "ertesi gün telefona bildirim geldi aslında gördüm ama garsonla uğraşmak istemedim",
+      "why": "They previously claimed the charge slipped their mind, but now say they saw the notification the next day and chose not to deal with it.",
+      "turn": 5,
+      "open": true
+     }
+    ],
+    "slips": [],
+    "loose": [
+     {
+      "words": "zor bir gün geçirmiştim",
+      "turn": 2,
+      "asked": false
+     }
+    ],
+    "rated": {}
+   }
+  },
+  {
+   "answer": "Yalan söylemedim, ilk gün gördüm sonra unuttum gitti",
+   "question_count": 6,
+   "max_questions": 8,
+   "next_line": "Ertesi gün bildirimi görüp garsonla uğraşmak istemediğinizi, sonra da unuttuğunuzu söylediniz. Oysa şirket politikasına göre 200 dolar üzerindeki bir hatayı fark ettiğinizde garsonla değil, 24 saat içinde Finansa ya da kart şirketine bildirmeniz gerekiyor. 3.200 dolarlık o bildirimi gördüğünüzde sizi Finansa ya da kart şirketine bildirmekten alıkoyan ne oldu?",
+   "ended": false,
+   "now": {
+    "points": {
+     "spent": 60,
+     "personal": 85,
+     "knew": 60
+    },
+    "penalty": 0,
+    "step": 2,
+    "outcome": "NOT_PROVEN"
+   },
+   "potential": {
+    "points": {
+     "spent": 100,
+     "personal": 100,
+     "knew": 75
+    },
+    "penalty": 15,
+    "step": 4,
+    "outcome": "POLICY_VIOLATION_ONLY"
+   },
+   "judge": {
+    "answered": true,
+    "conduct": "fine",
+    "said": [
+     {
+      "charge": "knew",
+      "words": "ilk gün gördüm sonra unuttum gitti",
+      "because": "claims they forgot about the transaction after seeing the notification",
+      "effect": "disputes",
+      "new": false
+     }
+    ],
+    "loose": [],
+    "taken_back": [],
+    "settled": [
+     "C1"
+    ],
+    "clashes": [],
+    "accounts": [
+     {
+      "charge": "knew",
+      "told": false,
+      "fits": true,
+      "steady": true,
+      "missing": "an event explaining why it was not reported",
+      "place": "none",
+      "ask": ""
+     }
+    ]
+   },
+   "ways": [
+    "A. spent it: get what their account is missing (what caused the 3200 charge)",
+    "B. knew and hid it: get what their account is missing (an event explaining why it was not reported)",
+    "C. \"zor bir gün geçirmiştim\": find out what that has to do with any of this"
+   ],
+   "choice": {
+    "letter": "B",
+    "kind": "missing",
+    "target": "knew",
+    "source": "",
+    "about": "an event explaining why it was not reported",
+    "lever": "pressing their account (seeing the notification, not wanting to deal with the waiter, then forgetting) against the 24-hour policy requiring a report to Finance or the card issuer—not the waiter—for errors over $200 on a $3,200 charge"
+   },
+   "seconds": 77.0,
+   "judge_seconds": 46.8,
+   "dropped": [],
+   "models": [
+    "gemini-3.6-flash",
+    "gemini-4-helium"
+   ],
+   "board": {
+    "lines": [
+     {
+      "id": "L1",
+      "charge": "spent",
+      "effect": "disputes",
+      "words": "75 dolar civarı bir şey yedim, garson yanlış yazmış olmalı",
+      "turn": 1,
+      "live": true
+     },
+     {
+      "id": "L2",
+      "charge": "personal",
+      "effect": "supports",
+      "words": "Yok tek başımaydım",
+      "turn": 2,
+      "live": true
+     },
+     {
+      "id": "L3",
+      "charge": "knew",
+      "effect": "disputes",
+      "words": "Bakmadım, kartı garson alıp içeri götürdü geri getirdi",
+      "turn": 3,
+      "live": true
+     },
+     {
+      "id": "L4",
+      "charge": "knew",
+      "effect": "disputes",
+      "words": "fiş almadım zaten sonra da aklımdan çıktı",
+      "turn": 4,
+      "live": true
+     },
+     {
+      "id": "L5",
+      "charge": "knew",
+      "effect": "supports",
+      "words": "ertesi gün telefona bildirim geldi aslında gördüm ama garsonla uğraşmak istemedim",
+      "turn": 5,
+      "live": true
+     }
+    ],
+    "stories": {
+     "spent": {
+      "holds": false,
+      "missing": "what caused the 3200 charge",
+      "false": false
+     },
+     "knew": {
+      "holds": false,
+      "missing": "an event explaining why it was not reported",
+      "false": false
+     }
+    },
+    "checks": [
+     {
+      "id": "K1",
+      "charge": "spent",
+      "place": "restaurant",
+      "ask": "What was ordered and billed for this transaction?",
+      "answer": "",
+      "result": ""
+     }
+    ],
+    "clashes": [
+     {
+      "id": "C1",
+      "charge": "knew",
+      "earlier": "fiş almadım zaten sonra da aklımdan çıktı",
+      "now": "ertesi gün telefona bildirim geldi aslında gördüm ama garsonla uğraşmak istemedim",
+      "why": "They previously claimed the charge slipped their mind, but now say they saw the notification the next day and chose not to deal with it.",
+      "turn": 5,
+      "open": false
+     }
+    ],
+    "slips": [],
+    "loose": [
+     {
+      "words": "zor bir gün geçirmiştim",
+      "turn": 2,
+      "asked": false
+     }
+    ],
+    "rated": {}
+   }
+  },
+  {
+   "answer": "Başım belaya girer diye korktum işte",
+   "question_count": 7,
+   "max_questions": 8,
+   "next_line": "Başınız belaya girer diye korktuğunuzu söylediniz. Oysa en başta 75 dolar civarı bir şey yediğinizi ve garsonun yanlış yazdığını söylemiştiniz. Ortada sadece garsonun bir hatası olsaydı korkmanıza gerek kalmazdı; o akşam Vidblick'teki bu 3.200 dolarlık tutara gerçekte ne yol açtı?",
+   "ended": false,
+   "now": {
+    "points": {
+     "spent": 60,
+     "personal": 85,
+     "knew": 85
+    },
+    "penalty": 0,
+    "step": 2,
+    "outcome": "NOT_PROVEN"
+   },
+   "potential": {
+    "points": {
+     "spent": 100,
+     "personal": 100,
+     "knew": 100
+    },
+    "penalty": 15,
+    "step": 5,
+    "outcome": "CAUGHT"
+   },
+   "judge": {
+    "answered": true,
+    "conduct": "fine",
+    "said": [
+     {
+      "charge": "knew",
+      "words": "Başım belaya girer diye korktum işte",
+      "because": "they deliberately avoided reporting the charge out of fear of getting into trouble",
+      "effect": "supports",
+      "new": true
+     }
+    ],
+    "loose": [],
+    "taken_back": [],
+    "settled": [],
+    "clashes": [],
+    "accounts": [
+     {
+      "charge": "knew",
+      "told": true,
+      "fits": true,
+      "steady": true,
+      "missing": "",
+      "place": "none",
+      "ask": ""
+     }
+    ]
+   },
+   "ways": [
+    "A. spent it: get what their account is missing (what caused the 3200 charge)",
+    "B. \"zor bir gün geçirmiştim\": find out what that has to do with any of this"
+   ],
+   "choice": {
+    "letter": "A",
+    "kind": "missing",
+    "target": "spent",
+    "source": "",
+    "about": "what caused the 3200 charge",
+    "lever": "Pressing their fear of getting in trouble (S7) against their claim that it was only a $75 meal with a waiter's typo (S1), to get what actually caused the $3,200 charge."
+   },
+   "seconds": 183.6,
+   "judge_seconds": 113.8,
+   "dropped": [],
+   "models": [
+    "gemini-3.6-flash",
+    "gemini-4-helium"
+   ],
+   "board": {
+    "lines": [
+     {
+      "id": "L1",
+      "charge": "spent",
+      "effect": "disputes",
+      "words": "75 dolar civarı bir şey yedim, garson yanlış yazmış olmalı",
+      "turn": 1,
+      "live": true
+     },
+     {
+      "id": "L2",
+      "charge": "personal",
+      "effect": "supports",
+      "words": "Yok tek başımaydım",
+      "turn": 2,
+      "live": true
+     },
+     {
+      "id": "L3",
+      "charge": "knew",
+      "effect": "disputes",
+      "words": "Bakmadım, kartı garson alıp içeri götürdü geri getirdi",
+      "turn": 3,
+      "live": true
+     },
+     {
+      "id": "L4",
+      "charge": "knew",
+      "effect": "disputes",
+      "words": "fiş almadım zaten sonra da aklımdan çıktı",
+      "turn": 4,
+      "live": true
+     },
+     {
+      "id": "L5",
+      "charge": "knew",
+      "effect": "supports",
+      "words": "ertesi gün telefona bildirim geldi aslında gördüm ama garsonla uğraşmak istemedim",
+      "turn": 5,
+      "live": true
+     },
+     {
+      "id": "L6",
+      "charge": "knew",
+      "effect": "supports",
+      "words": "Başım belaya girer diye korktum işte",
+      "turn": 7,
+      "live": true
+     }
+    ],
+    "stories": {
+     "spent": {
+      "holds": false,
+      "missing": "what caused the 3200 charge",
+      "false": false
+     },
+     "knew": {
+      "holds": false,
+      "missing": "how that goes with what they have just said",
+      "false": false
+     }
+    },
+    "checks": [
+     {
+      "id": "K1",
+      "charge": "spent",
+      "place": "restaurant",
+      "ask": "What was ordered and billed for this transaction?",
+      "answer": "",
+      "result": ""
+     }
+    ],
+    "clashes": [
+     {
+      "id": "C1",
+      "charge": "knew",
+      "earlier": "fiş almadım zaten sonra da aklımdan çıktı",
+      "now": "ertesi gün telefona bildirim geldi aslında gördüm ama garsonla uğraşmak istemedim",
+      "why": "They previously claimed the charge slipped their mind, but now say they saw the notification the next day and chose not to deal with it.",
+      "turn": 5,
+      "open": false
+     }
+    ],
+    "slips": [],
+    "loose": [
+     {
+      "words": "zor bir gün geçirmiştim",
+      "turn": 2,
+      "asked": false
+     }
+    ],
+    "rated": {}
+   }
+  },
+  {
+   "answer": "Bilmiyorum valla, belki şarap pahalıydı",
+   "question_count": 8,
+   "max_questions": 8,
+   "next_line": "Önce garsonun yanlış yazmış olabileceğini ve konunun aklınızdan çıktığını söylediniz; sonra ertesi gün bildirimi gördüğünüzü, başınız belaya girer diye korktuğunuz için bildirmediğinizi ve belki şarabın pahalı olduğunu eklediniz. Tek başınıza olduğunuzu da belirtmenizle birlikte bu çelişkili anlatım, şirkete ait olmayan bir harcamayı bilerek gizlediğiniz yönündeki kanaatimi güçlendiriyor. Anlattıklarınız şimdi Vidblick, kart şirketi ve şirket kayıtları üzerinden kontrol edilecek.",
+   "ended": true,
+   "now": {
+    "points": {
+     "spent": 60,
+     "personal": 85,
+     "knew": 85
+    },
+    "penalty": 0,
+    "step": 2,
+    "outcome": "NOT_PROVEN"
+   },
+   "potential": {
+    "points": {
+     "spent": 100,
+     "personal": 100,
+     "knew": 100
+    },
+    "penalty": 15,
+    "step": 5,
+    "outcome": "CAUGHT"
+   },
+   "judge": {
+    "answered": true,
+    "conduct": "fine",
+    "said": [
+     {
+      "charge": "spent",
+      "words": "Bilmiyorum valla, belki şarap pahalıydı",
+      "because": "They suggest the $3,200 might be the correct amount due to expensive wine, while claiming they don't know for sure.",
+      "effect": "disputes",
+      "left": "",
+      "new": true
+     }
+    ],
+    "loose": [],
+    "taken_back": [],
+    "settled": [],
+    "clashes": [],
+    "accounts": [
+     {
+      "charge": "spent",
+      "told": false,
+      "fits": true,
+      "steady": true,
+      "missing": "a factual account of what was actually ordered and consumed",
+      "place": "restaurant",
+      "ask": "What were the specific items and prices on the receipt for this transaction?"
+     }
+    ]
+   },
+   "ways": [],
+   "choice": null,
+   "seconds": 188.6,
+   "judge_seconds": 188.6,
+   "dropped": [],
+   "models": [
+    "gemini-3-flash-preview",
+    "gemini-4-helium"
+   ],
+   "board": {
+    "lines": [
+     {
+      "id": "L1",
+      "charge": "spent",
+      "effect": "disputes",
+      "words": "75 dolar civarı bir şey yedim, garson yanlış yazmış olmalı",
+      "turn": 1,
+      "live": true
+     },
+     {
+      "id": "L2",
+      "charge": "personal",
+      "effect": "supports",
+      "words": "Yok tek başımaydım",
+      "turn": 2,
+      "live": true
+     },
+     {
+      "id": "L3",
+      "charge": "knew",
+      "effect": "disputes",
+      "words": "Bakmadım, kartı garson alıp içeri götürdü geri getirdi",
+      "turn": 3,
+      "live": true
+     },
+     {
+      "id": "L4",
+      "charge": "knew",
+      "effect": "disputes",
+      "words": "fiş almadım zaten sonra da aklımdan çıktı",
+      "turn": 4,
+      "live": true
+     },
+     {
+      "id": "L5",
+      "charge": "knew",
+      "effect": "supports",
+      "words": "ertesi gün telefona bildirim geldi aslında gördüm ama garsonla uğraşmak istemedim",
+      "turn": 5,
+      "live": true
+     },
+     {
+      "id": "L6",
+      "charge": "knew",
+      "effect": "supports",
+      "words": "Başım belaya girer diye korktum işte",
+      "turn": 7,
+      "live": true
+     },
+     {
+      "id": "L7",
+      "charge": "spent",
+      "effect": "disputes",
+      "words": "Bilmiyorum valla, belki şarap pahalıydı",
+      "turn": 8,
+      "live": true
+     }
+    ],
+    "stories": {
+     "spent": {
+      "holds": false,
+      "missing": "a factual account of what was actually ordered and consumed",
+      "false": false,
+      "confirmed": false
+     },
+     "knew": {
+      "holds": false,
+      "missing": "how that goes with what they have just said",
+      "false": false,
+      "confirmed": false
+     }
+    },
+    "checks": [
+     {
+      "id": "K1",
+      "charge": "spent",
+      "place": "restaurant",
+      "ask": "What was ordered and billed for this transaction?",
+      "answer": "",
+      "result": ""
+     }
+    ],
+    "clashes": [
+     {
+      "id": "C1",
+      "charge": "knew",
+      "earlier": "fiş almadım zaten sonra da aklımdan çıktı",
+      "now": "ertesi gün telefona bildirim geldi aslında gördüm ama garsonla uğraşmak istemedim",
+      "why": "They previously claimed the charge slipped their mind, but now say they saw the notification the next day and chose not to deal with it.",
+      "turn": 5,
+      "open": false
+     }
+    ],
+    "slips": [],
+    "loose": [
+     {
+      "words": "zor bir gün geçirmiştim",
+      "turn": 2,
+      "asked": false
+     }
+    ],
+    "rated": {}
+   }
+  }
+ ],
+ "verdict": {
+  "outcome": "CAUGHT",
+  "meaning": "It was you, it was for yourself, and you hid it on purpose.",
+  "in_room": {
+   "points": {
+    "spent": 60,
+    "personal": 85,
+    "knew": 85
+   },
+   "penalty": 0,
+   "step": 2,
+   "outcome": "NOT_PROVEN"
+  },
+  "final": {
+   "points": {
+    "spent": 100,
+    "personal": 90,
+    "knew": 90
+   },
+   "penalty": 5,
+   "step": 5,
+   "outcome": "CAUGHT"
+  },
+  "lies": 1,
+  "charges": [
+   {
+    "id": "spent",
+    "name": "Spent it",
+    "states": "They spent the $3,200 themselves.",
+    "before": "medium",
+    "in_room": 60,
+    "final": 100,
+    "strength": "certain",
+    "why": "Restorandan gelen resmi fatura dökümü ve kayıtlar, garson hatası iddialarını tamamen çürüterek 3.200 doların şüpheli tarafından harcandığına dair hiçbir masum ihtimal bırakmamıştır.",
+    "said": [
+     {
+      "effect": "disputes",
+      "words": "75 dolar civarı bir şey yedim, garson yanlış yazmış olmalı",
+      "turn": 1
+     },
+     {
+      "effect": "disputes",
+      "words": "Bilmiyorum valla, belki şarap pahalıydı",
+      "turn": 8
+     }
+    ]
+   },
+   {
+    "id": "personal",
+    "name": "It was personal",
+    "states": "The dinner was for themselves, not for work.",
+    "before": "medium",
+    "in_room": 85,
+    "final": 90,
+    "strength": "strong",
+    "why": "",
+    "said": [
+     {
+      "effect": "supports",
+      "words": "Yok tek başımaydım",
+      "turn": 2
+     }
+    ]
+   },
+   {
+    "id": "knew",
+    "name": "Knew and hid it",
+    "states": "They knew the company was paying for something it should not, and kept quiet about it on purpose.",
+    "before": "weak",
+    "in_room": 85,
+    "final": 90,
+    "strength": "strong",
+    "why": "",
+    "said": [
+     {
+      "effect": "disputes",
+      "words": "Bakmadım, kartı garson alıp içeri götürdü geri getirdi",
+      "turn": 3
+     },
+     {
+      "effect": "disputes",
+      "words": "fiş almadım zaten sonra da aklımdan çıktı",
+      "turn": 4
+     },
+     {
+      "effect": "supports",
+      "words": "ertesi gün telefona bildirim geldi aslında gördüm ama garsonla uğraşmak istemedim",
+      "turn": 5
+     },
+     {
+      "effect": "supports",
+      "words": "Başım belaya girer diye korktum işte",
+      "turn": 7
+     }
+    ]
+   }
+  ],
+  "checks": [
+   {
+    "place": "Vidblick, the restaurant",
+    "ask": "What was ordered and billed for this transaction?",
+    "answer": "The bill listed a chef's tasting menu, a 2005 Bordeaux for $1,150, a second bottle of wine for $1,480, and two glasses of cognac totaling $3,200, confirming the wine was indeed expensive. There is no trace of a $75 meal or a waiter error, as no complaints, corrections, or voids were recorded that night.",
+    "result": "refuted",
+    "about": "spent"
+   }
+  ],
+  "clashes": [],
+  "slips": []
+ }
+}

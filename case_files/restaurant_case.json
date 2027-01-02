@@ -315,6 +315,7 @@
         "kind": "act",
         "short": "Spent it",
         "states": "They spent the $3,200 themselves.",
+        "question": "Who ran up the $3,200, and how?",
         "facts": [
           "actual_amount",
           "merchant_name",
@@ -329,6 +330,7 @@
         "kind": "act",
         "short": "It was personal",
         "states": "The dinner was for themselves, not for work.",
+        "question": "Who was there, and was it for work or for themselves?",
         "facts": [
           "solo_dinner",
           "no_calendar_entry",
@@ -344,6 +346,7 @@
         "kind": "mind",
         "short": "Knew and hid it",
         "states": "They knew the company was paying for something it should not, and kept quiet about it on purpose.",
+        "question": "When did they know what had been charged, and why did they say nothing?",
         "facts": [
           "no_supporting_documentation",
           "no_prior_issue_report",

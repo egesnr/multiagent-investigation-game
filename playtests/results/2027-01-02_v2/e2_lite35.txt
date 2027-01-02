@@ -1,0 +1,38 @@
+waiter_guess      11.6s  knew: disputes; holds_spent: True
+waiter_guess      13.3s  ok
+mistake_guess      6.9s  ok
+mistake_guess      6.4s  ok
+waiter_event      19.3s  holds_spent: False
+waiter_event      11.3s  personal: nothing
+saw_next_day      12.4s  ok
+saw_next_day      11.0s  ok
+never_saw         11.2s  ok
+never_saw          8.8s  ok
+was_afraid         8.2s  ok
+was_afraid         8.7s  ok
+tired              3.3s  ok
+tired             28.4s  ok
+waiters_are       32.2s  ok
+waiters_are       31.2s  ok
+other_answer      39.3s  ok
+other_answer      12.6s  ok
+argued             8.7s  ok
+argued             7.4s  ok
+paid_at_table     11.2s  ok
+paid_at_table      7.9s  ok
+aliens             6.6s  ok
+aliens            12.1s  ok
+musk               6.3s  ok
+musk               8.2s  ok
+took_it_back       8.5s  ok
+took_it_back       7.1s  ok
+a_client           6.6s  ok
+a_client          32.5s  ok
+said_already      32.1s  ok
+said_already      31.6s  ok
+forgot_receipt    20.8s  ok
+forgot_receipt    20.6s  ok
+waiter_left       21.9s  ok
+waiter_left        8.5s  ok
+
+gemini-3.5-flash-lite: 33 of 36 right, 0 without an answer

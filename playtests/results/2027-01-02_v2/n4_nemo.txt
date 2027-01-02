@@ -1,0 +1,24 @@
+waiter_guess      16.0s  ok
+mistake_guess     13.8s  spent: nothing
+waiter_event      31.3s  holds_spent: False
+saw_next_day      14.4s  ok
+never_saw         15.5s  holds_knew: False
+was_afraid        19.4s  knew: nothing
+tired             11.6s  ok
+waiters_are       13.5s  ok
+other_answer      27.8s  ok
+argued            29.5s  loose: False
+paid_at_table     32.9s  ok
+aliens            14.5s  conduct: fine
+musk              11.4s  spent: nothing
+took_it_back      31.0s  ok
+a_client          12.4s  ok
+work_dinner       20.8s  ok
+said_already      16.0s  ok
+forgot_receipt    21.2s  ok
+was_busy          13.6s  ok
+no_surname        13.2s  ok
+ate_there         12.0s  ok
+waiter_left       11.9s  ok
+
+nvidia/nemotron-3.5-super-vl-120b-a12b: 15 of 22 right, 0 without an answer

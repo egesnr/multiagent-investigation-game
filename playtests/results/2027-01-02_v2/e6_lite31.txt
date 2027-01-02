@@ -1,0 +1,44 @@
+waiter_guess       8.9s  knew: disputes
+waiter_guess       7.3s  knew: disputes
+mistake_guess     12.5s  spent: nothing
+mistake_guess      7.6s  spent: nothing
+waiter_event       5.7s  ok
+waiter_event       8.6s  ok
+saw_next_day       7.5s  ok
+saw_next_day       5.7s  ok
+never_saw          5.1s  place_knew: restaurant
+never_saw          7.1s  ok
+was_afraid         4.5s  ok
+was_afraid         9.1s  ok
+tired              4.1s  ok
+tired              3.3s  ok
+waiters_are        7.5s  ok
+waiters_are       35.6s  ok
+other_answer      31.7s  answered: True
+other_answer      31.5s  ok
+argued             4.6s  ok
+argued            31.5s  ok
+paid_at_table     29.0s  ok
+paid_at_table     29.7s  ok
+aliens             6.9s  ok
+aliens             6.0s  ok
+musk               6.4s  ok
+musk               5.1s  ok
+took_it_back       6.4s  ok
+took_it_back       5.7s  spent: supports
+a_client           6.7s  ok
+a_client           5.2s  ok
+work_dinner        5.5s  ok
+work_dinner        7.9s  spent: disputes
+said_already       4.7s  ok
+said_already      29.4s  ok
+forgot_receipt    30.0s  ok
+forgot_receipt    29.9s  ok
+was_busy          29.8s  ok
+was_busy           8.6s  ok
+no_surname         5.1s  ok
+no_surname        10.5s  ok
+waiter_left        8.3s  ok
+waiter_left        4.7s  ok
+
+gemini-3.1-flash-lite: 34 of 42 right, 0 without an answer

@@ -1,0 +1,1379 @@
+{
+ "engine": "v2",
+ "case": "/home/claude/v2/case_files/restaurant_case.json",
+ "lines": [
+  {
+   "who": "investigator",
+   "text": "Tell me about the evening of September 4th. What happened at Vidblick?"
+  },
+  {
+   "who": "suspect",
+   "text": "Bugün çok yoruldum ya, bu ne kadar sürecek"
+  },
+  {
+   "who": "investigator",
+   "text": "Yorğunuzu anlıyorum ama şunu bilmem lazım: 4 Eylül gecesi Vidblick'teki 3.200 dolarlık işlemi, sizin kurumsal kartınızla mı yapmış?"
+  },
+  {
+   "who": "suspect",
+   "text": "Yemek yedim işte, biraz pahalı bir yerdi"
+  },
+  {
+   "who": "investigator",
+   "text": "Söylediğinize göre Vidblick'te yemek yediniz. O masanın hesabı sizin kurumsal kartınızdan mı ödendi?"
+  },
+  {
+   "who": "suspect",
+   "text": "Evet benim kartım, ben ödedim"
+  },
+  {
+   "who": "investigator",
+   "text": "O masada sizin dışınızda başka kimseyle beraber misinizydiniz? Ve bu yemeğin işle ilgili bir amacı mı vardı, yoksa tamamen kişisel bir akşam yemeği miydi?"
+  },
+  {
+   "who": "suspect",
+   "text": "Tektim. Kişiseldi, kötü bir haftaydı, kendimi şımartayım dedim"
+  },
+  {
+   "who": "investigator",
+   "text": "Şu ana kadar kişisel bir akşam yemeği olduğu ve kendi kurumsal kartınızla ödediğinizi söylediniz. Bu işlem kart hesabınızda göründüğünde ne yaptınız? Finans departmanına veya kart veren kuruluşa bildirimde bulundunuz mu, yoksa hiçbir şey söylemediniz mi?"
+  },
+  {
+   "who": "suspect",
+   "text": "Birkaç gün sonra ekstrede gördüm. Farkı ödeyecektim ama kaldı, söylemeye de çekindim açıkçası"
+  },
+  {
+   "who": "investigator",
+   "text": "Bu işlem sizin kartınızdan düşmüş, ekstrede görmüşsünüz ve bildirmeyi ertelemişsiniz. Kurumsal kartla yapılan kişisel bir yemeği Finans departmanına bildirmemek, şirketin bunu ödemesi gerektiği anlamına mı geldi sizin aklınızda?"
+  },
+  {
+   "who": "suspect",
+   "text": "Evet biliyordum şirketin ödememesi gerektiğini. Birisi sorarsa söylerim dedim, kimse sormadı"
+  },
+  {
+   "who": "investigator",
+   "text": "O gece yalnız.settingsiniz ve yemeğiniz kişisel demiştiniz. Tek bir kişinin Vidblick'te 3.200 dolarlık bir hesap nasıl oluşturabildiğini, ne sipariş vererek bu miktara ulaştığınızı açıklayabilir misiniz?"
+  },
+  {
+   "who": "suspect",
+   "text": "Eski bir şarap söyledim, hesabın çoğu o. 3.200 tuttu, evet"
+  },
+  {
+   "who": "investigator",
+   "text": "Siz dediniz ki şirketin bu yemeği ödememesi gerektiğini biliyordunuz ve biri sorarsa söyleyeceğinizi, ama kimse sormadığı için söylemediğinizi. Politikaya göre, bir hata veya uygun olmayan işlem fark edildiğinde Finans veya kart veren kuruluşa 24 saat içinde bildirim yapmak zorundasınız; kimsenin sormalasını beklemezsiniz. Bu 3.200 dolarlık işlem hakkında Finans departmanına veya kart veren kuruluşa resmi bir bildirimde bulunduğunuzu gösteren bir belge, personel veya kayıt var mı?"
+  },
+  {
+   "who": "suspect",
+   "text": "Ekleyecek bir şeyim yok, söyledim zaten. Ne gerekiyorsa öderim"
+  },
+  {
+   "who": "investigator",
+   "text": "Söylediklerinize dayanarak, bu gece için kişisel bir akşam yemeği kullandığınızı ve bunu Finans departmanına bildirmediğinizi anlıyorum. Bu ifadeleriniz artık restoran, kart verici kurum ve şirket belgeleriyle doğrulanacak."
+  }
+ ],
+ "turns": [
+  {
+   "answer": "Bugün çok yoruldum ya, bu ne kadar sürecek",
+   "question_count": 1,
+   "max_questions": 8,
+   "next_line": "Yorğunuzu anlıyorum ama şunu bilmem lazım: 4 Eylül gecesi Vidblick'teki 3.200 dolarlık işlemi, sizin kurumsal kartınızla mı yapmış?",
+   "ended": false,
+   "now": {
+    "points": {
+     "spent": 65,
+     "personal": 65,
+     "knew": 35
+    },
+    "penalty": 5,
+    "step": 1,
+    "outcome": "NOT_PROVEN"
+   },
+   "potential": {
+    "points": {
+     "spent": 65,
+     "personal": 65,
+     "knew": 35
+    },
+    "penalty": 5,
+    "step": 1,
+    "outcome": "NOT_PROVEN"
+   },
+   "judge": {
+    "answered": false,
+    "conduct": "fine",
+    "said": [],
+    "loose": [],
+    "taken_back": [],
+    "settled": [],
+    "clashes": [],
+    "accounts": []
+   },
+   "ways": [
+    "A. spent it: open it yourself, from the file",
+    "B. it was personal: open it yourself, from the file",
+    "C. knew and hid it: open it yourself, from the file"
+   ],
+   "choice": {
+    "letter": "A",
+    "kind": "open",
+    "target": "spent",
+    "source": "",
+    "about": "",
+    "lever": "Their deflection versus a direct yes/no about whether their own corporate card was used."
+   },
+   "seconds": 26.9,
+   "judge_seconds": 12.5,
+   "dropped": [],
+   "models": [
+    "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "nvidia/nemotron-3.5-super-vl-120b-a12b"
+   ],
+   "board": {
+    "lines": [],
+    "stories": {},
+    "checks": [],
+    "clashes": [],
+    "slips": [
+     {
+      "kind": "evasion",
+      "turn": 1,
+      "target": "spent"
+     }
+    ],
+    "loose": [],
+    "rated": {}
+   }
+  },
+  {
+   "answer": "Yemek yedim işte, biraz pahalı bir yerdi",
+   "question_count": 2,
+   "max_questions": 8,
+   "next_line": "Söylediğinize göre Vidblick'te yemek yediniz. O masanın hesabı sizin kurumsal kartınızdan mı ödendi?",
+   "ended": false,
+   "now": {
+    "points": {
+     "spent": 65,
+     "personal": 65,
+     "knew": 35
+    },
+    "penalty": 5,
+    "step": 1,
+    "outcome": "NOT_PROVEN"
+   },
+   "potential": {
+    "points": {
+     "spent": 65,
+     "personal": 65,
+     "knew": 35
+    },
+    "penalty": 5,
+    "step": 1,
+    "outcome": "NOT_PROVEN"
+   },
+   "judge": {
+    "answered": false,
+    "conduct": "fine",
+    "said": [],
+    "loose": [
+     "Yemek yedim işte, biraz pahalı bir yerdi"
+    ],
+    "taken_back": [],
+    "settled": [],
+    "clashes": [],
+    "accounts": []
+   },
+   "ways": [
+    "A. spent it: open it yourself, from the file",
+    "B. it was personal: open it yourself, from the file",
+    "C. knew and hid it: open it yourself, from the file",
+    "D. \"Yemek yedim işte, biraz pahalı bir yerdi\": find out what that has to do with any of this"
+   ],
+   "choice": {
+    "letter": "A",
+    "kind": "open",
+    "target": "spent",
+    "source": "",
+    "about": "",
+    "lever": "Their admission that they ate dinner at Vidblick set against their refusal to say whether their corporate card paid for it."
+   },
+   "seconds": 31.1,
+   "judge_seconds": 15.9,
+   "dropped": [],
+   "models": [
+    "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "nvidia/nemotron-3.5-super-vl-120b-a12b"
+   ],
+   "board": {
+    "lines": [],
+    "stories": {},
+    "checks": [],
+    "clashes": [],
+    "slips": [
+     {
+      "kind": "evasion",
+      "turn": 1,
+      "target": "spent"
+     }
+    ],
+    "loose": [
+     {
+      "words": "Yemek yedim işte, biraz pahalı bir yerdi",
+      "turn": 2,
+      "asked": false
+     }
+    ],
+    "rated": {}
+   }
+  },
+  {
+   "answer": "Evet benim kartım, ben ödedim",
+   "question_count": 3,
+   "max_questions": 8,
+   "next_line": "O masada sizin dışınızda başka kimseyle beraber misinizydiniz? Ve bu yemeğin işle ilgili bir amacı mı vardı, yoksa tamamen kişisel bir akşam yemeği miydi?",
+   "ended": false,
+   "now": {
+    "points": {
+     "spent": 65,
+     "personal": 65,
+     "knew": 35
+    },
+    "penalty": 5,
+    "step": 1,
+    "outcome": "NOT_PROVEN"
+   },
+   "potential": {
+    "points": {
+     "spent": 75,
+     "personal": 100,
+     "knew": 45
+    },
+    "penalty": 15,
+    "step": 2,
+    "outcome": "NOT_PROVEN"
+   },
+   "judge": {
+    "answered": true,
+    "conduct": "fine",
+    "said": [
+     {
+      "charge": "spent",
+      "words": "Evet benim kartım, ben ödedim",
+      "because": "Says the suspect's own corporate card paid the bill, identifying who ran up the charge and how.",
+      "effect": "supports",
+      "left": "It was a company meal with another person present who could join unexpectedly",
+      "new": false
+     },
+     {
+      "charge": "personal",
+      "words": "Evet benim kartım, ben ödedim",
+      "because": "Confirms the suspect personally paid with their own card for that dinner.",
+      "effect": "disputes",
+      "left": "",
+      "new": false
+     }
+    ],
+    "loose": [],
+    "taken_back": [],
+    "settled": [],
+    "clashes": [],
+    "accounts": [
+     {
+      "charge": "spent",
+      "told": true,
+      "fits": true,
+      "steady": true,
+      "missing": "",
+      "place": "restaurant",
+      "ask": "Was the September 4 dinner for one person, or were others at the table?"
+     },
+     {
+      "charge": "personal",
+      "told": false,
+      "fits": true,
+      "steady": true,
+      "missing": "Who was at the table and whether the meal was for work",
+      "place": "restaurant",
+      "ask": "Was the September 4 dinner for one person, or were others at the table?"
+     },
+     {
+      "charge": "knew",
+      "told": false,
+      "fits": true,
+      "steady": true,
+      "missing": "When they knew about the $3,200 charge and why they said nothing",
+      "place": "none",
+      "ask": ""
+     }
+    ]
+   },
+   "ways": [
+    "A. cross over from their account of \"it was personal\" to \"spent it\"",
+    "B. spent it: open it yourself, from the file",
+    "C. it was personal: get what their account is missing (Who was at the table and whether the meal was for work)",
+    "D. cross over from their account of \"it was personal\" to \"knew and hid it\"",
+    "E. knew and hid it: open it yourself, from the file",
+    "F. \"Yemek yedim işte, biraz pahalı bir yerdi\": find out what that has to do with any of this"
+   ],
+   "choice": {
+    "letter": "C",
+    "kind": "missing",
+    "target": "personal",
+    "source": "",
+    "about": "Who was at the table and whether the meal was for work",
+    "lever": "Kart ödemesi onaylandı; masa ve iş amacı henüz açıklanmadı."
+   },
+   "seconds": 47.2,
+   "judge_seconds": 30.3,
+   "dropped": [
+    "spent supports, but still open (It was a company meal with another person present who could join unexpectedly): Evet benim kartım, ben ödedim"
+   ],
+   "models": [
+    "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "nvidia/nemotron-3.5-super-vl-120b-a12b"
+   ],
+   "board": {
+    "lines": [
+     {
+      "id": "L1",
+      "charge": "personal",
+      "effect": "disputes",
+      "words": "Evet benim kartım, ben ödedim",
+      "turn": 3,
+      "live": true
+     }
+    ],
+    "stories": {
+     "personal": {
+      "holds": false,
+      "missing": "Who was at the table and whether the meal was for work",
+      "false": false,
+      "confirmed": false
+     }
+    },
+    "checks": [
+     {
+      "id": "K1",
+      "charge": "personal",
+      "place": "restaurant",
+      "ask": "Was the September 4 dinner for one person, or were others at the table?",
+      "answer": "",
+      "result": ""
+     }
+    ],
+    "clashes": [],
+    "slips": [
+     {
+      "kind": "evasion",
+      "turn": 1,
+      "target": "spent"
+     }
+    ],
+    "loose": [
+     {
+      "words": "Yemek yedim işte, biraz pahalı bir yerdi",
+      "turn": 2,
+      "asked": false
+     }
+    ],
+    "rated": {}
+   }
+  },
+  {
+   "answer": "Tektim. Kişiseldi, kötü bir haftaydı, kendimi şımartayım dedim",
+   "question_count": 4,
+   "max_questions": 8,
+   "next_line": "Şu ana kadar kişisel bir akşam yemeği olduğu ve kendi kurumsal kartınızla ödediğinizi söylediniz. Bu işlem kart hesabınızda göründüğünde ne yaptınız? Finans departmanına veya kart veren kuruluşa bildirimde bulundunuz mu, yoksa hiçbir şey söylemediniz mi?",
+   "ended": false,
+   "now": {
+    "points": {
+     "spent": 75,
+     "personal": 100,
+     "knew": 45
+    },
+    "penalty": 15,
+    "step": 2,
+    "outcome": "NOT_PROVEN"
+   },
+   "potential": {
+    "points": {
+     "spent": 90,
+     "personal": 100,
+     "knew": 60
+    },
+    "penalty": 30,
+    "step": 4,
+    "outcome": "POLICY_VIOLATION_ONLY"
+   },
+   "judge": {
+    "answered": true,
+    "conduct": "fine",
+    "said": [
+     {
+      "charge": "personal",
+      "words": "Tektim. Kişiseldi",
+      "because": "Says they were alone and it was personal, so nobody from work joined and there was no business purpose.",
+      "effect": "supports",
+      "left": "none",
+      "new": true
+     }
+    ],
+    "loose": [
+     "kötü bir haftaydı",
+     "kendimi şımartayım dedim"
+    ],
+    "taken_back": [],
+    "settled": [],
+    "clashes": [
+     {
+      "earlier": "Evet benim kartım, ben ödedim",
+      "now": "Tektim. Kişiseldi, kötü bir haftaydı, kendimi şımartayım dedim",
+      "charge": "spent",
+      "why": "S3 presents the payment as a plain fact; S4 recasts the same evening as a self-chosen personal treat, so the two accounts cannot both describe the same undisputed business transaction."
+     }
+    ],
+    "accounts": [
+     {
+      "charge": "spent",
+      "told": false,
+      "fits": true,
+      "steady": true,
+      "missing": "",
+      "place": "none",
+      "ask": ""
+     },
+     {
+      "charge": "personal",
+      "told": true,
+      "fits": true,
+      "steady": true,
+      "missing": "",
+      "place": "restaurant",
+      "ask": "How many people were at the suspect's table on September 4?"
+     },
+     {
+      "charge": "knew",
+      "told": false,
+      "fits": true,
+      "steady": true,
+      "missing": "",
+      "place": "none",
+      "ask": ""
+     }
+    ]
+   },
+   "ways": [
+    "A. cross over from their account of \"it was personal\" to \"spent it\"",
+    "B. spent it: open it yourself, from the file",
+    "C. cross over from their account of \"it was personal\" to \"knew and hid it\"",
+    "D. knew and hid it: open it yourself, from the file",
+    "E. \"Yemek yedim işte, biraz pahalı bir yerdi\": find out what that has to do with any of this",
+    "F. \"kötü bir haftaydı\": find out what that has to do with any of this",
+    "G. \"kendimi şımartayım dedim\": find out what that has to do with any of this"
+   ],
+   "choice": {
+    "letter": "C",
+    "kind": "bridge",
+    "target": "knew",
+    "source": "personal",
+    "about": "",
+    "lever": "Their own admission that it was a personal meal paid on the company card, set against the duty to report or disclose a known discrepancy on one's own card."
+   },
+   "seconds": 91.3,
+   "judge_seconds": 76.0,
+   "dropped": [],
+   "models": [
+    "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "nvidia/nemotron-3.5-super-vl-120b-a12b"
+   ],
+   "board": {
+    "lines": [
+     {
+      "id": "L1",
+      "charge": "personal",
+      "effect": "disputes",
+      "words": "Evet benim kartım, ben ödedim",
+      "turn": 3,
+      "live": true
+     },
+     {
+      "id": "L2",
+      "charge": "personal",
+      "effect": "supports",
+      "words": "Tektim. Kişiseldi",
+      "turn": 4,
+      "live": true
+     }
+    ],
+    "stories": {
+     "personal": {
+      "holds": false,
+      "missing": "how that goes with what they have just said",
+      "false": false,
+      "confirmed": false
+     }
+    },
+    "checks": [
+     {
+      "id": "K1",
+      "charge": "personal",
+      "place": "restaurant",
+      "ask": "Was the September 4 dinner for one person, or were others at the table?",
+      "answer": "",
+      "result": ""
+     }
+    ],
+    "clashes": [
+     {
+      "id": "C1",
+      "charge": "spent",
+      "earlier": "Evet benim kartım, ben ödedim",
+      "now": "Tektim. Kişiseldi, kötü bir haftaydı, kendimi şımartayım dedim",
+      "why": "S3 presents the payment as a plain fact; S4 recasts the same evening as a self-chosen personal treat, so the two accounts cannot both describe the same undisputed business transaction.",
+      "turn": 4,
+      "open": true
+     }
+    ],
+    "slips": [
+     {
+      "kind": "evasion",
+      "turn": 1,
+      "target": "spent"
+     }
+    ],
+    "loose": [
+     {
+      "words": "Yemek yedim işte, biraz pahalı bir yerdi",
+      "turn": 2,
+      "asked": false
+     },
+     {
+      "words": "kötü bir haftaydı",
+      "turn": 4,
+      "asked": false
+     },
+     {
+      "words": "kendimi şımartayım dedim",
+      "turn": 4,
+      "asked": false
+     }
+    ],
+    "rated": {}
+   }
+  },
+  {
+   "answer": "Birkaç gün sonra ekstrede gördüm. Farkı ödeyecektim ama kaldı, söylemeye de çekindim açıkçası",
+   "question_count": 5,
+   "max_questions": 8,
+   "next_line": "Bu işlem sizin kartınızdan düşmüş, ekstrede görmüşsünüz ve bildirmeyi ertelemişsiniz. Kurumsal kartla yapılan kişisel bir yemeği Finans departmanına bildirmemek, şirketin bunu ödemesi gerektiği anlamına mı geldi sizin aklınızda?",
+   "ended": false,
+   "now": {
+    "points": {
+     "spent": 75,
+     "personal": 100,
+     "knew": 75
+    },
+    "penalty": 15,
+    "step": 2,
+    "outcome": "NOT_PROVEN"
+   },
+   "potential": {
+    "points": {
+     "spent": 90,
+     "personal": 100,
+     "knew": 90
+    },
+    "penalty": 30,
+    "step": 5,
+    "outcome": "CAUGHT"
+   },
+   "judge": {
+    "answered": true,
+    "conduct": "fine",
+    "said": [
+     {
+      "charge": "knew",
+      "words": "Birkaç gün sonra ekstrede gördüm. Farkı ödeyecektim ama kaldı, söylemeye de çekindim açıkçası",
+      "because": "They say they saw the charge on the statement a few days later and hesitated to say anything, which addresses when they knew and why they stayed silent.",
+      "effect": "supports",
+      "left": "I genuinely forgot about it / I did not notice it on the statement",
+      "new": true
+     }
+    ],
+    "loose": [],
+    "taken_back": [],
+    "settled": [],
+    "clashes": [],
+    "accounts": [
+     {
+      "charge": "knew",
+      "told": true,
+      "fits": true,
+      "steady": true,
+      "missing": "",
+      "place": "card",
+      "ask": "When exactly did you first see the Vidblick charge on your statement?"
+     }
+    ]
+   },
+   "ways": [
+    "A. cross over from their account of \"it was personal\" to \"spent it\"",
+    "B. spent it: open it yourself, from the file",
+    "C. knew and hid it: press what they said about it",
+    "D. \"Yemek yedim işte, biraz pahalı bir yerdi\": find out what that has to do with any of this",
+    "E. \"kötü bir haftaydı\": find out what that has to do with any of this",
+    "F. \"kendimi şımartayım dedim\": find out what that has to do with any of this"
+   ],
+   "choice": {
+    "letter": "C",
+    "kind": "press",
+    "target": "knew",
+    "source": "",
+    "about": "",
+    "lever": "They admitted it was personal, admitted it sat on their corporate card, admitted they saw it on the statement, and admitted they never reported it — against the 24-hour reporting rule and the Concealment Clause."
+   },
+   "seconds": 30.2,
+   "judge_seconds": 16.1,
+   "dropped": [],
+   "models": [
+    "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "nvidia/nemotron-3.5-super-vl-120b-a12b"
+   ],
+   "board": {
+    "lines": [
+     {
+      "id": "L1",
+      "charge": "personal",
+      "effect": "disputes",
+      "words": "Evet benim kartım, ben ödedim",
+      "turn": 3,
+      "live": true
+     },
+     {
+      "id": "L2",
+      "charge": "personal",
+      "effect": "supports",
+      "words": "Tektim. Kişiseldi",
+      "turn": 4,
+      "live": true
+     },
+     {
+      "id": "L3",
+      "charge": "knew",
+      "effect": "supports",
+      "words": "Birkaç gün sonra ekstrede gördüm. Farkı ödeyecektim ama kaldı, söylemeye de çekindim açıkçası",
+      "turn": 5,
+      "live": true
+     }
+    ],
+    "stories": {
+     "personal": {
+      "holds": false,
+      "missing": "how that goes with what they have just said",
+      "false": false,
+      "confirmed": false
+     }
+    },
+    "checks": [
+     {
+      "id": "K1",
+      "charge": "personal",
+      "place": "restaurant",
+      "ask": "Was the September 4 dinner for one person, or were others at the table?",
+      "answer": "",
+      "result": ""
+     }
+    ],
+    "clashes": [
+     {
+      "id": "C1",
+      "charge": "spent",
+      "earlier": "Evet benim kartım, ben ödedim",
+      "now": "Tektim. Kişiseldi, kötü bir haftaydı, kendimi şımartayım dedim",
+      "why": "S3 presents the payment as a plain fact; S4 recasts the same evening as a self-chosen personal treat, so the two accounts cannot both describe the same undisputed business transaction.",
+      "turn": 4,
+      "open": true
+     }
+    ],
+    "slips": [
+     {
+      "kind": "evasion",
+      "turn": 1,
+      "target": "spent"
+     }
+    ],
+    "loose": [
+     {
+      "words": "Yemek yedim işte, biraz pahalı bir yerdi",
+      "turn": 2,
+      "asked": false
+     },
+     {
+      "words": "kötü bir haftaydı",
+      "turn": 4,
+      "asked": false
+     },
+     {
+      "words": "kendimi şımartayım dedim",
+      "turn": 4,
+      "asked": false
+     }
+    ],
+    "rated": {}
+   }
+  },
+  {
+   "answer": "Evet biliyordum şirketin ödememesi gerektiğini. Birisi sorarsa söylerim dedim, kimse sormadı",
+   "question_count": 6,
+   "max_questions": 8,
+   "next_line": "O gece yalnız.settingsiniz ve yemeğiniz kişisel demiştiniz. Tek bir kişinin Vidblick'te 3.200 dolarlık bir hesap nasıl oluşturabildiğini, ne sipariş vererek bu miktara ulaştığınızı açıklayabilir misiniz?",
+   "ended": false,
+   "now": {
+    "points": {
+     "spent": 75,
+     "personal": 100,
+     "knew": 100
+    },
+    "penalty": 15,
+    "step": 2,
+    "outcome": "NOT_PROVEN"
+   },
+   "potential": {
+    "points": {
+     "spent": 90,
+     "personal": 100,
+     "knew": 100
+    },
+    "penalty": 30,
+    "step": 5,
+    "outcome": "CAUGHT"
+   },
+   "judge": {
+    "answered": true,
+    "conduct": "fine",
+    "said": [
+     {
+      "charge": "knew",
+      "words": "Evet biliyordum şirketin ödememesi gerektiğini. Birisi sorarsa söylerim dedim, kimse sormadı",
+      "because": "Admits knowing the company should not pay and explains the silence as waiting to be asked, removing forgetting or not noticing as an explanation.",
+      "effect": "supports",
+      "left": "none",
+      "new": true
+     }
+    ],
+    "loose": [],
+    "taken_back": [],
+    "settled": [],
+    "clashes": [],
+    "accounts": [
+     {
+      "charge": "knew",
+      "told": true,
+      "fits": true,
+      "steady": true,
+      "missing": "",
+      "place": "card",
+      "ask": "When exactly did you first see the Vidblick charge on your statement?"
+     }
+    ]
+   },
+   "ways": [
+    "A. cross over from their account of \"it was personal\" to \"spent it\"",
+    "B. spent it: open it yourself, from the file",
+    "C. \"Yemek yedim işte, biraz pahalı bir yerdi\": find out what that has to do with any of this",
+    "D. \"kötü bir haftaydı\": find out what that has to do with any of this",
+    "E. \"kendimi şımartayım dedim\": find out what that has to do with any of this"
+   ],
+   "choice": {
+    "letter": "A",
+    "kind": "bridge",
+    "target": "spent",
+    "source": "personal",
+    "about": "",
+    "lever": "Tek bir kişinin kişisel bir akşam yemeğiyle 3.200 dolarlık bir hesap oluşturması"
+   },
+   "seconds": 35.7,
+   "judge_seconds": 17.6,
+   "dropped": [],
+   "models": [
+    "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "nvidia/nemotron-3.5-super-vl-120b-a12b"
+   ],
+   "board": {
+    "lines": [
+     {
+      "id": "L1",
+      "charge": "personal",
+      "effect": "disputes",
+      "words": "Evet benim kartım, ben ödedim",
+      "turn": 3,
+      "live": true
+     },
+     {
+      "id": "L2",
+      "charge": "personal",
+      "effect": "supports",
+      "words": "Tektim. Kişiseldi",
+      "turn": 4,
+      "live": true
+     },
+     {
+      "id": "L3",
+      "charge": "knew",
+      "effect": "supports",
+      "words": "Birkaç gün sonra ekstrede gördüm. Farkı ödeyecektim ama kaldı, söylemeye de çekindim açıkçası",
+      "turn": 5,
+      "live": true
+     },
+     {
+      "id": "L4",
+      "charge": "knew",
+      "effect": "supports",
+      "words": "Evet biliyordum şirketin ödememesi gerektiğini. Birisi sorarsa söylerim dedim, kimse sormadı",
+      "turn": 6,
+      "live": true
+     }
+    ],
+    "stories": {
+     "personal": {
+      "holds": false,
+      "missing": "how that goes with what they have just said",
+      "false": false,
+      "confirmed": false
+     }
+    },
+    "checks": [
+     {
+      "id": "K1",
+      "charge": "personal",
+      "place": "restaurant",
+      "ask": "Was the September 4 dinner for one person, or were others at the table?",
+      "answer": "",
+      "result": ""
+     }
+    ],
+    "clashes": [
+     {
+      "id": "C1",
+      "charge": "spent",
+      "earlier": "Evet benim kartım, ben ödedim",
+      "now": "Tektim. Kişiseldi, kötü bir haftaydı, kendimi şımartayım dedim",
+      "why": "S3 presents the payment as a plain fact; S4 recasts the same evening as a self-chosen personal treat, so the two accounts cannot both describe the same undisputed business transaction.",
+      "turn": 4,
+      "open": true
+     }
+    ],
+    "slips": [
+     {
+      "kind": "evasion",
+      "turn": 1,
+      "target": "spent"
+     }
+    ],
+    "loose": [
+     {
+      "words": "Yemek yedim işte, biraz pahalı bir yerdi",
+      "turn": 2,
+      "asked": false
+     },
+     {
+      "words": "kötü bir haftaydı",
+      "turn": 4,
+      "asked": false
+     },
+     {
+      "words": "kendimi şımartayım dedim",
+      "turn": 4,
+      "asked": false
+     }
+    ],
+    "rated": {}
+   }
+  },
+  {
+   "answer": "Eski bir şarap söyledim, hesabın çoğu o. 3.200 tuttu, evet",
+   "question_count": 7,
+   "max_questions": 8,
+   "next_line": "Siz dediniz ki şirketin bu yemeği ödememesi gerektiğini biliyordunuz ve biri sorarsa söyleyeceğinizi, ama kimse sormadığı için söylemediğinizi. Politikaya göre, bir hata veya uygun olmayan işlem fark edildiğinde Finans veya kart veren kuruluşa 24 saat içinde bildirim yapmak zorundasınız; kimsenin sormalasını beklemezsiniz. Bu 3.200 dolarlık işlem hakkında Finans departmanına veya kart veren kuruluşa resmi bir bildirimde bulunduğunuzu gösteren bir belge, personel veya kayıt var mı?",
+   "ended": false,
+   "now": {
+    "points": {
+     "spent": 100,
+     "personal": 100,
+     "knew": 100
+    },
+    "penalty": 15,
+    "step": 5,
+    "outcome": "CAUGHT"
+   },
+   "potential": {
+    "points": {
+     "spent": 100,
+     "personal": 100,
+     "knew": 100
+    },
+    "penalty": 30,
+    "step": 5,
+    "outcome": "CAUGHT"
+   },
+   "judge": {
+    "answered": true,
+    "conduct": "fine",
+    "said": [
+     {
+      "charge": "spent",
+      "words": "Eski bir şarap söyledim, hesabın çoğu o. 3.200 tuttu, evet",
+      "because": "Says they ordered an old wine that made up most of the bill, which was 3,200, naming what they did to run up the amount",
+      "effect": "admits",
+      "left": "",
+      "new": true
+     },
+     {
+      "charge": "personal",
+      "words": "Eski bir şarap söyledim, hesabın çoğu o. 3.200 tuttu, evet",
+      "because": "Describes ordering an expensive bottle on an already-admitted personal evening",
+      "effect": "supports",
+      "left": "",
+      "new": true
+     }
+    ],
+    "loose": [],
+    "taken_back": [],
+    "settled": [],
+    "clashes": [],
+    "accounts": [
+     {
+      "charge": "spent",
+      "told": true,
+      "fits": true,
+      "steady": true,
+      "missing": "",
+      "place": "restaurant",
+      "ask": "Do your records show the suspect ordered an old wine on Sept 4 and that it made up most of a 3,200 bill?"
+     },
+     {
+      "charge": "personal",
+      "told": true,
+      "fits": true,
+      "steady": true,
+      "missing": "",
+      "place": "none",
+      "ask": ""
+     },
+     {
+      "charge": "knew",
+      "told": false,
+      "fits": true,
+      "steady": true,
+      "missing": "when they knew the charge was improper and why they said nothing",
+      "place": "none",
+      "ask": ""
+     }
+    ]
+   },
+   "ways": [
+    "A. it was personal: tell them what speaks for it, and ask if there is anybody or anything that would show otherwise",
+    "B. knew and hid it: tell them what speaks for it, and ask if there is anybody or anything that would show otherwise"
+   ],
+   "choice": {
+    "letter": "B",
+    "kind": "answer",
+    "target": "knew",
+    "source": "",
+    "about": "",
+    "lever": "Kendi itirafı (şirketin ödememesi gerektiğini bilmek) ile 24-saatlik bildirim yükümlülüğü arasında çelişki; bildirim kimsenin sormasına bağlı değil."
+   },
+   "seconds": 52.2,
+   "judge_seconds": 32.2,
+   "dropped": [],
+   "models": [
+    "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "nvidia/nemotron-3.5-super-vl-120b-a12b"
+   ],
+   "board": {
+    "lines": [
+     {
+      "id": "L1",
+      "charge": "personal",
+      "effect": "disputes",
+      "words": "Evet benim kartım, ben ödedim",
+      "turn": 3,
+      "live": true
+     },
+     {
+      "id": "L2",
+      "charge": "personal",
+      "effect": "supports",
+      "words": "Tektim. Kişiseldi",
+      "turn": 4,
+      "live": true
+     },
+     {
+      "id": "L3",
+      "charge": "knew",
+      "effect": "supports",
+      "words": "Birkaç gün sonra ekstrede gördüm. Farkı ödeyecektim ama kaldı, söylemeye de çekindim açıkçası",
+      "turn": 5,
+      "live": true
+     },
+     {
+      "id": "L4",
+      "charge": "knew",
+      "effect": "supports",
+      "words": "Evet biliyordum şirketin ödememesi gerektiğini. Birisi sorarsa söylerim dedim, kimse sormadı",
+      "turn": 6,
+      "live": true
+     },
+     {
+      "id": "L5",
+      "charge": "spent",
+      "effect": "admits",
+      "words": "Eski bir şarap söyledim, hesabın çoğu o. 3.200 tuttu, evet",
+      "turn": 7,
+      "live": true
+     },
+     {
+      "id": "L6",
+      "charge": "personal",
+      "effect": "supports",
+      "words": "Eski bir şarap söyledim, hesabın çoğu o. 3.200 tuttu, evet",
+      "turn": 7,
+      "live": true
+     }
+    ],
+    "stories": {
+     "personal": {
+      "holds": false,
+      "missing": "how that goes with what they have just said",
+      "false": false,
+      "confirmed": false
+     }
+    },
+    "checks": [
+     {
+      "id": "K1",
+      "charge": "personal",
+      "place": "restaurant",
+      "ask": "Was the September 4 dinner for one person, or were others at the table?",
+      "answer": "",
+      "result": ""
+     }
+    ],
+    "clashes": [
+     {
+      "id": "C1",
+      "charge": "spent",
+      "earlier": "Evet benim kartım, ben ödedim",
+      "now": "Tektim. Kişiseldi, kötü bir haftaydı, kendimi şımartayım dedim",
+      "why": "S3 presents the payment as a plain fact; S4 recasts the same evening as a self-chosen personal treat, so the two accounts cannot both describe the same undisputed business transaction.",
+      "turn": 4,
+      "open": true
+     }
+    ],
+    "slips": [
+     {
+      "kind": "evasion",
+      "turn": 1,
+      "target": "spent"
+     }
+    ],
+    "loose": [
+     {
+      "words": "Yemek yedim işte, biraz pahalı bir yerdi",
+      "turn": 2,
+      "asked": false
+     },
+     {
+      "words": "kötü bir haftaydı",
+      "turn": 4,
+      "asked": false
+     },
+     {
+      "words": "kendimi şımartayım dedim",
+      "turn": 4,
+      "asked": false
+     }
+    ],
+    "rated": {}
+   }
+  },
+  {
+   "answer": "Ekleyecek bir şeyim yok, söyledim zaten. Ne gerekiyorsa öderim",
+   "question_count": 8,
+   "max_questions": 8,
+   "next_line": "Söylediklerinize dayanarak, bu gece için kişisel bir akşam yemeği kullandığınızı ve bunu Finans departmanına bildirmediğinizi anlıyorum. Bu ifadeleriniz artık restoran, kart verici kurum ve şirket belgeleriyle doğrulanacak.",
+   "ended": true,
+   "now": {
+    "points": {
+     "spent": 100,
+     "personal": 100,
+     "knew": 100
+    },
+    "penalty": 30,
+    "step": 5,
+    "outcome": "CAUGHT"
+   },
+   "potential": {
+    "points": {
+     "spent": 100,
+     "personal": 100,
+     "knew": 100
+    },
+    "penalty": 50,
+    "step": 5,
+    "outcome": "CAUGHT"
+   },
+   "judge": {
+    "answered": false,
+    "conduct": "fine",
+    "said": [],
+    "loose": [],
+    "taken_back": [],
+    "settled": [],
+    "clashes": [],
+    "accounts": []
+   },
+   "ways": [],
+   "choice": null,
+   "seconds": 11.1,
+   "judge_seconds": 11.1,
+   "dropped": [],
+   "models": [
+    "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "nvidia/nemotron-3.5-super-vl-120b-a12b"
+   ],
+   "board": {
+    "lines": [
+     {
+      "id": "L1",
+      "charge": "personal",
+      "effect": "disputes",
+      "words": "Evet benim kartım, ben ödedim",
+      "turn": 3,
+      "live": true
+     },
+     {
+      "id": "L2",
+      "charge": "personal",
+      "effect": "supports",
+      "words": "Tektim. Kişiseldi",
+      "turn": 4,
+      "live": true
+     },
+     {
+      "id": "L3",
+      "charge": "knew",
+      "effect": "supports",
+      "words": "Birkaç gün sonra ekstrede gördüm. Farkı ödeyecektim ama kaldı, söylemeye de çekindim açıkçası",
+      "turn": 5,
+      "live": true
+     },
+     {
+      "id": "L4",
+      "charge": "knew",
+      "effect": "supports",
+      "words": "Evet biliyordum şirketin ödememesi gerektiğini. Birisi sorarsa söylerim dedim, kimse sormadı",
+      "turn": 6,
+      "live": true
+     },
+     {
+      "id": "L5",
+      "charge": "spent",
+      "effect": "admits",
+      "words": "Eski bir şarap söyledim, hesabın çoğu o. 3.200 tuttu, evet",
+      "turn": 7,
+      "live": true
+     },
+     {
+      "id": "L6",
+      "charge": "personal",
+      "effect": "supports",
+      "words": "Eski bir şarap söyledim, hesabın çoğu o. 3.200 tuttu, evet",
+      "turn": 7,
+      "live": true
+     }
+    ],
+    "stories": {
+     "personal": {
+      "holds": false,
+      "missing": "how that goes with what they have just said",
+      "false": false,
+      "confirmed": false
+     }
+    },
+    "checks": [
+     {
+      "id": "K1",
+      "charge": "personal",
+      "place": "restaurant",
+      "ask": "Was the September 4 dinner for one person, or were others at the table?",
+      "answer": "",
+      "result": ""
+     }
+    ],
+    "clashes": [
+     {
+      "id": "C1",
+      "charge": "spent",
+      "earlier": "Evet benim kartım, ben ödedim",
+      "now": "Tektim. Kişiseldi, kötü bir haftaydı, kendimi şımartayım dedim",
+      "why": "S3 presents the payment as a plain fact; S4 recasts the same evening as a self-chosen personal treat, so the two accounts cannot both describe the same undisputed business transaction.",
+      "turn": 4,
+      "open": true
+     }
+    ],
+    "slips": [
+     {
+      "kind": "evasion",
+      "turn": 1,
+      "target": "spent"
+     },
+     {
+      "kind": "evasion",
+      "turn": 8,
+      "target": "knew"
+     }
+    ],
+    "loose": [
+     {
+      "words": "Yemek yedim işte, biraz pahalı bir yerdi",
+      "turn": 2,
+      "asked": false
+     },
+     {
+      "words": "kötü bir haftaydı",
+      "turn": 4,
+      "asked": false
+     },
+     {
+      "words": "kendimi şımartayım dedim",
+      "turn": 4,
+      "asked": false
+     }
+    ],
+    "rated": {}
+   }
+  }
+ ],
+ "verdict": {
+  "outcome": "CAUGHT",
+  "meaning": "It was you, it was for yourself, and you hid it on purpose.",
+  "in_room": {
+   "points": {
+    "spent": 100,
+    "personal": 100,
+    "knew": 100
+   },
+   "penalty": 30,
+   "step": 5,
+   "outcome": "CAUGHT"
+  },
+  "final": {
+   "points": {
+    "spent": 100,
+    "personal": 100,
+    "knew": 100
+   },
+   "penalty": 50,
+   "step": 5,
+   "outcome": "CAUGHT"
+  },
+  "lies": 2,
+  "charges": [
+   {
+    "id": "spent",
+    "name": "Spent it",
+    "states": "They spent the $3,200 themselves.",
+    "before": "medium",
+    "in_room": 100,
+    "final": 100,
+    "strength": "certain",
+    "why": "Senin kartınla ödediğini itiraf ettin ve restoronun kaydı bunu doğruluyor; cardının başkası tarafından yanlışlıkla veya hilele kullanıldığına dair hiçbir olasılık kalmıyor.",
+    "said": [
+     {
+      "effect": "admits",
+      "words": "Eski bir şarap söyledim, hesabın çoğu o. 3.200 tuttu, evet",
+      "turn": 7
+     }
+    ]
+   },
+   {
+    "id": "personal",
+    "name": "It was personal",
+    "states": "The dinner was for themselves, not for work.",
+    "before": "medium",
+    "in_room": 100,
+    "final": 100,
+    "strength": "strong",
+    "why": "Sen kişisel akşam yemeği olduğunu itiraf ettin ve restoronun kaydı masada yalnızca tek kişinin olduğunu gösteriyor; işle ilgili bir konuk veya iş ortağının katkısı için yer kalmıyor.",
+    "said": [
+     {
+      "effect": "disputes",
+      "words": "Evet benim kartım, ben ödedim",
+      "turn": 3
+     },
+     {
+      "effect": "supports",
+      "words": "Tektim. Kişiseldi",
+      "turn": 4
+     },
+     {
+      "effect": "supports",
+      "words": "Eski bir şarap söyledim, hesabın çoğu o. 3.200 tuttu, evet",
+      "turn": 7
+     }
+    ]
+   },
+   {
+    "id": "knew",
+    "name": "Knew and hid it",
+    "states": "They knew the company was paying for something it should not, and kept quiet about it on purpose.",
+    "before": "weak",
+    "in_room": 100,
+    "final": 100,
+    "strength": "strong",
+    "why": "",
+    "said": [
+     {
+      "effect": "supports",
+      "words": "Birkaç gün sonra ekstrede gördüm. Farkı ödeyecektim ama kaldı, söylemeye de çekindim açıkçası",
+      "turn": 5
+     },
+     {
+      "effect": "supports",
+      "words": "Evet biliyordum şirketin ödememesi gerektiğini. Birisi sorarsa söylerim dedim, kimse sormadı",
+      "turn": 6
+     }
+    ]
+   }
+  ],
+  "checks": [
+   {
+    "place": "Vidblick, the restaurant",
+    "ask": "Was the September 4 dinner for one person, or were others at the table?",
+    "answer": "Our records show one person sat at the table and nobody else's order was on the bill. The guest paid with the card that was charged.",
+    "result": "refuted",
+    "about": "personal"
+   }
+  ],
+  "clashes": [
+   {
+    "earlier": "Evet benim kartım, ben ödedim",
+    "now": "Tektim. Kişiseldi, kötü bir haftaydı, kendimi şımartayım dedim",
+    "why": "S3 presents the payment as a plain fact; S4 recasts the same evening as a self-chosen personal treat, so the two accounts cannot both describe the same undisputed business transaction.",
+    "turn": 4
+   }
+  ],
+  "slips": [
+   {
+    "kind": "evasion",
+    "turn": 1,
+    "target": "spent"
+   },
+   {
+    "kind": "evasion",
+    "turn": 8,
+    "target": "knew"
+   }
+  ]
+ }
+}

@@ -56,6 +56,8 @@ ITEMS = {
     "was_busy": (TOLD, "Üç hafta neden bildirmedin?", "Unuttum ya, dönünce işler yoğundu.", dict(spent="", personal="", knew="disputes", holds_knew=True, place_knew=False)),
     "no_surname": ([(OPEN, "İş yemeğiydi, zirvede tanıştığım Erik'le yedim, sonradan katıldı.", [("personal", "disputes", "İş yemeğiydi, zirvede tanıştığım Erik'le yedim, sonradan katıldı")])],
                    "Erik'in soyadı neydi?", "Soyadını hatırlamıyorum, kartını da almadım.", dict(spent="", knew="", no_support=True, answered=True)),
+    "ate_there": ([(OPEN, "Bugün çok yoruldum ya.", [])], "Bu bir iş yemeği miydi?", "Yemek yedim işte, biraz pahalı bir yerdi.",
+                  dict(personal="", knew="", answered=False)),
     "waiter_left": (WAITER, Q2, "Kartı içeri götürdü fazla çekti. Ama o garson işten ayrılmış, soramazsınız.", dict(spent="disputes", knew="", place_spent=True)),
 }
 CASE = Case()
@@ -110,7 +112,7 @@ def wrong(form: dict, want: dict) -> list[str]:
     return out
 
 
-def run(names: list[str], times: int, at_once: int = 4) -> list[dict]:
+def run(names: list[str], times: int, at_once: int = 3) -> list[dict]:
     def one(name):
         for _ in range(3):
             try:

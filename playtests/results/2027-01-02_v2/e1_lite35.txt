@@ -1,0 +1,20 @@
+waiter_guess      12.0s  knew: disputes; holds_spent: True
+mistake_guess      9.4s  personal: disputes; knew: disputes
+waiter_event       9.3s  ok
+saw_next_day      15.4s  ok
+never_saw         14.6s  ok
+was_afraid         9.1s  ok
+tired              5.0s  ok
+waiters_are        8.3s  ok
+other_answer      15.3s  personal: nothing
+argued             7.9s  ok
+paid_at_table     10.2s  holds_spent: True
+aliens             8.3s  ok
+musk               9.1s  ok
+took_it_back      11.7s  clash: True
+a_client          14.0s  ok
+said_already       7.2s  ok
+forgot_receipt    10.8s  ok
+waiter_left       11.5s  ok
+
+gemini-3.5-flash-lite: 13 of 18 right, 0 without an answer

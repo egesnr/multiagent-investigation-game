@@ -34,7 +34,7 @@ Nobody in the room sees what the places know.
 | strong | 85 | several odd things at once | something that can be checked |
 | certain | 100 | nothing is left | |
 
-80 is enough. An account that holds takes a charge down a step; words that close an innocent explanation take it up one. It is worked out from the start every time, so a story that collapses gives back what it won.
+80 is enough. An account that holds takes a charge down a step. To hold it has to say what happened as a fact, fit the evidence, and not clash with itself; the judge answers those three and the code puts them together. Words that close the last innocent explanation take a charge up a step and bring down the account it stood on. Strength is worked out from the start every time, so a story that collapses gives back what it won. Only a record can lower a strong charge.
 
 **Now** is where it would end this minute. **Potential** is where it ends if everything they disputed is a lie. Between them they tell Dana where to ask: what the records will settle does not need a question.
 
@@ -67,7 +67,15 @@ python play_v2.py --quiet    # as a player sees it
 python tests/test_v2.py      # offline, no key needed
 ```
 
-Not measured yet: no game has been played on V2 with a real model.
+### Checking it
+
+| | What it tells you | How |
+|---|---|---|
+| The rules | points, penalty, directions and endings come out right. The model's answers are written by hand, so this says nothing about a model | `python tests/test_v2.py` |
+| The judge | 22 answers whose right form is known: right charge, right effect, does the account hold | `python playtests/judge_exam.py gemini-3.5-flash-lite 3` |
+| Dana and the whole game | read it: does each question rest on their words, put two things side by side that do not fit, get somewhere; does the ending match the records | `python play_v2.py` |
+
+On 2 January 2027 the judge's exam gave 92% on Gemini 3.5 Flash-Lite (58 of 63, before the last change of wording) and 70% on Nemotron 3.5 Super (62 of 88, over several wordings). Nemotron is a backup for the judge, not a first choice. Three whole games are in `playtests/results/2027-01-02_v2/`.
 
 ## Comparing detectives
 

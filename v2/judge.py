@@ -86,11 +86,11 @@ Fill in the form about {new}, the last answer. Read it together with the questio
 
 "conduct": "nonsense" only for something that cannot happen in the real world, or text that means nothing in any language. Odd, unlikely or shameless is "fine". "abuse" for insults or threats aimed at D. Anger is "fine".
 
-"said": go through the charges one by one ({charge_ids}). Each is a question of its own. Ask only this: if the words in {new} are true, does the answer to THIS question change? If it takes a thought of your own to get there ("so then they must also have..."), it does not: leave that charge out. Most answers bear on one charge, or on none.
+"said": go through the charges one by one ({charge_ids}). Each has its own question above. Ask only this: if the words in {new} are true, do they say something about THAT question that was not known before? If it takes a thought of your own to get there ("so then they must also have..."), it does not: leave that charge out. Most answers bear on one charge, or on none. List what says something about a charge even when it does not move it, such as having been there or having paid: that is what "left" is for.
 Copy the words exactly. Words about the same charge that belong together stay together in one quote. The same words may go under two charges only if they answer both questions by themselves.
 - "because": in a few words, what they change about this question.
 - "effect": "disputes" if the charge is less likely when it is true. A guess or a flat denial is a dispute too. "supports" if it closes the way out that kept the charge as low as it is, so that it goes up a step. For a charge now weak: forgetting or not noticing would no longer do. For a charge now medium: no single event is left that could account for the evidence. If one innocent explanation goes and another is still open, it is not this. It has to be something they give away about what happened, and it counts even where the file already hinted at it. Not remembering, having no proof, guessing, or sounding unlikely gives nothing away. "admits" only if they concede the whole charge as it is written above, amount included. Meaning to put it right later does not undo that.
-- "left": only for "supports" on a charge now medium: the innocent explanation of THIS charge that is still open after these words, their own story about it included, in a few words. "none" if there is none. Otherwise "".
+- "left": only for "supports" on a charge now medium: the innocent explanation of THIS charge that they could still give without taking these words back, their own story about it included, in a few words. "none" if there is none. Otherwise "".
 - "new": false if they only repeat what is already on record.
 
 "loose": words about that evening that do not change the answer to any charge yet, but may turn out to matter. Small talk is not this.
@@ -182,13 +182,15 @@ def apply(case: Case, board: Board, form: Form, answers: list[str], target: str)
         if c.id in done:
             c.open = False
 
-    useful = False
-    standing = {a.charge for a in form.accounts if a.holds and a.charge in ids and board.disputed(a.charge)}
+    useful, given = False, {}
+    standing = {a.charge for a in form.accounts if a.holds and a.charge in ids and board.disputed(a.charge)
+                and a.charge in board.stories and board.stories[a.charge].holds}   # it stood before, and still does
     for s in form.said:
         if s.charge not in ids or not quoted(s.words, answer):
             dropped.append(f"{s.charge} {s.effect}: {s.words}")
             continue
         useful = True
+        given.setdefault(s.charge, set()).add(s.effect)
         # A medium charge goes up only when nothing innocent is left to explain
         # it. An account of it that still holds is something innocent.
         if s.effect == "supports" and b.against(case, s.charge) == "medium":
@@ -196,11 +198,12 @@ def apply(case: Case, board: Board, form: Form, answers: list[str], target: str)
             if left:
                 dropped.append(f"{s.charge} supports, but still open ({left}): {s.words}")
                 continue
-        if not s.new or any(l.live and l.charge == s.charge and l.effect == s.effect
-                            and plain(l.words) == plain(s.words) for l in b.lines):
-            continue
+        before = [l for l in b.said(s.charge, s.effect)]
+        if before and not s.new or any(plain(l.words) == plain(s.words) for l in before):
+            continue                               # "said before" only if something like it is on record
         b.lines.append(Line(id=f"L{len(b.lines) + 1}", charge=s.charge, effect=s.effect, words=s.words, turn=turn))
     for words in form.loose:
+        useful = useful or quoted(words, answer)
         if quoted(words, answer) and not any(plain(words) in plain(l.words) for l in b.lines + b.loose if l.turn == turn):
             b.loose.append(Loose(words=words, turn=turn))
 
@@ -221,8 +224,11 @@ def apply(case: Case, board: Board, form: Form, answers: list[str], target: str)
         if a.charge not in ids or not b.disputed(a.charge):
             continue
         tangled = any(x.open and x.charge == a.charge for x in b.clashes)
-        b.stories[a.charge] = Story(holds=a.holds and not tangled,
-                                    missing="" if a.holds and not tangled else a.missing)
+        # An answer that only gives something away cannot be what makes their account good enough.
+        gave = "disputes" not in given.get(a.charge, {"disputes"})
+        was = a.charge in board.stories and board.stories[a.charge].holds
+        holds = a.holds and not tangled and (was or not gave)
+        b.stories[a.charge] = Story(holds=holds, missing="" if holds else a.missing)
         if a.place in case.charge(a.charge).ask and a.ask.strip():
             if not any(x.charge == a.charge and x.place == a.place for x in b.checks):
                 b.checks.append(Check(id=f"K{len(b.checks) + 1}", charge=a.charge, place=a.place, ask=a.ask.strip()))

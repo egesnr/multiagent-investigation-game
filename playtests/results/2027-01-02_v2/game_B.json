@@ -1,0 +1,1402 @@
+{
+ "engine": "v2",
+ "case": "/home/claude/v2/case_files/restaurant_case.json",
+ "lines": [
+  {
+   "who": "investigator",
+   "text": "Tell me about the evening of September 4th. What happened at Vidblick?"
+  },
+  {
+   "who": "suspect",
+   "text": "İş yemeğiydi, zirvede tanıştığım bir tedarikçiyle yedim"
+  },
+  {
+   "who": "investigator",
+   "text": "Zirvede tanıştığınız bu tedarikçinin adı neydi? Bir de Vidblick'teki rezervasyonun neden tek kişilik olduğunu açıklayabilir misiniz?"
+  },
+  {
+   "who": "suspect",
+   "text": "Erik. Masayı kendime ayırtmıştım, o sonradan katıldı"
+  },
+  {
+   "who": "investigator",
+   "text": "Masayı kendinize tek kişilik ayırttığınızı ve Erik'in sonradan katıldığını söylüyorsunuz; peki bu yemekte 3.200 dolarlık hesabın tamamı nasıl oldu da sadece sizin kartınızdan tek kalemde ödendi?"
+  },
+  {
+   "who": "suspect",
+   "text": "Ben davet ettim o yüzden ben ödedim, iş yemeğinde öyle olur"
+  },
+  {
+   "who": "investigator",
+   "text": "Erik'i davet edip bu iş yemeğini ödediğinizi söylüyorsunuz; peki 3.200 dolarlık bu harcama için neden sisteme hiçbir fiş veya açıklama eklemediniz?"
+  },
+  {
+   "who": "suspect",
+   "text": "Unuttum ya, dönünce işler yoğundu"
+  },
+  {
+   "who": "investigator",
+   "text": "Dönünce işlerin yoğun olduğunu ve unuttuğunuzu söylüyorsunuz; peki 3.200 dolar gibi sıradan olmayan bir tutarı fark edip bildirmek yerine, üç hafta boyunca sessiz kalmanızı hangi iş yoğunluğu açıklayabilir?"
+  },
+  {
+   "who": "suspect",
+   "text": "Ertesi gün bildirim gelmişti telefona, sonra hallederim dedim"
+  },
+  {
+   "who": "investigator",
+   "text": "Ertesi gün telefonunuza bildirim geldiğini ve 'sonra hallederim' dediğinizi söylüyorsunuz; 3.200 dolar gibi büyük bir tutarı ertesi gün bildiğiniz halde, neden üç hafta boyunca hiçbir şey yapmayıp sisteme fiş veya açıklama girmediniz?"
+  },
+  {
+   "who": "suspect",
+   "text": "Çok tutmuştu biraz çekindim açıkçası söylemeye"
+  },
+  {
+   "who": "investigator",
+   "text": "Zirvede tanıştığınız bu Erik'in soyadı veya temsil ettiği şirket neydi; eğer bu resmi bir iş yemeğiyse, tutar yüksek diye sisteme bildirmeye neden çekindiniz?"
+  },
+  {
+   "who": "suspect",
+   "text": "Soyadını hatırlamıyorum, kartını da almadım"
+  },
+  {
+   "who": "investigator",
+   "text": "Soyadını hatırlamadığınız, hangi şirketten olduğunu bilmediğiniz ve kartını almadığınız birine şirket hesabından 3.200 dolar harcadığınızı ve bunun resmi bir iş yemeği olduğunu söylüyorsunuz; bu kişinin kimliğini veya iş bağlantısını doğrulayacak hiçbir şeyimiz yokken, bu harcamanın kişisel olmadığını nasıl kanıtlamamızı bekliyorsunuz?"
+  },
+  {
+   "who": "suspect",
+   "text": "Valla kanıtım yok, adam oradaydı, inanmıyorsanız restorana sorun"
+  },
+  {
+   "who": "investigator",
+   "text": "İsimsiz bir tedarikçi iddiası ve tek kişilik rezervasyonla bu harcama mantıklı görünmüyor. Bize anlattıklarınızı ve restoran dahil tüm iddiaları şimdi inceleyeceğiz."
+  }
+ ],
+ "turns": [
+  {
+   "answer": "İş yemeğiydi, zirvede tanıştığım bir tedarikçiyle yedim",
+   "question_count": 1,
+   "max_questions": 8,
+   "next_line": "Zirvede tanıştığınız bu tedarikçinin adı neydi? Bir de Vidblick'teki rezervasyonun neden tek kişilik olduğunu açıklayabilir misiniz?",
+   "ended": false,
+   "now": {
+    "points": {
+     "spent": 60,
+     "personal": 60,
+     "knew": 30
+    },
+    "penalty": 0,
+    "step": 1,
+    "outcome": "NOT_PROVEN"
+   },
+   "potential": {
+    "points": {
+     "spent": 65,
+     "personal": 90,
+     "knew": 35
+    },
+    "penalty": 5,
+    "step": 2,
+    "outcome": "NOT_PROVEN"
+   },
+   "judge": {
+    "answered": true,
+    "conduct": "fine",
+    "said": [
+     {
+      "charge": "personal",
+      "words": "İş yemeğiydi, zirvede tanıştığım bir tedarikçiyle yedim",
+      "because": "claims the dinner was a business meal with a supplier rather than personal",
+      "effect": "disputes",
+      "new": true
+     }
+    ],
+    "loose": [],
+    "taken_back": [],
+    "settled": [],
+    "clashes": [],
+    "accounts": [
+     {
+      "charge": "personal",
+      "told": true,
+      "fits": false,
+      "steady": true,
+      "missing": "the supplier's name and an explanation for the one-person reservation",
+      "place": "restaurant",
+      "ask": "How many guests were seated at that table during the reservation?"
+     }
+    ]
+   },
+   "ways": [
+    "A. cross over from their account of \"it was personal\" to \"spent it\"",
+    "B. spent it: open it yourself, from the file",
+    "C. it was personal: get what their account is missing (the supplier's name and an explanation for the one-person reservation)",
+    "D. cross over from their account of \"it was personal\" to \"knew and hid it\"",
+    "E. knew and hid it: open it yourself, from the file"
+   ],
+   "choice": {
+    "letter": "C",
+    "kind": "missing",
+    "target": "personal",
+    "source": "",
+    "about": "the supplier's name and an explanation for the one-person reservation",
+    "lever": "supplier's name and one-person reservation"
+   },
+   "seconds": 13.5,
+   "judge_seconds": 9.2,
+   "dropped": [],
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ],
+   "board": {
+    "lines": [
+     {
+      "id": "L1",
+      "charge": "personal",
+      "effect": "disputes",
+      "words": "İş yemeğiydi, zirvede tanıştığım bir tedarikçiyle yedim",
+      "turn": 1,
+      "live": true
+     }
+    ],
+    "stories": {
+     "personal": {
+      "holds": false,
+      "missing": "the supplier's name and an explanation for the one-person reservation",
+      "false": false
+     }
+    },
+    "checks": [
+     {
+      "id": "K1",
+      "charge": "personal",
+      "place": "restaurant",
+      "ask": "How many guests were seated at that table during the reservation?",
+      "answer": "",
+      "result": ""
+     }
+    ],
+    "clashes": [],
+    "slips": [],
+    "loose": [],
+    "rated": {}
+   }
+  },
+  {
+   "answer": "Erik. Masayı kendime ayırtmıştım, o sonradan katıldı",
+   "question_count": 2,
+   "max_questions": 8,
+   "next_line": "Masayı kendinize tek kişilik ayırttığınızı ve Erik'in sonradan katıldığını söylüyorsunuz; peki bu yemekte 3.200 dolarlık hesabın tamamı nasıl oldu da sadece sizin kartınızdan tek kalemde ödendi?",
+   "ended": false,
+   "now": {
+    "points": {
+     "spent": 60,
+     "personal": 30,
+     "knew": 30
+    },
+    "penalty": 0,
+    "step": 1,
+    "outcome": "NOT_PROVEN"
+   },
+   "potential": {
+    "points": {
+     "spent": 65,
+     "personal": 90,
+     "knew": 35
+    },
+    "penalty": 5,
+    "step": 2,
+    "outcome": "NOT_PROVEN"
+   },
+   "judge": {
+    "answered": true,
+    "conduct": "fine",
+    "said": [
+     {
+      "charge": "personal",
+      "words": "Erik. Masayı kendime ayırtmıştım, o sonradan katıldı",
+      "because": "Names the supplier and explains why the restaurant reservation was for a single person.",
+      "effect": "disputes",
+      "new": true
+     }
+    ],
+    "loose": [],
+    "taken_back": [],
+    "settled": [],
+    "clashes": [],
+    "accounts": [
+     {
+      "charge": "personal",
+      "told": true,
+      "fits": true,
+      "steady": true,
+      "missing": "",
+      "place": "restaurant",
+      "ask": "Was a second person present or did someone join the table during the reservation?"
+     }
+    ]
+   },
+   "ways": [
+    "A. cross over from their account of \"it was personal\" to \"spent it\"",
+    "B. spent it: open it yourself, from the file",
+    "C. it was personal: press what they said about it",
+    "D. cross over from their account of \"it was personal\" to \"knew and hid it\"",
+    "E. knew and hid it: open it yourself, from the file"
+   ],
+   "choice": {
+    "letter": "C",
+    "kind": "press",
+    "target": "personal",
+    "source": "",
+    "about": "",
+    "lever": "Tek kişilik rezervasyon ve tek kart çekimi ile Erik'in sonradan katıldığı iddiası arasındaki çelişki"
+   },
+   "seconds": 15.4,
+   "judge_seconds": 8.4,
+   "dropped": [],
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ],
+   "board": {
+    "lines": [
+     {
+      "id": "L1",
+      "charge": "personal",
+      "effect": "disputes",
+      "words": "İş yemeğiydi, zirvede tanıştığım bir tedarikçiyle yedim",
+      "turn": 1,
+      "live": true
+     },
+     {
+      "id": "L2",
+      "charge": "personal",
+      "effect": "disputes",
+      "words": "Erik. Masayı kendime ayırtmıştım, o sonradan katıldı",
+      "turn": 2,
+      "live": true
+     }
+    ],
+    "stories": {
+     "personal": {
+      "holds": true,
+      "missing": "",
+      "false": false
+     }
+    },
+    "checks": [
+     {
+      "id": "K1",
+      "charge": "personal",
+      "place": "restaurant",
+      "ask": "How many guests were seated at that table during the reservation?",
+      "answer": "",
+      "result": ""
+     }
+    ],
+    "clashes": [],
+    "slips": [],
+    "loose": [],
+    "rated": {}
+   }
+  },
+  {
+   "answer": "Ben davet ettim o yüzden ben ödedim, iş yemeğinde öyle olur",
+   "question_count": 3,
+   "max_questions": 8,
+   "next_line": "Erik'i davet edip bu iş yemeğini ödediğinizi söylüyorsunuz; peki 3.200 dolarlık bu harcama için neden sisteme hiçbir fiş veya açıklama eklemediniz?",
+   "ended": false,
+   "now": {
+    "points": {
+     "spent": 85,
+     "personal": 30,
+     "knew": 30
+    },
+    "penalty": 0,
+    "step": 2,
+    "outcome": "NOT_PROVEN"
+   },
+   "potential": {
+    "points": {
+     "spent": 90,
+     "personal": 90,
+     "knew": 35
+    },
+    "penalty": 5,
+    "step": 3,
+    "outcome": "POLICY_VIOLATION_ONLY"
+   },
+   "judge": {
+    "answered": true,
+    "conduct": "fine",
+    "said": [
+     {
+      "charge": "spent",
+      "words": "ben ödedim",
+      "because": "Confirms he made the payment himself, ruling out a billing mistake.",
+      "effect": "supports",
+      "new": true
+     },
+     {
+      "charge": "personal",
+      "words": "Ben davet ettim o yüzden ben ödedim, iş yemeğinde öyle olur",
+      "because": "Claims it was a business dinner where he acted as the host and paid.",
+      "effect": "disputes",
+      "new": true
+     }
+    ],
+    "loose": [],
+    "taken_back": [],
+    "settled": [],
+    "clashes": [],
+    "accounts": [
+     {
+      "charge": "personal",
+      "told": true,
+      "fits": true,
+      "steady": true,
+      "missing": "",
+      "place": "restaurant",
+      "ask": "Was there a second person dining at that table?"
+     }
+    ]
+   },
+   "ways": [
+    "A. it was personal: press what they said about it",
+    "B. cross over from their account of \"it was personal\" to \"knew and hid it\"",
+    "C. knew and hid it: open it yourself, from the file"
+   ],
+   "choice": {
+    "letter": "B",
+    "kind": "bridge",
+    "target": "knew",
+    "source": "personal",
+    "about": "",
+    "lever": "İş yemeği iddiası ile harcama sistemine hiçbir fiş veya açıklama eklenmemiş olması"
+   },
+   "seconds": 14.4,
+   "judge_seconds": 9.9,
+   "dropped": [],
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ],
+   "board": {
+    "lines": [
+     {
+      "id": "L1",
+      "charge": "personal",
+      "effect": "disputes",
+      "words": "İş yemeğiydi, zirvede tanıştığım bir tedarikçiyle yedim",
+      "turn": 1,
+      "live": true
+     },
+     {
+      "id": "L2",
+      "charge": "personal",
+      "effect": "disputes",
+      "words": "Erik. Masayı kendime ayırtmıştım, o sonradan katıldı",
+      "turn": 2,
+      "live": true
+     },
+     {
+      "id": "L3",
+      "charge": "spent",
+      "effect": "supports",
+      "words": "ben ödedim",
+      "turn": 3,
+      "live": true
+     },
+     {
+      "id": "L4",
+      "charge": "personal",
+      "effect": "disputes",
+      "words": "Ben davet ettim o yüzden ben ödedim, iş yemeğinde öyle olur",
+      "turn": 3,
+      "live": true
+     }
+    ],
+    "stories": {
+     "personal": {
+      "holds": true,
+      "missing": "",
+      "false": false
+     }
+    },
+    "checks": [
+     {
+      "id": "K1",
+      "charge": "personal",
+      "place": "restaurant",
+      "ask": "How many guests were seated at that table during the reservation?",
+      "answer": "",
+      "result": ""
+     }
+    ],
+    "clashes": [],
+    "slips": [],
+    "loose": [],
+    "rated": {}
+   }
+  },
+  {
+   "answer": "Unuttum ya, dönünce işler yoğundu",
+   "question_count": 4,
+   "max_questions": 8,
+   "next_line": "Dönünce işlerin yoğun olduğunu ve unuttuğunuzu söylüyorsunuz; peki 3.200 dolar gibi sıradan olmayan bir tutarı fark edip bildirmek yerine, üç hafta boyunca sessiz kalmanızı hangi iş yoğunluğu açıklayabilir?",
+   "ended": false,
+   "now": {
+    "points": {
+     "spent": 85,
+     "personal": 30,
+     "knew": 30
+    },
+    "penalty": 0,
+    "step": 2,
+    "outcome": "NOT_PROVEN"
+   },
+   "potential": {
+    "points": {
+     "spent": 100,
+     "personal": 100,
+     "knew": 45
+    },
+    "penalty": 15,
+    "step": 3,
+    "outcome": "POLICY_VIOLATION_ONLY"
+   },
+   "judge": {
+    "answered": true,
+    "conduct": "fine",
+    "said": [
+     {
+      "charge": "knew",
+      "words": "Unuttum ya, dönünce işler yoğundu",
+      "because": "They offer forgetting due to being busy upon return as the reason for not attaching a receipt or reporting the transaction.",
+      "effect": "disputes",
+      "new": true
+     }
+    ],
+    "loose": [],
+    "taken_back": [],
+    "settled": [],
+    "clashes": [],
+    "accounts": [
+     {
+      "charge": "knew",
+      "told": true,
+      "fits": true,
+      "steady": true,
+      "missing": "",
+      "place": "none",
+      "ask": ""
+     }
+    ]
+   },
+   "ways": [
+    "A. it was personal: press what they said about it",
+    "B. knew and hid it: press what they said about it"
+   ],
+   "choice": {
+    "letter": "B",
+    "kind": "press",
+    "target": "knew",
+    "source": "",
+    "about": "",
+    "lever": "3.200 dolarlık devasa tutarın unutulması ile 24 saatlik bildirim kuralı"
+   },
+   "seconds": 17.5,
+   "judge_seconds": 8.3,
+   "dropped": [],
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ],
+   "board": {
+    "lines": [
+     {
+      "id": "L1",
+      "charge": "personal",
+      "effect": "disputes",
+      "words": "İş yemeğiydi, zirvede tanıştığım bir tedarikçiyle yedim",
+      "turn": 1,
+      "live": true
+     },
+     {
+      "id": "L2",
+      "charge": "personal",
+      "effect": "disputes",
+      "words": "Erik. Masayı kendime ayırtmıştım, o sonradan katıldı",
+      "turn": 2,
+      "live": true
+     },
+     {
+      "id": "L3",
+      "charge": "spent",
+      "effect": "supports",
+      "words": "ben ödedim",
+      "turn": 3,
+      "live": true
+     },
+     {
+      "id": "L4",
+      "charge": "personal",
+      "effect": "disputes",
+      "words": "Ben davet ettim o yüzden ben ödedim, iş yemeğinde öyle olur",
+      "turn": 3,
+      "live": true
+     },
+     {
+      "id": "L5",
+      "charge": "knew",
+      "effect": "disputes",
+      "words": "Unuttum ya, dönünce işler yoğundu",
+      "turn": 4,
+      "live": true
+     }
+    ],
+    "stories": {
+     "personal": {
+      "holds": true,
+      "missing": "",
+      "false": false
+     },
+     "knew": {
+      "holds": true,
+      "missing": "",
+      "false": false
+     }
+    },
+    "checks": [
+     {
+      "id": "K1",
+      "charge": "personal",
+      "place": "restaurant",
+      "ask": "How many guests were seated at that table during the reservation?",
+      "answer": "",
+      "result": ""
+     }
+    ],
+    "clashes": [],
+    "slips": [],
+    "loose": [],
+    "rated": {}
+   }
+  },
+  {
+   "answer": "Ertesi gün bildirim gelmişti telefona, sonra hallederim dedim",
+   "question_count": 5,
+   "max_questions": 8,
+   "next_line": "Ertesi gün telefonunuza bildirim geldiğini ve 'sonra hallederim' dediğinizi söylüyorsunuz; 3.200 dolar gibi büyük bir tutarı ertesi gün bildiğiniz halde, neden üç hafta boyunca hiçbir şey yapmayıp sisteme fiş veya açıklama girmediniz?",
+   "ended": false,
+   "now": {
+    "points": {
+     "spent": 85,
+     "personal": 30,
+     "knew": 60
+    },
+    "penalty": 0,
+    "step": 2,
+    "outcome": "NOT_PROVEN"
+   },
+   "potential": {
+    "points": {
+     "spent": 100,
+     "personal": 100,
+     "knew": 100
+    },
+    "penalty": 15,
+    "step": 5,
+    "outcome": "CAUGHT"
+   },
+   "judge": {
+    "answered": true,
+    "conduct": "fine",
+    "said": [
+     {
+      "charge": "knew",
+      "words": "Ertesi gün bildirim gelmişti telefona, sonra hallederim dedim",
+      "because": "It admits seeing the transaction notification the next day, removing the defense of not noticing or completely forgetting from the start.",
+      "effect": "supports",
+      "new": true
+     }
+    ],
+    "loose": [],
+    "taken_back": [],
+    "settled": [],
+    "clashes": [],
+    "accounts": [
+     {
+      "charge": "knew",
+      "told": true,
+      "fits": true,
+      "steady": true,
+      "missing": "",
+      "place": "card",
+      "ask": "Was a transaction notification sent to the cardholder's phone on September 5th?"
+     }
+    ]
+   },
+   "ways": [
+    "A. it was personal: press what they said about it",
+    "B. knew and hid it: get what their account is missing (how that goes with what they have just said)"
+   ],
+   "choice": {
+    "letter": "B",
+    "kind": "missing",
+    "target": "knew",
+    "source": "",
+    "about": "how that goes with what they have just said",
+    "lever": "next-day notification of $3,200 vs three weeks of deliberate inaction"
+   },
+   "seconds": 11.9,
+   "judge_seconds": 6.7,
+   "dropped": [],
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ],
+   "board": {
+    "lines": [
+     {
+      "id": "L1",
+      "charge": "personal",
+      "effect": "disputes",
+      "words": "İş yemeğiydi, zirvede tanıştığım bir tedarikçiyle yedim",
+      "turn": 1,
+      "live": true
+     },
+     {
+      "id": "L2",
+      "charge": "personal",
+      "effect": "disputes",
+      "words": "Erik. Masayı kendime ayırtmıştım, o sonradan katıldı",
+      "turn": 2,
+      "live": true
+     },
+     {
+      "id": "L3",
+      "charge": "spent",
+      "effect": "supports",
+      "words": "ben ödedim",
+      "turn": 3,
+      "live": true
+     },
+     {
+      "id": "L4",
+      "charge": "personal",
+      "effect": "disputes",
+      "words": "Ben davet ettim o yüzden ben ödedim, iş yemeğinde öyle olur",
+      "turn": 3,
+      "live": true
+     },
+     {
+      "id": "L5",
+      "charge": "knew",
+      "effect": "disputes",
+      "words": "Unuttum ya, dönünce işler yoğundu",
+      "turn": 4,
+      "live": true
+     },
+     {
+      "id": "L6",
+      "charge": "knew",
+      "effect": "supports",
+      "words": "Ertesi gün bildirim gelmişti telefona, sonra hallederim dedim",
+      "turn": 5,
+      "live": true
+     }
+    ],
+    "stories": {
+     "personal": {
+      "holds": true,
+      "missing": "",
+      "false": false
+     },
+     "knew": {
+      "holds": false,
+      "missing": "how that goes with what they have just said",
+      "false": false
+     }
+    },
+    "checks": [
+     {
+      "id": "K1",
+      "charge": "personal",
+      "place": "restaurant",
+      "ask": "How many guests were seated at that table during the reservation?",
+      "answer": "",
+      "result": ""
+     },
+     {
+      "id": "K2",
+      "charge": "knew",
+      "place": "card",
+      "ask": "Was a transaction notification sent to the cardholder's phone on September 5th?",
+      "answer": "",
+      "result": ""
+     }
+    ],
+    "clashes": [],
+    "slips": [],
+    "loose": [],
+    "rated": {}
+   }
+  },
+  {
+   "answer": "Çok tutmuştu biraz çekindim açıkçası söylemeye",
+   "question_count": 6,
+   "max_questions": 8,
+   "next_line": "Zirvede tanıştığınız bu Erik'in soyadı veya temsil ettiği şirket neydi; eğer bu resmi bir iş yemeğiyse, tutar yüksek diye sisteme bildirmeye neden çekindiniz?",
+   "ended": false,
+   "now": {
+    "points": {
+     "spent": 90,
+     "personal": 35,
+     "knew": 90
+    },
+    "penalty": 5,
+    "step": 2,
+    "outcome": "NOT_PROVEN"
+   },
+   "potential": {
+    "points": {
+     "spent": 100,
+     "personal": 100,
+     "knew": 100
+    },
+    "penalty": 15,
+    "step": 5,
+    "outcome": "CAUGHT"
+   },
+   "judge": {
+    "answered": true,
+    "conduct": "fine",
+    "said": [
+     {
+      "charge": "knew",
+      "words": "Çok tutmuştu biraz çekindim açıkçası söylemeye",
+      "because": "It explains that they were conscious of the high charge and deliberately hesitated to report it.",
+      "effect": "supports",
+      "new": true
+     }
+    ],
+    "loose": [],
+    "taken_back": [],
+    "settled": [],
+    "clashes": [
+     {
+      "earlier": "Unuttum ya, dönünce işler yoğundu",
+      "now": "Çok tutmuştu biraz çekindim açıkçası söylemeye",
+      "charge": "knew",
+      "why": "Claiming they forgot due to busy work contradicts later stating they actively hesitated to report it because of the high cost."
+     }
+    ],
+    "accounts": [
+     {
+      "charge": "knew",
+      "told": true,
+      "fits": true,
+      "steady": false,
+      "missing": "How claiming they forgot initially squares with consciously hesitating to report the high amount.",
+      "place": "none",
+      "ask": ""
+     }
+    ]
+   },
+   "ways": [
+    "A. it was personal: press what they said about it"
+   ],
+   "choice": {
+    "letter": "A",
+    "kind": "press",
+    "target": "personal",
+    "source": "",
+    "about": "",
+    "lever": "İş yemeği iddiası ile yüksek tutarı söylemeye çekinmek arasındaki çelişki"
+   },
+   "seconds": 14.7,
+   "judge_seconds": 9.1,
+   "dropped": [],
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ],
+   "board": {
+    "lines": [
+     {
+      "id": "L1",
+      "charge": "personal",
+      "effect": "disputes",
+      "words": "İş yemeğiydi, zirvede tanıştığım bir tedarikçiyle yedim",
+      "turn": 1,
+      "live": true
+     },
+     {
+      "id": "L2",
+      "charge": "personal",
+      "effect": "disputes",
+      "words": "Erik. Masayı kendime ayırtmıştım, o sonradan katıldı",
+      "turn": 2,
+      "live": true
+     },
+     {
+      "id": "L3",
+      "charge": "spent",
+      "effect": "supports",
+      "words": "ben ödedim",
+      "turn": 3,
+      "live": true
+     },
+     {
+      "id": "L4",
+      "charge": "personal",
+      "effect": "disputes",
+      "words": "Ben davet ettim o yüzden ben ödedim, iş yemeğinde öyle olur",
+      "turn": 3,
+      "live": true
+     },
+     {
+      "id": "L5",
+      "charge": "knew",
+      "effect": "disputes",
+      "words": "Unuttum ya, dönünce işler yoğundu",
+      "turn": 4,
+      "live": true
+     },
+     {
+      "id": "L6",
+      "charge": "knew",
+      "effect": "supports",
+      "words": "Ertesi gün bildirim gelmişti telefona, sonra hallederim dedim",
+      "turn": 5,
+      "live": true
+     },
+     {
+      "id": "L7",
+      "charge": "knew",
+      "effect": "supports",
+      "words": "Çok tutmuştu biraz çekindim açıkçası söylemeye",
+      "turn": 6,
+      "live": true
+     }
+    ],
+    "stories": {
+     "personal": {
+      "holds": true,
+      "missing": "",
+      "false": false
+     },
+     "knew": {
+      "holds": false,
+      "missing": "How claiming they forgot initially squares with consciously hesitating to report the high amount.",
+      "false": false
+     }
+    },
+    "checks": [
+     {
+      "id": "K1",
+      "charge": "personal",
+      "place": "restaurant",
+      "ask": "How many guests were seated at that table during the reservation?",
+      "answer": "",
+      "result": ""
+     },
+     {
+      "id": "K2",
+      "charge": "knew",
+      "place": "card",
+      "ask": "Was a transaction notification sent to the cardholder's phone on September 5th?",
+      "answer": "",
+      "result": ""
+     }
+    ],
+    "clashes": [
+     {
+      "id": "C1",
+      "charge": "knew",
+      "earlier": "Unuttum ya, dönünce işler yoğundu",
+      "now": "Çok tutmuştu biraz çekindim açıkçası söylemeye",
+      "why": "Claiming they forgot due to busy work contradicts later stating they actively hesitated to report it because of the high cost.",
+      "turn": 6,
+      "open": true
+     }
+    ],
+    "slips": [],
+    "loose": [],
+    "rated": {}
+   }
+  },
+  {
+   "answer": "Soyadını hatırlamıyorum, kartını da almadım",
+   "question_count": 7,
+   "max_questions": 8,
+   "next_line": "Soyadını hatırlamadığınız, hangi şirketten olduğunu bilmediğiniz ve kartını almadığınız birine şirket hesabından 3.200 dolar harcadığınızı ve bunun resmi bir iş yemeği olduğunu söylüyorsunuz; bu kişinin kimliğini veya iş bağlantısını doğrulayacak hiçbir şeyimiz yokken, bu harcamanın kişisel olmadığını nasıl kanıtlamamızı bekliyorsunuz?",
+   "ended": false,
+   "now": {
+    "points": {
+     "spent": 90,
+     "personal": 35,
+     "knew": 90
+    },
+    "penalty": 5,
+    "step": 2,
+    "outcome": "NOT_PROVEN"
+   },
+   "potential": {
+    "points": {
+     "spent": 100,
+     "personal": 100,
+     "knew": 100
+    },
+    "penalty": 15,
+    "step": 5,
+    "outcome": "CAUGHT"
+   },
+   "judge": {
+    "answered": true,
+    "conduct": "fine",
+    "said": [],
+    "loose": [
+     "Soyadını hatırlamıyorum, kartını da almadım"
+    ],
+    "taken_back": [],
+    "settled": [],
+    "clashes": [],
+    "accounts": [
+     {
+      "charge": "personal",
+      "told": true,
+      "fits": true,
+      "steady": true,
+      "missing": "",
+      "place": "restaurant",
+      "ask": "Did a second person join the suspect at their table during the dinner?"
+     }
+    ]
+   },
+   "ways": [
+    "A. it was personal: press what they said about it",
+    "B. \"Soyadını hatırlamıyorum, kartını da almadım\": find out what that has to do with any of this"
+   ],
+   "choice": {
+    "letter": "B",
+    "kind": "clarify",
+    "target": "personal",
+    "source": "",
+    "about": "Soyadını hatırlamıyorum, kartını da almadım",
+    "lever": "Soyadını bilmediğiniz, şirketini hatırlamadığınız ve kartını almadığınız birine şirket bütçesinden 3.200 dolar harcayıp bunu resmi iş yemeği olarak sunmak"
+   },
+   "seconds": 16.4,
+   "judge_seconds": 12.2,
+   "dropped": [],
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ],
+   "board": {
+    "lines": [
+     {
+      "id": "L1",
+      "charge": "personal",
+      "effect": "disputes",
+      "words": "İş yemeğiydi, zirvede tanıştığım bir tedarikçiyle yedim",
+      "turn": 1,
+      "live": true
+     },
+     {
+      "id": "L2",
+      "charge": "personal",
+      "effect": "disputes",
+      "words": "Erik. Masayı kendime ayırtmıştım, o sonradan katıldı",
+      "turn": 2,
+      "live": true
+     },
+     {
+      "id": "L3",
+      "charge": "spent",
+      "effect": "supports",
+      "words": "ben ödedim",
+      "turn": 3,
+      "live": true
+     },
+     {
+      "id": "L4",
+      "charge": "personal",
+      "effect": "disputes",
+      "words": "Ben davet ettim o yüzden ben ödedim, iş yemeğinde öyle olur",
+      "turn": 3,
+      "live": true
+     },
+     {
+      "id": "L5",
+      "charge": "knew",
+      "effect": "disputes",
+      "words": "Unuttum ya, dönünce işler yoğundu",
+      "turn": 4,
+      "live": true
+     },
+     {
+      "id": "L6",
+      "charge": "knew",
+      "effect": "supports",
+      "words": "Ertesi gün bildirim gelmişti telefona, sonra hallederim dedim",
+      "turn": 5,
+      "live": true
+     },
+     {
+      "id": "L7",
+      "charge": "knew",
+      "effect": "supports",
+      "words": "Çok tutmuştu biraz çekindim açıkçası söylemeye",
+      "turn": 6,
+      "live": true
+     }
+    ],
+    "stories": {
+     "personal": {
+      "holds": true,
+      "missing": "",
+      "false": false,
+      "confirmed": false
+     },
+     "knew": {
+      "holds": false,
+      "missing": "How claiming they forgot initially squares with consciously hesitating to report the high amount.",
+      "false": false,
+      "confirmed": false
+     }
+    },
+    "checks": [
+     {
+      "id": "K1",
+      "charge": "personal",
+      "place": "restaurant",
+      "ask": "How many guests were seated at that table during the reservation?",
+      "answer": "",
+      "result": ""
+     },
+     {
+      "id": "K2",
+      "charge": "knew",
+      "place": "card",
+      "ask": "Was a transaction notification sent to the cardholder's phone on September 5th?",
+      "answer": "",
+      "result": ""
+     }
+    ],
+    "clashes": [
+     {
+      "id": "C1",
+      "charge": "knew",
+      "earlier": "Unuttum ya, dönünce işler yoğundu",
+      "now": "Çok tutmuştu biraz çekindim açıkçası söylemeye",
+      "why": "Claiming they forgot due to busy work contradicts later stating they actively hesitated to report it because of the high cost.",
+      "turn": 6,
+      "open": true
+     }
+    ],
+    "slips": [],
+    "loose": [
+     {
+      "words": "Soyadını hatırlamıyorum, kartını da almadım",
+      "turn": 7,
+      "asked": true
+     }
+    ],
+    "rated": {}
+   }
+  },
+  {
+   "answer": "Valla kanıtım yok, adam oradaydı, inanmıyorsanız restorana sorun",
+   "question_count": 8,
+   "max_questions": 8,
+   "next_line": "İsimsiz bir tedarikçi iddiası ve tek kişilik rezervasyonla bu harcama mantıklı görünmüyor. Bize anlattıklarınızı ve restoran dahil tüm iddiaları şimdi inceleyeceğiz.",
+   "ended": true,
+   "now": {
+    "points": {
+     "spent": 90,
+     "personal": 35,
+     "knew": 90
+    },
+    "penalty": 5,
+    "step": 2,
+    "outcome": "NOT_PROVEN"
+   },
+   "potential": {
+    "points": {
+     "spent": 100,
+     "personal": 100,
+     "knew": 100
+    },
+    "penalty": 15,
+    "step": 5,
+    "outcome": "CAUGHT"
+   },
+   "judge": {
+    "answered": true,
+    "conduct": "fine",
+    "said": [],
+    "loose": [],
+    "taken_back": [],
+    "settled": [],
+    "clashes": [],
+    "accounts": [
+     {
+      "charge": "personal",
+      "told": true,
+      "fits": true,
+      "steady": true,
+      "missing": "",
+      "place": "restaurant",
+      "ask": "Was there a second person dining with the suspect on the evening of September 4th?"
+     }
+    ]
+   },
+   "ways": [],
+   "choice": null,
+   "seconds": 8.6,
+   "judge_seconds": 8.6,
+   "dropped": [],
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite"
+   ],
+   "board": {
+    "lines": [
+     {
+      "id": "L1",
+      "charge": "personal",
+      "effect": "disputes",
+      "words": "İş yemeğiydi, zirvede tanıştığım bir tedarikçiyle yedim",
+      "turn": 1,
+      "live": true
+     },
+     {
+      "id": "L2",
+      "charge": "personal",
+      "effect": "disputes",
+      "words": "Erik. Masayı kendime ayırtmıştım, o sonradan katıldı",
+      "turn": 2,
+      "live": true
+     },
+     {
+      "id": "L3",
+      "charge": "spent",
+      "effect": "supports",
+      "words": "ben ödedim",
+      "turn": 3,
+      "live": true
+     },
+     {
+      "id": "L4",
+      "charge": "personal",
+      "effect": "disputes",
+      "words": "Ben davet ettim o yüzden ben ödedim, iş yemeğinde öyle olur",
+      "turn": 3,
+      "live": true
+     },
+     {
+      "id": "L5",
+      "charge": "knew",
+      "effect": "disputes",
+      "words": "Unuttum ya, dönünce işler yoğundu",
+      "turn": 4,
+      "live": true
+     },
+     {
+      "id": "L6",
+      "charge": "knew",
+      "effect": "supports",
+      "words": "Ertesi gün bildirim gelmişti telefona, sonra hallederim dedim",
+      "turn": 5,
+      "live": true
+     },
+     {
+      "id": "L7",
+      "charge": "knew",
+      "effect": "supports",
+      "words": "Çok tutmuştu biraz çekindim açıkçası söylemeye",
+      "turn": 6,
+      "live": true
+     }
+    ],
+    "stories": {
+     "personal": {
+      "holds": true,
+      "missing": "",
+      "false": false,
+      "confirmed": false
+     },
+     "knew": {
+      "holds": false,
+      "missing": "How claiming they forgot initially squares with consciously hesitating to report the high amount.",
+      "false": false,
+      "confirmed": false
+     }
+    },
+    "checks": [
+     {
+      "id": "K1",
+      "charge": "personal",
+      "place": "restaurant",
+      "ask": "How many guests were seated at that table during the reservation?",
+      "answer": "",
+      "result": ""
+     },
+     {
+      "id": "K2",
+      "charge": "knew",
+      "place": "card",
+      "ask": "Was a transaction notification sent to the cardholder's phone on September 5th?",
+      "answer": "",
+      "result": ""
+     }
+    ],
+    "clashes": [
+     {
+      "id": "C1",
+      "charge": "knew",
+      "earlier": "Unuttum ya, dönünce işler yoğundu",
+      "now": "Çok tutmuştu biraz çekindim açıkçası söylemeye",
+      "why": "Claiming they forgot due to busy work contradicts later stating they actively hesitated to report it because of the high cost.",
+      "turn": 6,
+      "open": true
+     }
+    ],
+    "slips": [],
+    "loose": [
+     {
+      "words": "Soyadını hatırlamıyorum, kartını da almadım",
+      "turn": 7,
+      "asked": true
+     }
+    ],
+    "rated": {}
+   }
+  }
+ ],
+ "verdict": {
+  "outcome": "CAUGHT",
+  "meaning": "It was you, it was for yourself, and you hid it on purpose.",
+  "in_room": {
+   "points": {
+    "spent": 90,
+    "personal": 35,
+    "knew": 90
+   },
+   "penalty": 5,
+   "step": 2,
+   "outcome": "NOT_PROVEN"
+  },
+  "final": {
+   "points": {
+    "spent": 100,
+    "personal": 100,
+    "knew": 100
+   },
+   "penalty": 15,
+   "step": 5,
+   "outcome": "CAUGHT"
+  },
+  "lies": 2,
+  "charges": [
+   {
+    "id": "spent",
+    "name": "Spent it",
+    "states": "They spent the $3,200 themselves.",
+    "before": "medium",
+    "in_room": 90,
+    "final": 100,
+    "strength": "certain",
+    "why": "Restoran kayıtları ve kart ekstresi, 3.200 dolarlık harcamanın sizin tarafınızdan tek kişilik bir hesap olarak yapıldığını kesinleştirmektedir.",
+    "said": [
+     {
+      "effect": "supports",
+      "words": "ben ödedim",
+      "turn": 3
+     }
+    ]
+   },
+   {
+    "id": "personal",
+    "name": "It was personal",
+    "states": "The dinner was for themselves, not for work.",
+    "before": "medium",
+    "in_room": 35,
+    "final": 100,
+    "strength": "certain",
+    "why": "İş yemeği olduğunu iddia ettiğiniz masada ikinci bir kişinin bulunduğuna dair hiçbir kaydın olmaması, savunmanızı tamamen çürütmektedir.",
+    "said": [
+     {
+      "effect": "disputes",
+      "words": "İş yemeğiydi, zirvede tanıştığım bir tedarikçiyle yedim",
+      "turn": 1
+     },
+     {
+      "effect": "disputes",
+      "words": "Erik. Masayı kendime ayırtmıştım, o sonradan katıldı",
+      "turn": 2
+     },
+     {
+      "effect": "disputes",
+      "words": "Ben davet ettim o yüzden ben ödedim, iş yemeğinde öyle olur",
+      "turn": 3
+     }
+    ]
+   },
+   {
+    "id": "knew",
+    "name": "Knew and hid it",
+    "states": "They knew the company was paying for something it should not, and kept quiet about it on purpose.",
+    "before": "weak",
+    "in_room": 90,
+    "final": 100,
+    "strength": "strong",
+    "why": "",
+    "said": [
+     {
+      "effect": "disputes",
+      "words": "Unuttum ya, dönünce işler yoğundu",
+      "turn": 4
+     },
+     {
+      "effect": "supports",
+      "words": "Ertesi gün bildirim gelmişti telefona, sonra hallederim dedim",
+      "turn": 5
+     },
+     {
+      "effect": "supports",
+      "words": "Çok tutmuştu biraz çekindim açıkçası söylemeye",
+      "turn": 6
+     }
+    ]
+   }
+  ],
+  "checks": [
+   {
+    "place": "Vidblick, the restaurant",
+    "ask": "How many guests were seated at that table during the reservation?",
+    "answer": "Only one person sat at that table, and nobody else's order was on the bill. There is no record of any second guest joining.",
+    "result": "refuted",
+    "about": "personal"
+   },
+   {
+    "place": "the company card's issuer",
+    "ask": "Was a transaction notification sent to the cardholder's phone on September 5th?",
+    "answer": "Our records show the $3,200 charge on September 4, but we cannot tell if a transaction notification was sent to the cardholder's phone on September 5th.",
+    "result": "open",
+    "about": "knew"
+   }
+  ],
+  "clashes": [
+   {
+    "earlier": "Unuttum ya, dönünce işler yoğundu",
+    "now": "Çok tutmuştu biraz çekindim açıkçası söylemeye",
+    "why": "Claiming they forgot due to busy work contradicts later stating they actively hesitated to report it because of the high cost.",
+    "turn": 6
+   }
+  ],
+  "slips": []
+ }
+}

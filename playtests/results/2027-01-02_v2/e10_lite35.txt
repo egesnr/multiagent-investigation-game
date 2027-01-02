@@ -1,0 +1,46 @@
+waiter_guess         0s  no answer
+waiter_guess      33.7s  ok
+mistake_guess        0s  no answer
+mistake_guess        0s  no answer
+waiter_event         0s  no answer
+waiter_event         0s  no answer
+saw_next_day         0s  no answer
+saw_next_day         0s  no answer
+never_saw            0s  no answer
+never_saw            0s  no answer
+was_afraid        30.4s  ok
+was_afraid         7.2s  ok
+tired             27.5s  ok
+tired                0s  no answer
+waiters_are          0s  no answer
+waiters_are          0s  no answer
+other_answer      33.2s  ok
+other_answer         0s  no answer
+argued               0s  no answer
+argued               0s  no answer
+paid_at_table        0s  no answer
+paid_at_table        0s  no answer
+aliens               0s  no answer
+aliens               0s  no answer
+musk                 0s  no answer
+musk                 0s  no answer
+took_it_back         0s  no answer
+took_it_back         0s  no answer
+a_client             0s  no answer
+a_client          33.3s  ok
+work_dinner          0s  no answer
+work_dinner          0s  no answer
+said_already         0s  no answer
+said_already         0s  no answer
+forgot_receipt       0s  no answer
+forgot_receipt       0s  no answer
+was_busy             0s  no answer
+was_busy             0s  no answer
+no_surname           0s  no answer
+no_surname           0s  no answer
+ate_there            0s  no answer
+ate_there            0s  no answer
+waiter_left          0s  no answer
+waiter_left          0s  no answer
+
+gemini-3.5-flash-lite: 6 of 6 right, 38 without an answer

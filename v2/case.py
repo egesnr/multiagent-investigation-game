@@ -21,6 +21,7 @@ class Charge:
         self.kind: str = raw["kind"]                # "act" (can be seen) or "mind" (only they know)
         self.short: str = raw["short"]
         self.states: str = raw["states"]
+        self.question: str = raw["question"]        # the one thing an answer has to change to bear on this charge
         self.start: str = raw["start"]
         self.why: str = raw.get("why", "")
         self.ask: list[str] = raw["ask"]            # the places that could speak to this charge

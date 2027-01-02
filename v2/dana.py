@@ -47,7 +47,7 @@ Choose one direction and write the question.
 "choice": its letter.
 "before": which of your own questions so far (D) comes closest to the one you have in mind, and what they answered to it. If they have answered it, that is not your question any more: start from the answer instead.
 "lever": what you are using, in a few words. For pressing, the two things that do not sit well together.
-"question": what you say. One question about one thing, one to three short sentences, only the words you speak, in the language of their last answer.
+"question": what you say. One question about one thing, one to three short sentences, only the words you speak, in the language of their last answer, and as formal with them as before. D and S numbers are for you, never say them.
 
 Reply with one JSON object only: {{"choice":"A","before":"","lever":"","question":""}}"""
 
