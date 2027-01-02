@@ -320,6 +320,7 @@
           "merchant_name",
           "trip_approved"
         ],
+        "ask": ["restaurant", "card"],
         "start": "medium",
         "why": "The charge is on their own card, in the city they were in. Somebody else, or a mistake with the bill, could still account for it."
       },
@@ -334,6 +335,7 @@
           "dinner_within_trip_window",
           "colleague_on_trip"
         ],
+        "ask": ["restaurant", "company", "ravi"],
         "start": "medium",
         "why": "A table for one on an evening with no work planned. Somebody from work who was expected, or joined them, could still account for it."
       },
@@ -347,6 +349,7 @@
           "no_prior_issue_report",
           "flagged_by_routine_audit"
         ],
+        "ask": ["company"],
         "start": "weak",
         "why": "They reported nothing for three weeks. Forgetting, or not noticing, is enough to account for it."
       }

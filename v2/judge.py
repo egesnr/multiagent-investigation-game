@@ -10,6 +10,7 @@ The code checks that every quote is really theirs and does the counting.
 from __future__ import annotations
 
 import re
+from difflib import SequenceMatcher
 from typing import Literal
 
 from pydantic import BaseModel, Field, field_validator
@@ -24,7 +25,9 @@ from .case import Case
 class Said(BaseModel):
     charge: str
     words: str
+    because: str = ""
     effect: Literal["supports", "disputes", "admits"]
+    left: str = ""
     new: bool = True
 
 
@@ -37,10 +40,16 @@ class Against(BaseModel):
 
 class Account(BaseModel):
     charge: str
-    holds: bool
+    told: bool = False
+    fits: bool = True
+    steady: bool = True
     missing: str = ""
     place: str = "none"
     ask: str = ""
+
+    @property
+    def holds(self) -> bool:
+        return self.told and self.fits and self.steady
 
 
 class Form(BaseModel):
@@ -77,27 +86,30 @@ Fill in the form about {new}, the last answer. Read it together with the questio
 
 "conduct": "nonsense" only for something that cannot happen in the real world, or text that means nothing in any language. Odd, unlikely or shameless is "fine". "abuse" for insults or threats aimed at D. Anger is "fine".
 
-"said": go through the charges one by one ({charge_ids}) and ask of each: is there anything in {new} that changes the answer to it, without my adding anything? If so, copy those words exactly. Words about the same charge that belong together stay together in one quote. The same words may go under two charges, with different effects.
-- "disputes": if it is true, the charge is less likely.
-- "supports": it takes away an innocent explanation that was still open. Agreeing with what the file already shows is not this.
-- "admits": they concede the charge itself, in so many words. Meaning to put it right later does not undo that.
+"said": go through the charges one by one ({charge_ids}). Each is a question of its own. Ask only this: if the words in {new} are true, does the answer to THIS question change? If it takes a thought of your own to get there ("so then they must also have..."), it does not: leave that charge out. Most answers bear on one charge, or on none.
+Copy the words exactly. Words about the same charge that belong together stay together in one quote. The same words may go under two charges only if they answer both questions by themselves.
+- "because": in a few words, what they change about this question.
+- "effect": "disputes" if the charge is less likely when it is true. A guess or a flat denial is a dispute too. "supports" if it closes the way out that kept the charge as low as it is, so that it goes up a step. For a charge now weak: forgetting or not noticing would no longer do. For a charge now medium: no single event is left that could account for the evidence. If one innocent explanation goes and another is still open, it is not this. It has to be something they give away about what happened, and it counts even where the file already hinted at it. Not remembering, having no proof, guessing, or sounding unlikely gives nothing away. "admits" only if they concede the whole charge as it is written above, amount included. Meaning to put it right later does not undo that.
+- "left": only for "supports" on a charge now medium: the innocent explanation of THIS charge that is still open after these words, their own story about it included, in a few words. "none" if there is none. Otherwise "".
 - "new": false if they only repeat what is already on record.
-Leave out a charge nothing was said about.
 
 "loose": words about that evening that do not change the answer to any charge yet, but may turn out to matter. Small talk is not this.
 
-"taken_back": ids of lines on record (L) that {new} openly gives up, such as "I lied about that". Changing the story without saying so is a clash, not this.
+"taken_back": ids of lines on record (L) that {new} openly gives up, such as "I lied about that". What they openly give up is never a clash. Changing the story without saying so is a clash, not this.
 "settled": ids of open clashes (C) that {new} clears up, so that both things can now be true or one is openly given up.
 "clashes": something in {new} that cannot be true together with something S said earlier. Copy both, exactly. First try to imagine an evening on which both are true; if there is one, it is not a clash. Something that does not fit the file is not a clash, it is a dispute. Becoming more precise is not a clash.
 
 "accounts": for each charge that {new} disputes, and each charge with a dispute on record that {new} touches: take everything they have said about it so far, as one account, and hold it against the evidence for that charge.
-- "holds": true only if all three are true. It tells what happened, not what may have happened. If it had happened that way, the evidence would still look exactly as it does. It does not clash with itself. It does not have to be likely, and you do not have to believe it. For a charge that is weak, an ordinary reason is enough.
-- "missing": if it does not hold, the one thing it still does not say, in a few words. Otherwise "".
-- "place": who on the list could show whether it is true: {places}. "none" if nobody could, because it only happened in their head or between strangers. Saying that somebody cannot be asked does not take the others off the list.
+Answer three questions about the account. You do not have to believe it, and it does not have to be likely.
+- "told": do they say what happened, as a fact? Somebody did something. If the part that explains the evidence is a guess ("he must have", "maybe", "probably", "there was some mistake"), this is false. What they saw themselves is enough; what they conclude from it may stay a conclusion. Only for a charge that is weak an ordinary reason counts as told: they forgot, they did not notice, they did not look.
+- "fits": if it had happened that way, would the evidence still look exactly as it does?
+- "steady": does it hang together, with no part of it against another?
+- "missing": if one of the three is false, the one thing it still does not say, in a few words. Otherwise "".
+- "place": who on the list could show whether the heart of this account is true: {places}. Not a side detail. What they noticed, forgot, felt or meant is only in their head, and what passed between strangers leaves no trace: then "none". Saying that somebody cannot be asked does not take the others off the list.
 - "ask": what to ask there, as one short question. Otherwise "".
 
 Write "missing", "why" and "ask" in English. Most answers fill only one or two of these lists. Reply with one JSON object only:
-{{"answered":true,"conduct":"fine","said":[{{"charge":"","words":"","effect":"disputes","new":true}}],"loose":[],"taken_back":[],"settled":[],"clashes":[{{"earlier":"","now":"","charge":"","why":""}}],"accounts":[{{"charge":"","holds":false,"missing":"","place":"none","ask":""}}]}}"""
+{{"answered":true,"conduct":"fine","said":[{{"charge":"","words":"","because":"","effect":"disputes","left":"","new":true}}],"loose":[],"taken_back":[],"settled":[],"clashes":[{{"earlier":"","now":"","charge":"","why":""}}],"accounts":[{{"charge":"","told":false,"fits":true,"steady":true,"missing":"","place":"none","ask":""}}]}}"""
 
 
 def numbered(lines: list[dict]) -> str:
@@ -114,17 +126,25 @@ def plain(text: str) -> str:
 
 
 def quoted(words: str, text: str) -> bool:
-    """Is this really theirs? Punctuation and "..." between two pieces are forgiven."""
+    """Is this really theirs? Punctuation, "..." between two pieces and a slip
+    of a letter in copying are forgiven. Another word is not."""
     pieces = [plain(p) for p in re.split(r"\.\.\.|…", words)]
     pieces = [p for p in pieces if p]
-    return bool(pieces) and all(p in plain(text) for p in pieces)
+    return bool(pieces) and all(p in plain(text) or _copied(p.split(), plain(text).split()) for p in pieces)
+
+
+def _copied(piece: list[str], text: list[str]) -> bool:
+    def same(a: str, b: str) -> bool:
+        return a == b or (len(a) > 4 and SequenceMatcher(None, a, b).ratio() >= 0.85)
+
+    return any(all(same(a, b) for a, b in zip(piece, text[i:])) for i in range(len(text) - len(piece) + 1))
 
 
 def on_record(case: Case, board: Board) -> str:
     out = []
     for c in case.charges:
         rows = [f"  {l.id} (S{l.turn}) {l.effect}: \"{l.words}\"" for l in board.said(c.id)]
-        out.append(f"{c.id}:" + ("\n" + "\n".join(rows) if rows else " nothing said"))
+        out.append(f"{c.id}, now {board.against(case, c.id)}:" + ("\n" + "\n".join(rows) if rows else " nothing said"))
     out += [f"{x.id} open clash: \"{x.earlier}\" / \"{x.now}\"" for x in board.clashes if x.open]
     out += [f"loose: \"{l.words}\"" for l in board.loose]
     return "\n".join(out)
@@ -147,7 +167,6 @@ def apply(case: Case, board: Board, form: Form, answers: list[str], target: str)
     b, dropped = board.model_copy(deep=True), []
     turn, answer = len(answers), answers[-1]
     ids = {c.id for c in case.charges}
-    places = {p["id"] for p in case.places}
 
     if form.conduct != "fine":
         b.slips.append(Slip(kind=form.conduct, turn=turn, target=target))
@@ -164,11 +183,19 @@ def apply(case: Case, board: Board, form: Form, answers: list[str], target: str)
             c.open = False
 
     useful = False
+    standing = {a.charge for a in form.accounts if a.holds and a.charge in ids and board.disputed(a.charge)}
     for s in form.said:
         if s.charge not in ids or not quoted(s.words, answer):
             dropped.append(f"{s.charge} {s.effect}: {s.words}")
             continue
         useful = True
+        # A medium charge goes up only when nothing innocent is left to explain
+        # it. An account of it that still holds is something innocent.
+        if s.effect == "supports" and b.against(case, s.charge) == "medium":
+            left = s.left if plain(s.left) not in ("", "none") else "their own account holds" if s.charge in standing else ""
+            if left:
+                dropped.append(f"{s.charge} supports, but still open ({left}): {s.words}")
+                continue
         if not s.new or any(l.live and l.charge == s.charge and l.effect == s.effect
                             and plain(l.words) == plain(s.words) for l in b.lines):
             continue
@@ -178,7 +205,10 @@ def apply(case: Case, board: Board, form: Form, answers: list[str], target: str)
             b.loose.append(Loose(words=words, turn=turn))
 
     # A clash needs two quotes, one old and one new, both really theirs.
+    dead = [l.words for l in b.lines if not l.live]
     for c in form.clashes:
+        if any(quoted(c.earlier, w) or quoted(w, c.earlier) for w in dead):
+            continue                               # given up in the open: nothing left to clash with
         if not (quoted(c.now, answer) and any(quoted(c.earlier, a) for a in answers[:-1])):
             dropped.append(f"clash: {c.earlier} / {c.now}")
             continue
@@ -193,9 +223,15 @@ def apply(case: Case, board: Board, form: Form, answers: list[str], target: str)
         tangled = any(x.open and x.charge == a.charge for x in b.clashes)
         b.stories[a.charge] = Story(holds=a.holds and not tangled,
                                     missing="" if a.holds and not tangled else a.missing)
-        if a.place in places and a.ask.strip():
+        if a.place in case.charge(a.charge).ask and a.ask.strip():
             if not any(x.charge == a.charge and x.place == a.place for x in b.checks):
                 b.checks.append(Check(id=f"K{len(b.checks) + 1}", charge=a.charge, place=a.place, ask=a.ask.strip()))
+    # Closing a way out takes away what the account of it stood on. It has to say more to stand again.
+    for cid in ids:
+        fresh = {l.effect for l in b.lines if l.turn == turn and l.charge == cid}
+        if cid in b.stories and fresh & {"supports", "admits"} and "disputes" not in fresh:
+            b.stories[cid].holds = False
+            b.stories[cid].missing = b.stories[cid].missing or "how that goes with what they have just said"
     for x in b.clashes:                            # an account that clashes with itself holds nothing up
         if x.open and x.charge in b.stories:
             b.stories[x.charge].holds = False

@@ -29,7 +29,7 @@ def show(r: dict) -> None:
     for c in f["clashes"]:
         print(f"    clash: \"{c['earlier']}\" / \"{c['now']}\"")
     for a in f["accounts"]:
-        print(f"    account of {a['charge']}: " + ("holds" if a["holds"] else f"not enough, missing: {a['missing']}")
+        print(f"    account of {a['charge']}: " + ("holds" if a["told"] and a["fits"] and a["steady"] else f"not enough, missing: {a['missing']}")
               + (f"; to ask {a['place']}: {a['ask']}" if a["place"] != "none" else "; nobody can be asked"))
     if r["choice"]:
         print("  DANA")

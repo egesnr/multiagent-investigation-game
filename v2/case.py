@@ -2,7 +2,8 @@
 
   accusation   the whole thing in one sentence
   charges      what has to be shown, each with its evidence and how strong that
-               evidence is before anyone speaks (weak, medium, strong)
+               evidence is before anyone speaks (weak, medium, strong), and which
+               places could speak to it
   places       who can be asked after the interview, and what each of them knows
   closing      the sentence that answers whatever nobody thought of
 """
@@ -22,6 +23,7 @@ class Charge:
         self.states: str = raw["states"]
         self.start: str = raw["start"]
         self.why: str = raw.get("why", "")
+        self.ask: list[str] = raw["ask"]            # the places that could speak to this charge
         self.evidence = [BaseCase._line(facts[f]) for f in raw["facts"]]
 
 

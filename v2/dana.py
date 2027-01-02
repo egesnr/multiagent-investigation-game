@@ -45,10 +45,11 @@ OPEN TO YOU NOW
 
 Choose one direction and write the question.
 "choice": its letter.
+"before": which of your own questions so far (D) comes closest to the one you have in mind, and what they answered to it. If they have answered it, that is not your question any more: start from the answer instead.
 "lever": what you are using, in a few words. For pressing, the two things that do not sit well together.
 "question": what you say. One question about one thing, one to three short sentences, only the words you speak, in the language of their last answer.
 
-Reply with one JSON object only: {{"choice":"A","lever":"","question":""}}"""
+Reply with one JSON object only: {{"choice":"A","before":"","lever":"","question":""}}"""
 
 CLOSE = """You are {who}. You have just interviewed an employee.
 
@@ -62,6 +63,7 @@ The questions are used up. This is the last thing you say, and they will not get
 
 class Move(BaseModel):
     choice: str = ""
+    before: str = ""
     lever: str = ""
     question: str
 
@@ -79,7 +81,7 @@ def board_text(case: Case, board: Board) -> str:
             rows.append("  Their account holds for now." if story.holds
                         else f"  Their account is not enough yet. Missing: {story.missing or 'it does not hang together'}.")
         if board.shown(case, c.id):
-            rows.append("  This one is shown. Leave it.")
+            rows.append("  This one is shown.")
         elif board.disputed(c.id) and board.shown(case, c.id, potential=True):
             names = {p["id"]: p["name"] for p in case.places}
             who = sorted({names[x.place] for x in board.checks if x.charge == c.id})
@@ -103,6 +105,8 @@ def way_text(case: Case, w: Way) -> str:
         return f"{w.letter}. cross over from their account of \"{name[w.source]}\" to \"{name[w.target]}\""
     if w.kind == "open":
         return f"{w.letter}. {name[w.target]}: open it yourself, from the file"
+    if w.kind == "answer":
+        return f"{w.letter}. {name[w.target]}: tell them what speaks for it, and ask if there is anybody or anything that would show otherwise"
     return f"{w.letter}. \"{w.about}\": find out what that has to do with any of this"
 
 

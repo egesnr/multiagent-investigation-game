@@ -54,17 +54,17 @@ def numbers(r, which="now"):
 BY_HAND = [
     ("I spent $75, the waiter must have done it.",
      {"said": [said("spent", "I spent $75, the waiter must have done it", "disputes")],
-      "accounts": [dict(WAITER_ACCOUNT, holds=False, missing="what the waiter did")]}),
+      "accounts": [dict(WAITER_ACCOUNT, told=False, missing="what the waiter did")]}),
     ("He took the card inside, I was alone anyway.",
      {"said": [said("spent", "He took the card inside", "disputes"), said("personal", "I was alone anyway", "supports")],
-      "accounts": [dict(WAITER_ACCOUNT, holds=True)]}),
+      "accounts": [dict(WAITER_ACCOUNT, told=True)]}),
     ("The next day on my phone, I was shocked.",
      {"said": [said("knew", "The next day on my phone", "supports")]}),
     ("I was afraid I'd get in trouble.",
      {"said": [said("knew", "I was afraid I'd get in trouble", "supports")]}),
 ]
 BILL = [{"id": "K1", "says": "The bill was $3,200, for one guest."}]
-BROKEN = {"checks": [{"id": "K1", "result": "refuted"}],
+BROKEN = {"checks": [{"id": "K1", "account": "cannot be true"}],
           "charges": [{"charge": "spent", "answers": ["K1"], "strength": "strong", "why": "The bill really was $3,200."}]}
 
 
@@ -82,7 +82,7 @@ def test_the_game_worked_out_by_hand():
 def test_never_having_seen_the_amount_ends_in_a_policy_violation():
     script = BY_HAND[:2] + [("I never saw it.", {
         "said": [said("knew", "I never saw it", "disputes")],
-        "accounts": [dict(charge="knew", holds=True, place="none")]})]
+        "accounts": [dict(charge="knew", told=True, place="none")]})]
     game, r, _ = play(script, final=BROKEN, replies=BILL, total=3)
     assert numbers(r[-1], "potential") == (100, 100, 45)          # two lies, 5 + 10
     v = game.resolve()
@@ -91,17 +91,44 @@ def test_never_having_seen_the_amount_ends_in_a_policy_violation():
 
 def test_a_lie_about_something_else_costs_the_penalty_and_proves_nothing():
     script = [("I was at the hotel.", {"said": [said("spent", "I was at the hotel", "disputes")],
-                                       "accounts": [dict(charge="spent", holds=True, place="company", ask="Was he?")]})]
+                                       "accounts": [dict(charge="spent", told=True, place="restaurant", ask="Was he?")]})]
     game, r, _ = play(script, total=1, replies=[{"id": "K1", "says": "He came back late."}],
-                      final={"checks": [{"id": "K1", "result": "refuted"}], "charges": []})
+                      final={"checks": [{"id": "K1", "account": "cannot be true"}], "charges": []})
     assert numbers(r[0]) == (30, 60, 30)
     assert tuple(game.resolve()["final"]["points"].values()) == (65, 65, 35)
 
 
 def test_a_story_the_records_confirm_stays_standing():
-    game, _, _ = play(BY_HAND[:2], total=2, replies=BILL, final={"checks": [{"id": "K1", "result": "confirmed"}]})
+    game, _, _ = play(BY_HAND[:2], total=2, replies=BILL, final={"checks": [{"id": "K1", "account": "shown to be true"}]})
     v = game.resolve()
     assert v["outcome"] == "NOT_PROVEN" and v["final"]["points"]["spent"] == 30 and not v["final"]["penalty"]
+
+
+def test_a_record_can_lower_what_words_could_not():
+    script = [("Just me.", {"said": [said("personal", "Just me", "supports")]}),
+              ("But the company asked me to try it.", {
+                  "said": [said("personal", "the company asked me to try it", "disputes")],
+                  "accounts": [dict(charge="personal", told=True, place="company", ask="Did it?")]})]
+    game, r, _ = play(script, total=2, replies=[{"id": "K1", "says": "It did."}],
+                      final={"checks": [{"id": "K1", "account": "shown to be true"}]})
+    assert numbers(r[1])[1] == 85 and game.resolve()["final"]["points"]["personal"] == 60
+
+
+def test_she_gives_them_a_last_word_before_it_is_over():
+    _, r, _ = play(BY_HAND[1:] + [("Yes, it was all me.", {"said": [said("spent", "it was all me", "supports")]})])
+    assert not r[-1]["ended"] and r[-1]["choice"]["kind"] == "answer"
+
+
+def test_an_answer_cannot_settle_a_charge_and_bear_out_its_denial():
+    both = {"checks": [{"id": "K1", "account": "shown to be true"}], "charges": BROKEN["charges"]}
+    game, _, _ = play(BY_HAND[:2], total=2, replies=BILL, final=both)
+    assert game.resolve()["checks"][0]["result"] == "refuted"
+
+
+def test_a_place_moves_only_the_charges_it_could_speak_to():
+    final = {"checks": [], "charges": [{"charge": "knew", "answers": ["K1"], "strength": "certain"}]}
+    game, _, _ = play(BY_HAND[:2], total=2, replies=BILL, final=final)
+    assert game.resolve()["final"]["points"]["knew"] == 30
 
 
 def test_nobody_is_called_a_liar_when_the_place_cannot_tell():
@@ -114,7 +141,7 @@ def test_a_story_that_collapses_gives_back_what_it_won():
     script = BY_HAND[:2] + [("I paid at the table.", {
         "said": [said("spent", "I paid at the table", "disputes")],
         "clashes": [dict(earlier="He took the card inside", now="I paid at the table", charge="spent", why="one card")],
-        "accounts": [dict(WAITER_ACCOUNT, holds=True)]})]
+        "accounts": [dict(WAITER_ACCOUNT, told=True)]})]
     _, r, _ = play(script)
     assert numbers(r[1])[0] == 30 and numbers(r[2])[0] == 65      # back to 60, and 5 for the clash
 
@@ -139,10 +166,38 @@ def test_words_they_never_said_do_not_count():
     assert numbers(r[0]) == (60, 60, 30)
 
 
+def test_a_letter_gone_wrong_in_copying_is_forgiven_and_another_word_is_not():
+    from v2.judge import quoted
+
+    assert quoted("diye korktım", "Başım derde girer diye korktum.")
+    assert not quoted("I saw it", "I said it") and not quoted("never there", "I was there")
+
+
 def test_saying_it_again_changes_nothing():
     again = ("As I said, I was alone anyway.", {"said": [said("personal", "I was alone anyway", "supports", new=False)]})
     _, r, _ = play(BY_HAND[:2] + [again, again])
     assert numbers(r[1]) == numbers(r[3])
+
+
+def test_a_medium_charge_stays_while_something_innocent_is_open():
+    form = {"said": [dict(said("spent", "I did eat there", "supports"), left="a mistake with the bill")]}
+    game, r, _ = play([("I did eat there.", form)])
+    assert numbers(r[0])[0] == 60 and r[0]["now"]["penalty"] == 0
+
+
+def test_an_account_that_still_holds_keeps_a_medium_charge_where_it_is():
+    script = [("He joined me later.", {"said": [said("personal", "He joined me later", "disputes")],
+                                       "accounts": [dict(charge="personal", told=True, place="restaurant", ask="Did he?")]}),
+              ("I don't remember his name.", {"said": [said("personal", "I don't remember his name", "supports")],
+                                              "accounts": [dict(charge="personal", told=True)]})]
+    _, r, _ = play(script)
+    assert numbers(r[0])[1] == numbers(r[1])[1] == 30
+
+
+def test_only_a_place_that_could_know_is_asked():
+    _, r, _ = play([("I never saw it.", {"said": [said("knew", "I never saw it", "disputes")],
+                                         "accounts": [dict(charge="knew", told=True, place="card", ask="Did they?")]})])
+    assert numbers(r[0], "potential")[2] == 35
 
 
 def test_dodging():
@@ -206,6 +261,24 @@ def test_she_cannot_stay_on_one_charge_for_ever():
     assert all(w.target != "spent" for w in ways(CASE, b, stuck, 4))
 
 
+def test_nobody_walks_away_from_a_slip():
+    b = play(BY_HAND[:2])[0].board
+    row = [Asked(kind="press", target="knew")] * 3
+    b.lines.append(Line(id="L9", charge="knew", effect="disputes", words="I forgot", turn=3))
+    b.stories["knew"] = Story(holds=True)
+    assert not any(w.target == "knew" for w in ways(CASE, b, row, 4))
+    b.lines.append(Line(id="L10", charge="knew", effect="supports", words="I did see it", turn=4))
+    assert any(w.target == "knew" for w in ways(CASE, b, row, 4))
+
+
+def test_a_slip_brings_the_excuse_down_with_it():
+    script = [("I forgot.", {"said": [said("knew", "I forgot", "disputes")], "accounts": [dict(charge="knew", told=True)]}),
+              ("I did see it the next day.", {"said": [said("knew", "I did see it the next day", "supports")],
+                                              "accounts": [dict(charge="knew", told=True)]})]
+    _, r, _ = play(script)
+    assert numbers(r[0])[2] == 30 and numbers(r[1])[2] == 60
+
+
 def test_she_cannot_ask_for_the_same_gap_for_ever():
     b = play(BY_HAND[:1])[0].board
     twice = [Asked(kind="missing", target="spent"), Asked(kind="missing", target="spent")]
@@ -242,7 +315,7 @@ def test_nobody_in_the_room_sees_what_the_places_know_or_any_points():
         assert "Bordeaux" not in prompt and CASE.closing not in prompt and "true_reason" not in prompt
         assert "unwind" not in prompt                              # the suspect's own reason
         assert " 85" not in prompt and "penalty" not in prompt
-    assert all("is fine" in p or "holds" in p for p in seen["judge"])
+    assert all("is fine" in p or "steady" in p for p in seen["judge"])
 
 
 def test_the_judge_and_dana_read_the_same_text_about_the_case():

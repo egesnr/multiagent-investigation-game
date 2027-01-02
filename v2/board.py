@@ -8,7 +8,7 @@ added to or taken from, so a story that collapses gives back what it had won
 without a rule of its own:
 
     where the evidence put it
-    + one step for each answer that took away an innocent explanation
+    + one step for each answer that closed the way out that kept it there
     - one step while their own account of it holds    (words never lower a strong one)
     certain once they concede the charge itself
 
@@ -53,6 +53,7 @@ class Story(BaseModel):
     holds: bool = False
     missing: str = ""                # what it still does not say
     false: bool = False              # the records broke it
+    confirmed: bool = False          # the records bore it out: the only thing that lowers a strong charge
 
 
 class Check(BaseModel):
@@ -111,7 +112,8 @@ class Board(BaseModel):
         return any(c.charge == charge and c.result == "" for c in self.checks)
 
     # ------------------------------------------------------------- strength
-    def strength(self, case: Case, charge: str, potential: bool = False) -> str:
+    def against(self, case: Case, charge: str) -> str:
+        """What speaks against them, before their own account of it is counted."""
         if self.said(charge, "admits"):
             return "certain"
         # Conceding the state of mind concedes what it was about.
@@ -122,12 +124,18 @@ class Board(BaseModel):
         level = max(start, min(STRONG, start + steps))
         if charge in self.rated:
             level = max(level, STRENGTHS.index(self.rated[charge]))
-        if self.disputed(charge):
+        return STRENGTHS[level]
+
+    def strength(self, case: Case, charge: str, potential: bool = False) -> str:
+        level = STRENGTHS.index(self.against(case, charge))
+        if level <= STRONG and self.disputed(charge):
             if potential:
                 if self.checkable(charge):
                     level = max(level, STRONG)
-            elif self.stories.get(charge, Story()).holds and level < STRONG:
-                level -= 1
+            else:
+                story = self.stories.get(charge, Story())
+                if story.confirmed or story.holds and level < STRONG:
+                    level -= 1
         return STRENGTHS[max(0, level)]
 
     def shown(self, case: Case, charge: str, potential: bool = False) -> bool:
@@ -181,7 +189,7 @@ def ending(case: Case, points: dict[str, int]) -> tuple[int, str]:
 # ------------------------------------------------------------------ what she can do next
 class Way(BaseModel):
     letter: str = ""
-    kind: Literal["missing", "press", "bridge", "open", "clarify"]
+    kind: Literal["missing", "press", "bridge", "open", "clarify", "answer"]
     target: str                      # the charge the question is for
     source: str = ""                 # bridge: the charge whose story she starts from
     about: str = ""                  # missing: what is missing; clarify: their words
@@ -193,7 +201,7 @@ class Asked(BaseModel):
     target: str
 
 
-IN_A_ROW = 3                         # questions on one charge before she has to leave it
+IN_A_ROW = 3                         # questions on one charge that bring nothing before she has to leave it
 SAME_GAP = 2                         # times she may ask for what one story is missing
 
 
@@ -203,9 +211,12 @@ def ways(case: Case, board: Board, asked: list[Asked], left: int) -> list[Way]:
     touched = {a.target for a in asked} | {l.charge for l in board.lines}
     fresh = [c for c in todo if c not in touched]
 
+    # Questions on one charge in a row that brought nothing. One that brought
+    # something starts the count again: nobody walks away from a slip.
+    gains = {(l.turn, l.charge) for l in board.lines if l.effect != "disputes"} | {(c.turn, c.charge) for c in board.clashes}
     streak = 0
-    for a in reversed(asked):
-        if a.target != asked[-1].target:
+    for turn, a in reversed(list(enumerate(asked, 2))):        # the first answer is to the opening question
+        if a.target != asked[-1].target or (turn, a.target) in gains:
             break
         streak += 1
     tired = asked[-1].target if asked and streak >= IN_A_ROW else ""
@@ -225,10 +236,9 @@ def ways(case: Case, board: Board, asked: list[Asked], left: int) -> list[Way]:
                     out.append(Way(kind="press", target=cid))
             elif stay and board.said(cid):
                 out.append(Way(kind="press", target=cid))
-            for src in case.charges:
-                if stay and src.id != cid and board.disputed(src.id):
-                    out.append(Way(kind="bridge", target=cid, source=src.id))
-            if not board.said(cid) and stay:
+            if stay and not board.said(cid):           # nothing said about it yet: from their story, or from the file
+                out += [Way(kind="bridge", target=cid, source=src.id) for src in case.charges
+                        if src.id != cid and board.disputed(src.id)]
                 out.append(Way(kind="open", target=cid))
         if only is None:
             out += [Way(kind="clarify", target=asked[-1].target if asked else todo[0], about=l.words)
@@ -236,7 +246,11 @@ def ways(case: Case, board: Board, asked: list[Asked], left: int) -> list[Way]:
         return out
 
     if not todo:
-        return []
+        # Everything is shown, but not settled. Once for each, she says where it
+        # stands and lets them name something that could still be looked up.
+        had = {a.target for a in asked if a.kind == "answer"}
+        return [Way(letter=chr(ord("A") + i), kind="answer", target=c.id) for i, c in enumerate(
+            c for c in case.charges if c.id not in had and board.against(case, c.id) != "certain")]
     found = build(True) or build(False)
     for i, w in enumerate(found):
         w.letter = chr(ord("A") + i)
