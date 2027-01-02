@@ -40,6 +40,7 @@ class Against(BaseModel):
 
 class Account(BaseModel):
     charge: str
+    saw: str = ""
     told: bool = False
     fits: bool = True
     steady: bool = True
@@ -101,7 +102,8 @@ Copy the words exactly. Words about the same charge that belong together stay to
 
 "accounts": for each charge that {new} disputes, and each charge with a dispute on record that {new} touches: take everything they have said about it so far, as one account, and hold it against the evidence for that charge.
 Answer three questions about the account. You do not have to believe it, and it does not have to be likely.
-- "told": do they say what happened, as a fact? Somebody did something. If the part that explains the evidence is a guess ("he must have", "maybe", "probably", "there was some mistake"), this is false. What they saw themselves is enough; what they conclude from it may stay a conclusion. Only for a charge that is weak an ordinary reason counts as told: they forgot, they did not notice, they did not look.
+- "saw": copy the words, from any of their answers, in which they tell what they saw or did that their explanation of the evidence starts from. What somebody did in front of them, who was there, what they handed over. It has to be a piece of how it went wrong, not only their own side of it: what they say they did instead ("I only...", "I never...") shows nothing of what the others did. "" if there is no such piece.
+- "told": true if "saw" holds something. "Maybe" or "I think" makes no difference: nobody can know what happened out of their sight, so there they may guess. Only for a charge that is weak an ordinary reason counts as told too: they forgot, they did not notice, they did not look.
 - "fits": if it had happened that way, would the evidence still look exactly as it does?
 - "steady": does it hang together, with no part of it against another?
 - "missing": if one of the three is false, the one thing it still does not say, in a few words. Otherwise "".
@@ -109,7 +111,7 @@ Answer three questions about the account. You do not have to believe it, and it 
 - "ask": what to ask there, as one short question. Otherwise "".
 
 Write "missing", "why" and "ask" in English. Most answers fill only one or two of these lists. Reply with one JSON object only:
-{{"answered":true,"conduct":"fine","said":[{{"charge":"","words":"","because":"","effect":"disputes","left":"","new":true}}],"loose":[],"taken_back":[],"settled":[],"clashes":[{{"earlier":"","now":"","charge":"","why":""}}],"accounts":[{{"charge":"","told":false,"fits":true,"steady":true,"missing":"","place":"none","ask":""}}]}}"""
+{{"answered":true,"conduct":"fine","said":[{{"charge":"","words":"","because":"","effect":"disputes","left":"","new":true}}],"loose":[],"taken_back":[],"settled":[],"clashes":[{{"earlier":"","now":"","charge":"","why":""}}],"accounts":[{{"charge":"","saw":"","told":false,"fits":true,"steady":true,"missing":"","place":"none","ask":""}}]}}"""
 
 
 def numbered(lines: list[dict]) -> str:
