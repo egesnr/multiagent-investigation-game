@@ -300,6 +300,13 @@ def test_an_account_that_never_stood_does_not_keep_a_confession_out():
     assert [x["now"]["points"]["personal"] for x in r] == [60, 85]
 
 
+def test_the_weak_spot_reaches_her_even_when_the_account_holds():
+    g, _, _ = play([("The waiter took both cards.", {"said": [said("spent", "The waiter took both cards", "disputes")],
+                                                      "accounts": [dict(charge="spent", told=True, missing="what she handed back")]})])
+    assert g.board.stories["spent"].holds
+    assert any(w.kind == "press" and w.about == "what she handed back" for w in ways(CASE, g.board, [], 7))
+
+
 def test_she_cannot_ask_for_the_same_gap_for_ever():
     b = play(BY_HAND[:1])[0].board
     twice = [Asked(kind="missing", target="spent"), Asked(kind="missing", target="spent")]

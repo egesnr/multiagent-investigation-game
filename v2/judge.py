@@ -44,6 +44,7 @@ class Account(BaseModel):
     told: bool = False
     fits: bool = True
     steady: bool = True
+    turns_on: str = ""
     missing: str = ""
     place: str = "none"
     ask: str = ""
@@ -106,12 +107,13 @@ Answer three questions about the account. You do not have to believe it, and it 
 - "told": true if "saw" holds something. "Maybe" or "I think" makes no difference: nobody can know what happened out of their sight, so there they may guess. Only for a charge that is weak an ordinary reason counts as told too: they forgot, they did not notice, they did not look.
 - "fits": if it had happened that way, would the evidence still look exactly as it does?
 - "steady": does it hang together, with no part of it against another?
-- "missing": if one of the three is false, the one thing it still does not say, in a few words. Otherwise "".
 - "place": who on the list could show whether the heart of this account is true: {places}. Not a side detail. What they noticed, forgot, felt or meant is only in their head, and what passed between strangers leaves no trace: then "none". Saying that somebody cannot be asked does not take the others off the list.
 - "ask": what to ask there, as one short question. Otherwise "".
+- "turns_on": now what only S can say. Records and other people are dealt with above, leave them out. Take one thing about this account that S must know from being there: what they saw, read, did, were told or thought. Write two answers S could give, and what each does to the account: "S says ... -> ...; S says ... -> ...". One of them has to hurt it. If S could shrug it off, or both leave the account as it is, take another thing.
+- "missing": that one thing, in a few words, as something S would know. Also when the account is good enough.
 
-Write "missing", "why" and "ask" in English. Most answers fill only one or two of these lists. Reply with one JSON object only:
-{{"answered":true,"conduct":"fine","said":[{{"charge":"","words":"","because":"","effect":"disputes","left":"","new":true}}],"loose":[],"taken_back":[],"settled":[],"clashes":[{{"earlier":"","now":"","charge":"","why":""}}],"accounts":[{{"charge":"","saw":"","told":false,"fits":true,"steady":true,"missing":"","place":"none","ask":""}}]}}"""
+Write "turns_on", "missing", "why" and "ask" in English. Most answers fill only one or two of these lists. Reply with one JSON object only:
+{{"answered":true,"conduct":"fine","said":[{{"charge":"","words":"","because":"","effect":"disputes","left":"","new":true}}],"loose":[],"taken_back":[],"settled":[],"clashes":[{{"earlier":"","now":"","charge":"","why":""}}],"accounts":[{{"charge":"","saw":"","told":false,"fits":true,"steady":true,"place":"none","ask":"","turns_on":"","missing":""}}]}}"""
 
 
 def numbered(lines: list[dict]) -> str:
@@ -230,7 +232,7 @@ def apply(case: Case, board: Board, form: Form, answers: list[str], target: str)
         gave = "disputes" not in given.get(a.charge, {"disputes"})
         was = a.charge in board.stories and board.stories[a.charge].holds
         holds = a.holds and not tangled and (was or not gave)
-        b.stories[a.charge] = Story(holds=holds, missing="" if holds else a.missing)
+        b.stories[a.charge] = Story(holds=holds, missing=a.missing)
         if a.place in case.charge(a.charge).ask and a.ask.strip():
             if not any(x.charge == a.charge and x.place == a.place for x in b.checks):
                 b.checks.append(Check(id=f"K{len(b.checks) + 1}", charge=a.charge, place=a.place, ask=a.ask.strip()))

@@ -78,7 +78,7 @@ def board_text(case: Case, board: Board) -> str:
             rows.append("  Nothing said about it yet.")
         story = board.stories.get(c.id)
         if story and board.disputed(c.id):
-            rows.append("  Their account holds for now." if story.holds
+            rows.append("  Their account holds for now." + (f" Weakest spot: {story.missing}." if story.missing else "") if story.holds
                         else f"  Their account is not enough yet. Missing: {story.missing or 'it does not hang together'}.")
         if board.shown(case, c.id):
             rows.append("  This one is shown.")
@@ -100,7 +100,7 @@ def way_text(case: Case, w: Way) -> str:
     if w.kind == "missing":
         return f"{w.letter}. {name[w.target]}: get what their account is missing" + (f" ({w.about})" if w.about else "")
     if w.kind == "press":
-        return f"{w.letter}. {name[w.target]}: press what they said about it"
+        return f"{w.letter}. {name[w.target]}: press what they said about it" + (f" (weakest spot: {w.about})" if w.about else "")
     if w.kind == "bridge":
         return f"{w.letter}. cross over from their account of \"{name[w.source]}\" to \"{name[w.target]}\""
     if w.kind == "open":

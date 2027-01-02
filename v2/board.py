@@ -235,7 +235,7 @@ def ways(case: Case, board: Board, asked: list[Asked], left: int) -> list[Way]:
                 elif board.said(cid):
                     out.append(Way(kind="press", target=cid))
             elif stay and board.said(cid):
-                out.append(Way(kind="press", target=cid))
+                out.append(Way(kind="press", target=cid, about=story.missing))
             if stay and not board.said(cid):           # nothing said about it yet: from their story, or from the file
                 out += [Way(kind="bridge", target=cid, source=src.id) for src in case.charges
                         if src.id != cid and board.disputed(src.id)]
